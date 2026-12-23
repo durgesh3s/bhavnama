@@ -1,0 +1,26 @@
+---
+import type { PageEntry } from '../seo/types';
+import { t, lp } from '../lib/i18n';
+import { SITE_NAME, SITE_NAME_HI } from '../config';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props; const lang = entry.lang;
+const name = lang === 'hi' ? SITE_NAME_HI : SITE_NAME;
+const nav = [
+  ['petrol', '/petrol-price/', 'fuel'], ['gold', '/gold-rate/', 'gold'], ['silver', '/silver-rate/', 'gold'], ['ipo', '/ipo/', 'ipo'], ['mandi', '/mandi-bhav/', 'mandi'],
+  ['holidays', '/bank-holidays/', 'holidays'], ['calculators', '/calculators/', 'calc'],
+] as const;
+const enHref = lang === 'en' ? entry.url : entry.alternate ?? '/';
+const hiHref = lang === 'hi' ? entry.url : entry.alternate ?? '/hi/';
+---
+<a class="skip" href="#main">{t(lang, 'skip')}</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="logo" href={lp(lang, '/')}><span class="logo-mark" aria-hidden="true">₹</span><span>{name}</span></a>
+  <span class="hdr-sp"></span>
+  <nav class="lang" aria-label="Language"><a href={enHref} hreflang="en-IN" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a><a href={hiHref} hreflang="hi-IN" lang="hi" aria-current={lang === 'hi' ? 'true' : undefined}>हिं</a></nav>
+  <button class="srch-btn" type="button" aria-label={t(lang, 'search')} aria-expanded="false" aria-controls="search" data-search-toggle>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+</div>
+<div class="search" id="search" hidden><div class="wrap"><label class="sr" for="q">{t(lang, 'search')}</label><input id="q" type="search" placeholder={t(lang, 'searchPh')} autocomplete="off" data-search-input data-lang={lang} /><ul data-search-results hidden></ul></div></div>
+</header>
+<nav class="nav" aria-label="Sections"><ul>{nav.map(([k, href, sec]) => <li><a href={lp(lang, href)} aria-current={entry.section === sec ? 'true' : undefined}>{t(lang, k)}</a></li>)}</ul></nav>

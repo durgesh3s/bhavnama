@@ -1,0 +1,11 @@
+---
+import { getAllEntries } from '../seo/registry';
+import { views } from '../sections/views';
+export function getStaticPaths() {
+  return getAllEntries().map((entry) => ({ params: { path: entry.url.replace(/^\/|\/$/g, '') || undefined }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const View = views[entry.type];
+if (!View) throw new Error(`No view registered for page type "${entry.type}" (${entry.url})`);
+---
+<View entry={entry} />

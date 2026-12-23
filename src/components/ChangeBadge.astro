@@ -1,0 +1,10 @@
+---
+import { fmtChange, type Change } from '../lib/format';
+import type { Lang } from '../seo/types';
+interface Props { change: Change; dec?: 0 | 2 | 'auto'; lang?: Lang; unit?: string; goodWhen?: 'up' | 'down' | 'none' }
+const { change, dec = 'auto', lang = 'en', unit = '', goodWhen = 'none' } = Astro.props;
+// For consumer prices (fuel) a fall is good news: pass goodWhen="down" and the colours flip. Arrow and sign always carry the meaning.
+const cls = ['chg', change.dir, goodWhen === 'down' ? '' : goodWhen === 'up' ? 'good-up' : ''].join(' ');
+const label = change.dir === 'na' ? '' : change.dir === 'flat' ? '' : change.dir === 'up' ? (lang === 'hi' ? 'बढ़ा' : 'up') : (lang === 'hi' ? 'घटा' : 'down');
+---
+<span class={cls.trim()}>{fmtChange(change, { dec, lang, unit })}{label && <span class="sr"> ({label})</span>}</span>

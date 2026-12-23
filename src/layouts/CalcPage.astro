@@ -1,0 +1,40 @@
+---
+import Base from './Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import FAQ from '../components/FAQ.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SourceNote from '../components/SourceNote.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import ShareBar from '../components/ShareBar.astro';
+import CalculatorShell from '../components/CalculatorShell.astro';
+import type { PageEntry, FaqItem } from '../seo/types';
+import { webAppLd } from '../seo/jsonld';
+import { absUrl } from '../config';
+import { t } from '../lib/i18n';
+/**
+ * Shared calculator page. The island goes in the default slot (hydrate with client:visible).
+ * example/method are trusted HTML strings written by the section builder (>= 250 words total with FAQs).
+ */
+interface Props {
+  entry: PageEntry; intro: string; example: string; method: string; faqs: FaqItem[];
+  sources: { name: string; href?: string }[]; related: { text: string; href: string }[]; finance?: boolean; updated?: string;
+}
+const { entry, intro, example, method, faqs, sources, related, finance = false, updated } = Astro.props;
+const lang = entry.lang;
+const e2 = { ...entry, jsonld: [...(entry.jsonld ?? []), webAppLd(entry)] };
+---
+<Base entry={e2} faqs={faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{intro}</p></div>
+  <CalculatorShell title={entry.h1}><slot /></CalculatorShell>
+  <AdSlot slot={2} />
+  <div class="prose">
+    <h2>{lang === 'hi' ? 'उदाहरण' : 'Worked example'}</h2><div set:html={example} />
+    <h2>{lang === 'hi' ? 'गणना का तरीका' : 'How it is calculated'}</h2><div set:html={method} />
+  </div>
+  <FAQ items={faqs} lang={lang} />
+  <RelatedLinks links={related} lang={lang} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  {finance && <Disclaimer lang={lang} />}
+  <p class="note"><strong>{t(lang, 'source')}:</strong> {sources.map((s, i) => <>{i > 0 && ', '}{s.href ? <a href={s.href} rel="noopener nofollow">{s.name}</a> : s.name}</>)}. {updated && <>{t(lang, 'lastUpdated')}: {updated}.</>}</p>
+  <AdSlot slot={3} />
+</Base>

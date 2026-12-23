@@ -1,0 +1,7 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+interface Props { links: { text: string; href: string }[]; title?: string; lang?: Lang }
+const { links, title, lang = 'en' } = Astro.props;
+---
+{links.length > 0 && <section><h2>{title ?? t(lang, 'related')}</h2><ul class="related">{links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul></section>}

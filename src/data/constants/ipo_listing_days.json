@@ -1,0 +1,10 @@
+{
+  "key": "ipo_listing_days",
+  "label": "IPO listing timeline after issue close (T+ working days)",
+  "value": null,
+  "unit": "working days",
+  "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+  "source_name": "SEBI ICDR (Gazette compilation, attempted)",
+  "checked_on": "2026-12-24",
+  "note": "T+3 was not confirmed from a readable SEBI circular here: search returned T+3 only for REIT context. Left null; confirm against the SEBI circular on listing timelines before relying on it."
+}

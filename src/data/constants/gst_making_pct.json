@@ -1,0 +1,10 @@
+{
+  "key": "gst_making_pct",
+  "label": "GST on making charges",
+  "value": null,
+  "unit": "%",
+  "source_url": "https://cbic-gst.gov.in/sectoral-faq.html",
+  "source_name": "CBIC GST Sectoral FAQ",
+  "checked_on": "2026-12-24",
+  "note": "CBIC FAQ excerpt says GST on jewellery is 3% of total transaction value whether or not making charges are shown separately, so there is no separate making-charge rate. 5% applies only to job-work charges of a registered job worker, which is a different case. Left null rather than guessing."
+}

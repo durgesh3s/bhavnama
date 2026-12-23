@@ -1,0 +1,100 @@
+{
+  "checked_on": "2026-12-24",
+  "provisional": true,
+  "source_url": "https://rbi.org.in/Scripts/HolidayMatrixDisplay.aspx",
+  "source_notes": "PROVISIONAL. RBI's holiday matrix (rbi.org.in HolidayMatrixDisplay.aspx) showed only December 2026 when checked; no official RBI 2027 Negotiable Instruments Act list was found. Dates are from goodreturns.in 2027 bank holiday page (which says it is not clearly RBI-sourced) and cross-checked against calendarlabs/swastika for dates that agree. Muharram (Jun 16) conflicts with goodreturns (Jun 15); Jun 16 used because two other sources agree. states: [] means state mapping NOT sourced (not 'all'); goodreturns gives no per-state mapping. Only national entries (Republic Day, Gandhi Jayanti) use ['all']. Excluded: Jan 1, Maha Shivaratri (Sat 6 Mar), Independence Day and Guru Nanak (Sundays), Christmas (4th Saturday), Dussehra (2nd Saturday), Diwali Balipratipada (Sat 30 Oct, unsourced), Ugadi/Vasant Panchami/Makar Sankranti/Buddha Purnima etc. (single-source, no state mapping). Second/fourth Saturdays and Sundays not included per contract.",
+  "holidays": [
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day",
+      "name_hi": "गणतंत्र दिवस",
+      "type": "national",
+      "states": [
+        "all"
+      ],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-03-10",
+      "name": "Idul Fitr (Id-ul-Fitr)",
+      "name_hi": "ईद-उल-फ़ित्र",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-03-22",
+      "name": "Holi",
+      "name_hi": "होली",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "name_hi": "गुड फ्राइडे",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Dr. Baba Saheb Ambedkar Jayanti",
+      "name_hi": "डॉ. बी.आर. अंबेडकर जयंती",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Ram Navami",
+      "name_hi": "राम नवमी",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Mahavir Jayanti",
+      "name_hi": "महावीर जयंती",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Bakrid (Eid ul-Adha)",
+      "name_hi": "बकरीद (ईद-उल-अज़हा)",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-06-16",
+      "name": "Muharram",
+      "name_hi": "मुहर्रम",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.calendarlabs.com/nse-market-holidays-2027/"
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Mahatma Gandhi Jayanti",
+      "name_hi": "महात्मा गांधी जयंती",
+      "type": "national",
+      "states": [
+        "all"
+      ],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Diwali (Laxmi Puja)",
+      "name_hi": "दिवाली (लक्ष्मी पूजा)",
+      "type": "regional",
+      "states": [],
+      "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+import { fmtDateTimeIST } from '../lib/format';
+interface Props { updated?: string; source: string; sourceHref?: string; anchor?: string; lang?: Lang; extra?: string }
+const { updated, source, sourceHref, anchor, lang = 'en', extra } = Astro.props;
+const ds = (lang === 'hi' ? '/hi' : '') + '/data-sources/' + (anchor ? '#' + anchor : '');
+---
+<p class="note">
+  {updated && <><strong>{t(lang, 'lastUpdated')}:</strong> <time datetime={updated}>{fmtDateTimeIST(updated, lang)}</time>. </>}
+  <strong>{t(lang, 'source')}:</strong> {sourceHref ? <a href={sourceHref} rel="noopener nofollow">{source}</a> : source}. <a href={ds}>{t(lang, 'methodology')}</a>.{extra && <> {extra}</>}
+</p>

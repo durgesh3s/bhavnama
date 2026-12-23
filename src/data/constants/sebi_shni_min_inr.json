@@ -1,0 +1,10 @@
+{
+  "key": "sebi_shni_min_inr",
+  "label": "SEBI sNII (small HNI) minimum application",
+  "value": null,
+  "unit": "INR",
+  "source_url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf",
+  "source_name": "SEBI ICDR / FAQ (not confirmed)",
+  "checked_on": "2026-12-24",
+  "note": "Only secondary sources state Rs 2 lakh+ for sNII; the SEBI text could not be read here. Left null."
+}

@@ -1,0 +1,21 @@
+---
+export interface Col { key: string; label: string; right?: boolean; num?: boolean }
+export type Cell = string | number | null | undefined | { text: string; href?: string; cls?: string };
+interface Props { caption: string; cols: Col[]; rows: Record<string, Cell>[]; rowHeader?: string; scroll?: boolean; id?: string; note?: string; hideCaption?: boolean }
+const { caption, cols, rows, rowHeader, scroll = false, id, note, hideCaption = false } = Astro.props;
+const text = (c: Cell) => (c == null || c === '' ? '—' : typeof c === 'object' ? c.text : String(c));
+---
+<div class={`tbl-wrap ${scroll ? 'tbl-scroll' : ''}`} tabindex={scroll ? 0 : undefined} role={scroll ? 'region' : undefined} aria-label={scroll ? caption : undefined}>
+  <table id={id}>
+    <caption class={hideCaption ? 'sr' : ''}>{caption}</caption>
+    <thead><tr>{cols.map((c) => <th scope="col" class={c.right ? 'r' : ''}>{c.label}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((r) => <tr>{cols.map((c) => {
+        const v = r[c.key]; const cls = [c.right ? 'r' : '', c.num ? 'n' : '', typeof v === 'object' && v ? v.cls ?? '' : ''].join(' ').trim();
+        const inner = v && typeof v === 'object' && v.href ? <a href={v.href}>{v.text}</a> : text(v);
+        return c.key === rowHeader ? <th scope="row" class={cls}>{inner}</th> : <td class={cls}>{inner}</td>;
+      })}</tr>)}
+    </tbody>
+  </table>
+</div>
+{note && <p class="tbl-note">{note}</p>}

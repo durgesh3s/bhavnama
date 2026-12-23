@@ -1,0 +1,26 @@
+---
+import type { PageEntry, FaqItem } from '../seo/types';
+import Head from './Head.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PreviewBanner from '../components/PreviewBanner.astro';
+interface Props { entry: PageEntry; faqs?: FaqItem[]; showPreviewBanner?: boolean; og?: string }
+const { entry, faqs, showPreviewBanner = false, og } = Astro.props;
+---
+<!doctype html>
+<html lang={entry.lang === 'hi' ? 'hi' : 'en-IN'}>
+  <head><Head entry={entry} faqs={faqs} og={og} /></head>
+  <body>
+    <Header entry={entry} />
+    <main id="main" class="wrap" tabindex="-1">
+      <Breadcrumbs crumbs={entry.crumbs} />
+      <PreviewBanner lang={entry.lang} show={showPreviewBanner} />
+      <slot />
+    </main>
+    <Footer lang={entry.lang} />
+  </body>
+</html>
+<script>
+  import '../scripts/site.ts';
+</script>

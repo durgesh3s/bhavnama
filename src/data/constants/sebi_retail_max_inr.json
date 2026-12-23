@@ -1,0 +1,10 @@
+{
+  "key": "sebi_retail_max_inr",
+  "label": "SEBI IPO retail individual investor max application",
+  "value": 200000,
+  "unit": "INR",
+  "source_url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf",
+  "source_name": "SEBI FAQ on issue of capital and disclosure (retail individual investor definition)",
+  "checked_on": "2026-12-24",
+  "note": "SEBI FAQ text (search excerpt): retail individual investor applies for value not more than Rs 2,00,000. PDF body not decodable in this session."
+}

@@ -1,0 +1,10 @@
+{
+  "key": "sebi_bhni_min_inr",
+  "label": "SEBI bNII (big HNI) minimum application",
+  "value": null,
+  "unit": "INR",
+  "source_url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf",
+  "source_name": "SEBI ICDR / FAQ (not confirmed)",
+  "checked_on": "2026-12-24",
+  "note": "Only secondary sources state Rs 10 lakh+ for bNII; not confirmed from SEBI text. Left null."
+}

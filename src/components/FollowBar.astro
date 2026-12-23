@@ -1,0 +1,10 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+import { OPERATOR } from '../config';
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+---
+<div class="bar" style="margin-top:10px">
+  <a class="btn wa sm" href={OPERATOR.whatsappChannel} rel="noopener nofollow">{t(lang, 'followWa')}</a>
+  <a class="btn tg sm" href={OPERATOR.telegram} rel="noopener nofollow">{t(lang, 'followTg')}</a>
+</div>

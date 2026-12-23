@@ -1,0 +1,26 @@
+---
+import ChangeBadge from './ChangeBadge.astro';
+import type { Change } from '../lib/format';
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+interface Props {
+  label: string; value: string | null; unit?: string; date?: string; change?: Change | null; changeDec?: 0 | 2 | 'auto';
+  goodWhen?: 'up' | 'down' | 'none'; note?: string; extra?: { k: string; v: string }[]; tag?: string; tagKind?: 'ok' | 'no' | 'mut' | ''; lang?: Lang;
+}
+const { label, value, unit = '', date, change, changeDec = 'auto', goodWhen = 'none', note, extra = [], tag, tagKind = '', lang = 'en' } = Astro.props;
+---
+<section class="answer" aria-label={label}>
+  <div class="lbl">{label}{tag && <> <span class={`tag ${tagKind}`}>{tag}</span></>}</div>
+  <div class="big">
+    {value ? <span class="val num">{value}</span> : <span class="val">—</span>}
+    {unit && <span class="unit">{unit}</span>}
+    {!value && <span class="unit">{t(lang, 'notAvailable')}</span>}
+  </div>
+  <div class="meta">
+    {date && <span>{date}</span>}
+    {change && <ChangeBadge change={change} dec={changeDec} lang={lang} goodWhen={goodWhen} />}
+    {note && <span>{note}</span>}
+  </div>
+  {extra.length > 0 && <div class="extra">{extra.map((e) => <div><b class="num">{e.v}</b><span>{e.k}</span></div>)}</div>}
+  <slot />
+</section>

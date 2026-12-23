@@ -1,0 +1,7 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+import { SITE_MODE } from '../config';
+const { lang = 'en', show = true } = Astro.props as { lang?: Lang; show?: boolean };
+---
+{SITE_MODE === 'preview' && show && <div class="banner preview" role="note">{t(lang, 'previewBanner')}</div>}

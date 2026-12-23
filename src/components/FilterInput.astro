@@ -1,0 +1,9 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+/** Client-side filter for a table or list: target is a CSS selector for the container whose rows (tr, li) get filtered. */
+interface Props { target: string; label: string; lang?: Lang }
+const { target, label, lang = 'en' } = Astro.props;
+---
+<div class="field" style="margin:8px 0"><label for={`f-${target.replace(/\W/g, '')}`}>{label}</label>
+<input type="search" id={`f-${target.replace(/\W/g, '')}`} data-filter={target} placeholder={t(lang, 'filterPh')} autocomplete="off" /></div>

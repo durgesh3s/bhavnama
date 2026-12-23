@@ -1,0 +1,9 @@
+---
+import { ADS_ENABLED, ADSENSE_PUB_ID } from '../config';
+/** slot: 1 after answer box, 2 mid-content, 3 before footer. Never place inside calculators or near inputs. */
+const { slot = 1 } = Astro.props as { slot?: 1 | 2 | 3 };
+const on = ADS_ENABLED && !!ADSENSE_PUB_ID;
+---
+<aside class={`ad ad-s${slot}`} data-on={on ? 'true' : 'false'} aria-label="Advertisement">
+  {on && <ins class="adsbygoogle" style="display:block" data-ad-client={`ca-${ADSENSE_PUB_ID}`} data-ad-format="auto" data-full-width-responsive="true"></ins>}
+</aside>

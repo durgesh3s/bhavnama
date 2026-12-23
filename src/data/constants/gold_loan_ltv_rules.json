@@ -1,0 +1,23 @@
+{
+  "key": "gold_loan_ltv_rules",
+  "label": "RBI maximum LTV for gold loans by loan size",
+  "value": [
+    {
+      "max_loan_inr": 250000,
+      "ltv_pct": 85
+    },
+    {
+      "max_loan_inr": 500000,
+      "ltv_pct": 80
+    },
+    {
+      "max_loan_inr": null,
+      "ltv_pct": 75
+    }
+  ],
+  "unit": "%",
+  "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12859",
+  "source_name": "RBI Master Direction - Lending Against Gold and Silver Collateral Directions, 2025 (para 19)",
+  "checked_on": "2026-12-24",
+  "note": "Verified on the RBI page (para 19): <=Rs 2.5 lakh 85%; >Rs 2.5 lakh and <=Rs 5 lakh 80%; >Rs 5 lakh 75%. max_loan_inr null = no upper bound. Per-borrower consumption-loan basis, including interest."
+}

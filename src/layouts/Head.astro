@@ -1,0 +1,31 @@
+---
+import type { PageEntry, FaqItem } from '../seo/types';
+import { SITE_NAME, SITE_URL, absUrl, ADS_ENABLED, ADSENSE_PUB_ID, CLARITY_ID, CF_ANALYTICS_TOKEN } from '../config';
+import { breadcrumbLd, faqLd, homeLd } from '../seo/jsonld';
+import '../styles/global.css';
+interface Props { entry: PageEntry; faqs?: FaqItem[]; og?: string }
+const { entry, faqs = [], og } = Astro.props;
+const canonical = absUrl(entry.url);
+const robots = entry.indexable ? 'index,follow,max-image-preview:large,max-snippet:-1' : 'noindex,follow';
+const alt = entry.alternate ? absUrl(entry.alternate) : null;
+const en = entry.lang === 'en' ? canonical : alt; const hi = entry.lang === 'hi' ? canonical : alt;
+const ld = [breadcrumbLd(entry), ...(faqs.length ? [faqLd(faqs)] : []), ...(entry.type === 'home' ? homeLd() : []), ...(entry.jsonld ?? [])];
+const image = absUrl(og ?? (entry.props.og as string | undefined) ?? '/og/default.png');
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{entry.title}</title>
+<meta name="description" content={entry.description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonical} />
+{en && hi && <><link rel="alternate" hreflang="en-IN" href={en} /><link rel="alternate" hreflang="hi-IN" href={hi} /><link rel="alternate" hreflang="x-default" href={en} /></>}
+<meta property="og:type" content="website" /><meta property="og:site_name" content={SITE_NAME} /><meta property="og:title" content={entry.title} /><meta property="og:description" content={entry.description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={image} /><meta property="og:locale" content={entry.lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={entry.title} /><meta name="twitter:description" content={entry.description} /><meta name="twitter:image" content={image} />
+<meta name="theme-color" content="#14342b" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+{ADS_ENABLED && ADSENSE_PUB_ID && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADSENSE_PUB_ID}`} crossorigin="anonymous"></script>}
+{CF_ANALYTICS_TOKEN && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>}
+{CLARITY_ID && <script type="text/javascript" set:html={`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`} />}

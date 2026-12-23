@@ -1,0 +1,10 @@
+{
+  "key": "msp_table",
+  "label": "MSP for Rabi 2027-28 with previous season (2026-27)",
+  "value": null,
+  "unit": "INR per quintal",
+  "source_url": "https://www.pib.gov.in/PressReleasepage.aspx?PRID=2316941&reg=48&lang=1",
+  "source_name": "PIB press release PRID 2316941 (not readable)",
+  "checked_on": "2026-12-24",
+  "note": "PIB page could not be fetched (401/403). Figures reported in search excerpts but NOT verified from PIB, so value left null. Reported (unverified) 2027-28 / 2026-27 pairs: wheat 2610/2585; barley 2286/2150; gram 5958/5875; lentil (masur) 7390/7000 (one source says +390); rapeseed-mustard 6613/6200; safflower 7215 (+675). Verify on PIB before filling the table."
+}

@@ -1,0 +1,7 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+import { fmtDateTimeIST } from '../lib/format';
+const { iso, lang = 'en' } = Astro.props as { iso: string; lang?: Lang };
+---
+<span class="muted small">{t(lang, 'lastUpdated')}: <time datetime={iso}>{fmtDateTimeIST(iso, lang)}</time></span>

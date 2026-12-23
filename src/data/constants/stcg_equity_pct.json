@@ -1,0 +1,10 @@
+{
+  "key": "stcg_equity_pct",
+  "label": "STCG on listed equity (s.111A, STT paid)",
+  "value": 20,
+  "unit": "%",
+  "source_url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2026-27.pdf",
+  "source_name": "CBDT e-Filing ITR-3 validation rules AY 2026-27 (s.111A)",
+  "checked_on": "2026-12-24",
+  "note": "Official CBDT validation-rule excerpt shows STCG @ 20% under s.111A for STT-paid listed shares. Read via search excerpt; PDF body not decodable in this session."
+}

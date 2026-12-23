@@ -1,0 +1,10 @@
+{
+  "key": "stt_note",
+  "label": "STT note",
+  "value": null,
+  "unit": null,
+  "source_url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-new-capital-gains-taxation-regime-pdf",
+  "source_name": "Income Tax Dept FAQ (partial)",
+  "checked_on": "2026-12-24",
+  "note": "FAQ excerpt says s.112A/111A apply only where STT is paid on acquisition and transfer of listed equity. Exact STT rate note not verified from an official page; left null."
+}

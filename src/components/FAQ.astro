@@ -1,0 +1,10 @@
+---
+import type { FaqItem, Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+interface Props { items: FaqItem[]; lang?: Lang; open?: boolean }
+const { items, lang = 'en' } = Astro.props;
+---
+{items.length > 0 && (
+<section aria-labelledby="faq-h"><h2 id="faq-h">{t(lang, 'faq')}</h2>
+{items.map((f) => <details class="faq"><summary>{f.q}</summary><div class="ans" set:html={f.a}></div></details>)}
+</section>)}

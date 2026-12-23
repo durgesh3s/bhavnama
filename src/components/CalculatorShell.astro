@@ -1,0 +1,7 @@
+---
+import type { Lang } from '../seo/types';
+/** Wrap a Preact calculator island. Sets the aria-live region contract. Never place AdSlot inside. */
+interface Props { title?: string; lang?: Lang }
+const { title } = Astro.props;
+---
+<section class="calc" aria-label={title ?? 'Calculator'}><slot /></section>

@@ -1,0 +1,119 @@
+{
+  "checked_on": "2026-12-24",
+  "provisional": true,
+  "source_notes": "PROVISIONAL. No NSE or BSE 2027 trading holiday circular was found on nseindia.com / bseindia.com when checked (third-party sites said the 2027 lists were not yet published). Dates are from calendarlabs.com NSE and BSE 2027 pages. Oct 29 Diwali Laxmi Pujan is in calendarlabs NSE list and swastika.co.in list (swastika calls its list official, not verified). Muharram Jun 16 agrees with calendarlabs and swastika (goodreturns says Jun 15). Muhurat trading: not announced in any source checked, so null. Weekend holidays (Saturday/Sunday entries such as Christmas, Independence Day) excluded. BSE list = calendarlabs BSE page (9 entries) plus Oct 29 from the NSE/swastika lists; BSE calendarlabs page did not list Oct 29, so that entry is less certain for BSE.",
+  "exchanges": {
+    "NSE": {
+      "source_url": "https://www.calendarlabs.com/nse-market-holidays-2027/",
+      "holidays": [
+        {
+          "date": "2027-01-26",
+          "name": "Republic Day",
+          "name_hi": "गणतंत्र दिवस"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Id-ul-Fitr (Ramzan Id)",
+          "name_hi": "ईद-उल-फ़ित्र"
+        },
+        {
+          "date": "2027-03-22",
+          "name": "Holi",
+          "name_hi": "होली"
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday",
+          "name_hi": "गुड फ्राइडे"
+        },
+        {
+          "date": "2027-04-14",
+          "name": "Dr. Babasaheb Ambedkar Jayanti",
+          "name_hi": "डॉ. बी.आर. अंबेडकर जयंती"
+        },
+        {
+          "date": "2027-04-15",
+          "name": "Ram Navami",
+          "name_hi": "राम नवमी"
+        },
+        {
+          "date": "2027-04-19",
+          "name": "Mahavir Jayanti",
+          "name_hi": "महावीर जयंती"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Bakri Id (Eid ul-Adha)",
+          "name_hi": "बकरीद (ईद-उल-अज़हा)"
+        },
+        {
+          "date": "2027-06-16",
+          "name": "Muharram",
+          "name_hi": "मुहर्रम"
+        },
+        {
+          "date": "2027-10-29",
+          "name": "Diwali Laxmi Pujan",
+          "name_hi": "दिवाली लक्ष्मी पूजन"
+        }
+      ],
+      "muhurat": null
+    },
+    "BSE": {
+      "source_url": "https://www.calendarlabs.com/bse-market-holidays-2027/",
+      "holidays": [
+        {
+          "date": "2027-01-26",
+          "name": "Republic Day",
+          "name_hi": "गणतंत्र दिवस"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Id-ul-Fitr (Ramzan Id)",
+          "name_hi": "ईद-उल-फ़ित्र"
+        },
+        {
+          "date": "2027-03-22",
+          "name": "Holi",
+          "name_hi": "होली"
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday",
+          "name_hi": "गुड फ्राइडे"
+        },
+        {
+          "date": "2027-04-14",
+          "name": "Dr. Babasaheb Ambedkar Jayanti",
+          "name_hi": "डॉ. बी.आर. अंबेडकर जयंती"
+        },
+        {
+          "date": "2027-04-15",
+          "name": "Ram Navami",
+          "name_hi": "राम नवमी"
+        },
+        {
+          "date": "2027-04-19",
+          "name": "Mahavir Jayanti",
+          "name_hi": "महावीर जयंती"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Bakri Id (Eid ul-Adha)",
+          "name_hi": "बकरीद (ईद-उल-अज़हा)"
+        },
+        {
+          "date": "2027-06-16",
+          "name": "Muharram",
+          "name_hi": "मुहर्रम"
+        },
+        {
+          "date": "2027-10-29",
+          "name": "Diwali Laxmi Pujan",
+          "name_hi": "दिवाली लक्ष्मी पूजन"
+        }
+      ],
+      "muhurat": null
+    }
+  }
+}

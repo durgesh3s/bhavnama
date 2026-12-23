@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import type { PageEntry } from '../../seo/types';
+const { entry } = Astro.props as { entry: PageEntry };
+---
+<Base entry={entry}><div class="page-head"><h1>{entry.h1}</h1></div><p>Foundation placeholder.</p></Base>

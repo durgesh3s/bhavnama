@@ -1,0 +1,11 @@
+---
+/** Same-URL tabs. All panels are in the HTML (crawlable); script toggles hidden. Provide panels through named slots tab-0, tab-1... */
+interface Props { id: string; labels: string[]; initial?: number }
+const { id, labels, initial = 0 } = Astro.props;
+---
+<div data-tabs={id}>
+  <div class="tabs" role="tablist" aria-label={id}>
+    {labels.map((l, i) => <button role="tab" type="button" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === initial ? 'true' : 'false'} tabindex={i === initial ? 0 : -1}>{l}</button>)}
+  </div>
+  {labels.map((_, i) => <div role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== initial} style="margin-top:12px"><slot name={`tab-${i}`} /></div>)}
+</div>

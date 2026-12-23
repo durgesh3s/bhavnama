@@ -1,0 +1,33 @@
+{
+  "name": "aaj-ka-bhav",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "data": "tsx scripts/data/run.ts",
+    "dev": "astro dev",
+    "build": "TZ=Asia/Kolkata astro build && tsx scripts/seo-lint.ts",
+    "build:prod": "SITE_MODE=production npm run build",
+    "lint:seo": "tsx scripts/seo-lint.ts",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "lh": "tsx scripts/lighthouse.ts"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "astro": "^7.5.3",
+    "preact": "^11.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

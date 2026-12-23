@@ -1,0 +1,10 @@
+{
+  "key": "gold_import_duty_pct",
+  "label": "Gold import duty (basic customs duty 10% + AIDC 5%), excluding IGST",
+  "value": 15,
+  "unit": "%",
+  "source_url": "https://www.businesstoday.in/latest/economy/story/will-the-hike-in-customs-duty-on-gold-silver-reduce-indias-import-bill-531333-2026-05-13",
+  "source_name": "Customs duty hike effective 13 May 2026 (as reported by Business Today and Kitco; CBIC notification page could not be fetched)",
+  "checked_on": "2026-12-24",
+  "note": "NEEDS OWNER RE-CHECK against the CBIC customs notification before launch. Reported structure: 10% BCD + 5% AIDC = 15%, up from about 6% before 13 May 2026."
+}

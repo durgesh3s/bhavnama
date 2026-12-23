@@ -1,0 +1,8 @@
+---
+import type { Crumb } from '../seo/types';
+interface Props { crumbs: Crumb[] }
+const { crumbs } = Astro.props;
+---
+{crumbs.length > 1 && (
+<nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.url}>{c.name}</a>}</li>)}</ol></nav>
+)}

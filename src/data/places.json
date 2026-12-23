@@ -1,0 +1,896 @@
+[
+  {
+    "slug": "amaravati",
+    "name": "Amaravati",
+    "name_hi": "अमरावती",
+    "state_slug": "andhra-pradesh",
+    "aliases": [
+      "Amravati"
+    ],
+    "lat": 16.51,
+    "lng": 80.52,
+    "is_capital": true
+  },
+  {
+    "slug": "itanagar",
+    "name": "Itanagar",
+    "name_hi": "इटानगर",
+    "state_slug": "arunachal-pradesh",
+    "aliases": [],
+    "lat": 27.08,
+    "lng": 93.61,
+    "is_capital": true
+  },
+  {
+    "slug": "dispur",
+    "name": "Dispur",
+    "name_hi": "दिसपुर",
+    "state_slug": "assam",
+    "aliases": [],
+    "lat": 26.14,
+    "lng": 91.79,
+    "is_capital": true
+  },
+  {
+    "slug": "patna",
+    "name": "Patna",
+    "name_hi": "पटना",
+    "state_slug": "bihar",
+    "aliases": [],
+    "lat": 25.59,
+    "lng": 85.14,
+    "is_capital": true
+  },
+  {
+    "slug": "raipur",
+    "name": "Raipur",
+    "name_hi": "रायपुर",
+    "state_slug": "chhattisgarh",
+    "aliases": [],
+    "lat": 21.25,
+    "lng": 81.63,
+    "is_capital": true
+  },
+  {
+    "slug": "panaji",
+    "name": "Panaji",
+    "name_hi": "पणजी",
+    "state_slug": "goa",
+    "aliases": [
+      "Panjim",
+      "Panaji"
+    ],
+    "lat": 15.49,
+    "lng": 73.83,
+    "is_capital": true
+  },
+  {
+    "slug": "gandhinagar",
+    "name": "Gandhinagar",
+    "name_hi": "गांधीनगर",
+    "state_slug": "gujarat",
+    "aliases": [],
+    "lat": 23.22,
+    "lng": 72.65,
+    "is_capital": true
+  },
+  {
+    "slug": "chandigarh",
+    "name": "Chandigarh",
+    "name_hi": "चंडीगढ़",
+    "state_slug": "chandigarh",
+    "aliases": [
+      "Chandigarh (Punjab and Haryana capital)"
+    ],
+    "lat": 30.73,
+    "lng": 76.78,
+    "is_capital": true
+  },
+  {
+    "slug": "shimla",
+    "name": "Shimla",
+    "name_hi": "शिमला",
+    "state_slug": "himachal-pradesh",
+    "aliases": [],
+    "lat": 31.1,
+    "lng": 77.17,
+    "is_capital": true
+  },
+  {
+    "slug": "ranchi",
+    "name": "Ranchi",
+    "name_hi": "रांची",
+    "state_slug": "jharkhand",
+    "aliases": [
+      "Ranchi"
+    ],
+    "lat": 23.34,
+    "lng": 85.31,
+    "is_capital": true
+  },
+  {
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "name_hi": "बेंगलुरु",
+    "state_slug": "karnataka",
+    "aliases": [
+      "Bangalore"
+    ],
+    "lat": 12.97,
+    "lng": 77.59,
+    "is_capital": true
+  },
+  {
+    "slug": "thiruvananthapuram",
+    "name": "Thiruvananthapuram",
+    "name_hi": "तिरुवनंतपुरम",
+    "state_slug": "kerala",
+    "aliases": [
+      "Trivandrum"
+    ],
+    "lat": 8.52,
+    "lng": 76.94,
+    "is_capital": true
+  },
+  {
+    "slug": "bhopal",
+    "name": "Bhopal",
+    "name_hi": "भोपाल",
+    "state_slug": "madhya-pradesh",
+    "aliases": [],
+    "lat": 23.26,
+    "lng": 77.41,
+    "is_capital": true
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "name_hi": "मुंबई",
+    "state_slug": "maharashtra",
+    "aliases": [
+      "Bombay"
+    ],
+    "lat": 19.08,
+    "lng": 72.88,
+    "is_capital": true
+  },
+  {
+    "slug": "imphal",
+    "name": "Imphal",
+    "name_hi": "इंफाल",
+    "state_slug": "manipur",
+    "aliases": [],
+    "lat": 24.82,
+    "lng": 93.95,
+    "is_capital": true
+  },
+  {
+    "slug": "shillong",
+    "name": "Shillong",
+    "name_hi": "शिलांग",
+    "state_slug": "meghalaya",
+    "aliases": [],
+    "lat": 25.58,
+    "lng": 91.89,
+    "is_capital": true
+  },
+  {
+    "slug": "aizawl",
+    "name": "Aizawl",
+    "name_hi": "आइज़ोल",
+    "state_slug": "mizoram",
+    "aliases": [
+      "Aizawl"
+    ],
+    "lat": 23.73,
+    "lng": 92.72,
+    "is_capital": true
+  },
+  {
+    "slug": "kohima",
+    "name": "Kohima",
+    "name_hi": "कोहिमा",
+    "state_slug": "nagaland",
+    "aliases": [],
+    "lat": 25.67,
+    "lng": 94.11,
+    "is_capital": true
+  },
+  {
+    "slug": "bhubaneswar",
+    "name": "Bhubaneswar",
+    "name_hi": "भुवनेश्वर",
+    "state_slug": "odisha",
+    "aliases": [],
+    "lat": 20.3,
+    "lng": 85.82,
+    "is_capital": true
+  },
+  {
+    "slug": "jaipur",
+    "name": "Jaipur",
+    "name_hi": "जयपुर",
+    "state_slug": "rajasthan",
+    "aliases": [],
+    "lat": 26.91,
+    "lng": 75.79,
+    "is_capital": true
+  },
+  {
+    "slug": "gangtok",
+    "name": "Gangtok",
+    "name_hi": "गंगटोक",
+    "state_slug": "sikkim",
+    "aliases": [],
+    "lat": 27.33,
+    "lng": 88.61,
+    "is_capital": true
+  },
+  {
+    "slug": "chennai",
+    "name": "Chennai",
+    "name_hi": "चेन्नई",
+    "state_slug": "tamil-nadu",
+    "aliases": [
+      "Madras"
+    ],
+    "lat": 13.08,
+    "lng": 80.27,
+    "is_capital": true
+  },
+  {
+    "slug": "hyderabad",
+    "name": "Hyderabad",
+    "name_hi": "हैदराबाद",
+    "state_slug": "telangana",
+    "aliases": [],
+    "lat": 17.39,
+    "lng": 78.49,
+    "is_capital": true
+  },
+  {
+    "slug": "agartala",
+    "name": "Agartala",
+    "name_hi": "अगरतला",
+    "state_slug": "tripura",
+    "aliases": [],
+    "lat": 23.84,
+    "lng": 91.28,
+    "is_capital": true
+  },
+  {
+    "slug": "lucknow",
+    "name": "Lucknow",
+    "name_hi": "लखनऊ",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 26.85,
+    "lng": 80.95,
+    "is_capital": true
+  },
+  {
+    "slug": "dehradun",
+    "name": "Dehradun",
+    "name_hi": "देहरादून",
+    "state_slug": "uttarakhand",
+    "aliases": [],
+    "lat": 30.32,
+    "lng": 78.03,
+    "is_capital": true
+  },
+  {
+    "slug": "kolkata",
+    "name": "Kolkata",
+    "name_hi": "कोलकाता",
+    "state_slug": "west-bengal",
+    "aliases": [
+      "Calcutta"
+    ],
+    "lat": 22.57,
+    "lng": 88.36,
+    "is_capital": true
+  },
+  {
+    "slug": "port-blair",
+    "name": "Port Blair",
+    "name_hi": "पोर्ट ब्लेयर",
+    "state_slug": "andaman-and-nicobar-islands",
+    "aliases": [],
+    "lat": 11.62,
+    "lng": 92.73,
+    "is_capital": true
+  },
+  {
+    "slug": "daman",
+    "name": "Daman",
+    "name_hi": "दमन",
+    "state_slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+    "aliases": [],
+    "lat": 20.4,
+    "lng": 72.83,
+    "is_capital": true
+  },
+  {
+    "slug": "srinagar",
+    "name": "Srinagar",
+    "name_hi": "श्रीनगर",
+    "state_slug": "jammu-and-kashmir",
+    "aliases": [],
+    "lat": 34.08,
+    "lng": 74.8,
+    "is_capital": true
+  },
+  {
+    "slug": "leh",
+    "name": "Leh",
+    "name_hi": "लेह",
+    "state_slug": "ladakh",
+    "aliases": [],
+    "lat": 34.17,
+    "lng": 77.58,
+    "is_capital": true
+  },
+  {
+    "slug": "kavaratti",
+    "name": "Kavaratti",
+    "name_hi": "कवरत्ती",
+    "state_slug": "lakshadweep",
+    "aliases": [],
+    "lat": 10.57,
+    "lng": 72.64,
+    "is_capital": true
+  },
+  {
+    "slug": "puducherry",
+    "name": "Puducherry",
+    "name_hi": "पुदुचेरी",
+    "state_slug": "puducherry",
+    "aliases": [
+      "Pondicherry"
+    ],
+    "lat": 11.93,
+    "lng": 79.83,
+    "is_capital": true
+  },
+  {
+    "slug": "delhi",
+    "name": "Delhi",
+    "name_hi": "दिल्ली",
+    "state_slug": "delhi",
+    "aliases": [
+      "New Delhi"
+    ],
+    "lat": 28.61,
+    "lng": 77.21,
+    "is_capital": true
+  },
+  {
+    "slug": "pune",
+    "name": "Pune",
+    "name_hi": "पुणे",
+    "state_slug": "maharashtra",
+    "aliases": [],
+    "lat": 18.52,
+    "lng": 73.86,
+    "is_capital": false
+  },
+  {
+    "slug": "nagpur",
+    "name": "Nagpur",
+    "name_hi": "नागपुर",
+    "state_slug": "maharashtra",
+    "aliases": [],
+    "lat": 21.15,
+    "lng": 79.09,
+    "is_capital": false
+  },
+  {
+    "slug": "nashik",
+    "name": "Nashik",
+    "name_hi": "नासिक",
+    "state_slug": "maharashtra",
+    "aliases": [
+      "Nasik"
+    ],
+    "lat": 19.99,
+    "lng": 73.79,
+    "is_capital": false
+  },
+  {
+    "slug": "thane",
+    "name": "Thane",
+    "name_hi": "ठाणे",
+    "state_slug": "maharashtra",
+    "aliases": [],
+    "lat": 19.22,
+    "lng": 72.98,
+    "is_capital": false
+  },
+  {
+    "slug": "chhatrapati-sambhajinagar",
+    "name": "Chhatrapati Sambhajinagar",
+    "name_hi": "छत्रपति संभाजीनगर",
+    "state_slug": "maharashtra",
+    "aliases": [
+      "Aurangabad"
+    ],
+    "lat": 19.88,
+    "lng": 75.34,
+    "is_capital": false
+  },
+  {
+    "slug": "howrah",
+    "name": "Howrah",
+    "name_hi": "हावड़ा",
+    "state_slug": "west-bengal",
+    "aliases": [],
+    "lat": 22.59,
+    "lng": 88.31,
+    "is_capital": false
+  },
+  {
+    "slug": "siliguri",
+    "name": "Siliguri",
+    "name_hi": "सिलीगुड़ी",
+    "state_slug": "west-bengal",
+    "aliases": [],
+    "lat": 26.71,
+    "lng": 88.43,
+    "is_capital": false
+  },
+  {
+    "slug": "mysuru",
+    "name": "Mysuru",
+    "name_hi": "मैसूरु",
+    "state_slug": "karnataka",
+    "aliases": [
+      "Mysore"
+    ],
+    "lat": 12.3,
+    "lng": 76.64,
+    "is_capital": false
+  },
+  {
+    "slug": "mangaluru",
+    "name": "Mangaluru",
+    "name_hi": "मंगलुरु",
+    "state_slug": "karnataka",
+    "aliases": [
+      "Mangalore"
+    ],
+    "lat": 12.91,
+    "lng": 74.86,
+    "is_capital": false
+  },
+  {
+    "slug": "coimbatore",
+    "name": "Coimbatore",
+    "name_hi": "कोयंबटूर",
+    "state_slug": "tamil-nadu",
+    "aliases": [],
+    "lat": 11.02,
+    "lng": 76.97,
+    "is_capital": false
+  },
+  {
+    "slug": "madurai",
+    "name": "Madurai",
+    "name_hi": "मदुरै",
+    "state_slug": "tamil-nadu",
+    "aliases": [],
+    "lat": 9.93,
+    "lng": 78.12,
+    "is_capital": false
+  },
+  {
+    "slug": "tiruchirappalli",
+    "name": "Tiruchirappalli",
+    "name_hi": "तिरुचिरापल्ली",
+    "state_slug": "tamil-nadu",
+    "aliases": [
+      "Trichy"
+    ],
+    "lat": 10.79,
+    "lng": 78.7,
+    "is_capital": false
+  },
+  {
+    "slug": "visakhapatnam",
+    "name": "Visakhapatnam",
+    "name_hi": "विशाखापट्टनम",
+    "state_slug": "andhra-pradesh",
+    "aliases": [
+      "Vizag"
+    ],
+    "lat": 17.69,
+    "lng": 83.22,
+    "is_capital": false
+  },
+  {
+    "slug": "vijayawada",
+    "name": "Vijayawada",
+    "name_hi": "विजयवाड़ा",
+    "state_slug": "andhra-pradesh",
+    "aliases": [],
+    "lat": 16.51,
+    "lng": 80.65,
+    "is_capital": false
+  },
+  {
+    "slug": "tirupati",
+    "name": "Tirupati",
+    "name_hi": "तिरुपति",
+    "state_slug": "andhra-pradesh",
+    "aliases": [],
+    "lat": 13.63,
+    "lng": 79.42,
+    "is_capital": false
+  },
+  {
+    "slug": "warangal",
+    "name": "Warangal",
+    "name_hi": "वारंगल",
+    "state_slug": "telangana",
+    "aliases": [],
+    "lat": 17.97,
+    "lng": 79.59,
+    "is_capital": false
+  },
+  {
+    "slug": "kochi",
+    "name": "Kochi",
+    "name_hi": "कोच्चि",
+    "state_slug": "kerala",
+    "aliases": [
+      "Cochin"
+    ],
+    "lat": 9.93,
+    "lng": 76.27,
+    "is_capital": false
+  },
+  {
+    "slug": "kozhikode",
+    "name": "Kozhikode",
+    "name_hi": "कोझिकोड",
+    "state_slug": "kerala",
+    "aliases": [
+      "Calicut"
+    ],
+    "lat": 11.25,
+    "lng": 75.78,
+    "is_capital": false
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad",
+    "name_hi": "अहमदाबाद",
+    "state_slug": "gujarat",
+    "aliases": [],
+    "lat": 23.02,
+    "lng": 72.57,
+    "is_capital": false
+  },
+  {
+    "slug": "surat",
+    "name": "Surat",
+    "name_hi": "सूरत",
+    "state_slug": "gujarat",
+    "aliases": [],
+    "lat": 21.17,
+    "lng": 72.83,
+    "is_capital": false
+  },
+  {
+    "slug": "vadodara",
+    "name": "Vadodara",
+    "name_hi": "वडोदरा",
+    "state_slug": "gujarat",
+    "aliases": [
+      "Baroda"
+    ],
+    "lat": 22.31,
+    "lng": 73.18,
+    "is_capital": false
+  },
+  {
+    "slug": "rajkot",
+    "name": "Rajkot",
+    "name_hi": "राजकोट",
+    "state_slug": "gujarat",
+    "aliases": [],
+    "lat": 22.3,
+    "lng": 70.8,
+    "is_capital": false
+  },
+  {
+    "slug": "indore",
+    "name": "Indore",
+    "name_hi": "इंदौर",
+    "state_slug": "madhya-pradesh",
+    "aliases": [],
+    "lat": 22.72,
+    "lng": 75.86,
+    "is_capital": false
+  },
+  {
+    "slug": "jabalpur",
+    "name": "Jabalpur",
+    "name_hi": "जबलपुर",
+    "state_slug": "madhya-pradesh",
+    "aliases": [],
+    "lat": 23.18,
+    "lng": 79.99,
+    "is_capital": false
+  },
+  {
+    "slug": "gwalior",
+    "name": "Gwalior",
+    "name_hi": "ग्वालियर",
+    "state_slug": "madhya-pradesh",
+    "aliases": [],
+    "lat": 26.22,
+    "lng": 78.18,
+    "is_capital": false
+  },
+  {
+    "slug": "jodhpur",
+    "name": "Jodhpur",
+    "name_hi": "जोधपुर",
+    "state_slug": "rajasthan",
+    "aliases": [],
+    "lat": 26.24,
+    "lng": 73.02,
+    "is_capital": false
+  },
+  {
+    "slug": "kota",
+    "name": "Kota",
+    "name_hi": "कोटा",
+    "state_slug": "rajasthan",
+    "aliases": [],
+    "lat": 25.21,
+    "lng": 75.86,
+    "is_capital": false
+  },
+  {
+    "slug": "udaipur",
+    "name": "Udaipur",
+    "name_hi": "उदयपुर",
+    "state_slug": "rajasthan",
+    "aliases": [],
+    "lat": 24.59,
+    "lng": 73.71,
+    "is_capital": false
+  },
+  {
+    "slug": "kanpur",
+    "name": "Kanpur",
+    "name_hi": "कानपुर",
+    "state_slug": "uttar-pradesh",
+    "aliases": [
+      "Cawnpore"
+    ],
+    "lat": 26.45,
+    "lng": 80.35,
+    "is_capital": false
+  },
+  {
+    "slug": "ghaziabad",
+    "name": "Ghaziabad",
+    "name_hi": "गाज़ियाबाद",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 28.67,
+    "lng": 77.45,
+    "is_capital": false
+  },
+  {
+    "slug": "noida",
+    "name": "Noida",
+    "name_hi": "नोएडा",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 28.54,
+    "lng": 77.39,
+    "is_capital": false
+  },
+  {
+    "slug": "agra",
+    "name": "Agra",
+    "name_hi": "आगरा",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 27.18,
+    "lng": 78.02,
+    "is_capital": false
+  },
+  {
+    "slug": "varanasi",
+    "name": "Varanasi",
+    "name_hi": "वाराणसी",
+    "state_slug": "uttar-pradesh",
+    "aliases": [
+      "Banaras",
+      "Kashi"
+    ],
+    "lat": 25.32,
+    "lng": 83.01,
+    "is_capital": false
+  },
+  {
+    "slug": "prayagraj",
+    "name": "Prayagraj",
+    "name_hi": "प्रयागराज",
+    "state_slug": "uttar-pradesh",
+    "aliases": [
+      "Allahabad"
+    ],
+    "lat": 25.44,
+    "lng": 81.85,
+    "is_capital": false
+  },
+  {
+    "slug": "meerut",
+    "name": "Meerut",
+    "name_hi": "मेरठ",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 28.98,
+    "lng": 77.71,
+    "is_capital": false
+  },
+  {
+    "slug": "bareilly",
+    "name": "Bareilly",
+    "name_hi": "बरेली",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 28.37,
+    "lng": 79.42,
+    "is_capital": false
+  },
+  {
+    "slug": "moradabad",
+    "name": "Moradabad",
+    "name_hi": "मुरादाबाद",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 28.84,
+    "lng": 78.77,
+    "is_capital": false
+  },
+  {
+    "slug": "gorakhpur",
+    "name": "Gorakhpur",
+    "name_hi": "गोरखपुर",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 26.76,
+    "lng": 83.37,
+    "is_capital": false
+  },
+  {
+    "slug": "aligarh",
+    "name": "Aligarh",
+    "name_hi": "अलीगढ़",
+    "state_slug": "uttar-pradesh",
+    "aliases": [],
+    "lat": 27.88,
+    "lng": 78.08,
+    "is_capital": false
+  },
+  {
+    "slug": "ludhiana",
+    "name": "Ludhiana",
+    "name_hi": "लुधियाना",
+    "state_slug": "punjab",
+    "aliases": [],
+    "lat": 30.9,
+    "lng": 75.85,
+    "is_capital": false
+  },
+  {
+    "slug": "amritsar",
+    "name": "Amritsar",
+    "name_hi": "अमृतसर",
+    "state_slug": "punjab",
+    "aliases": [],
+    "lat": 31.63,
+    "lng": 74.87,
+    "is_capital": false
+  },
+  {
+    "slug": "jalandhar",
+    "name": "Jalandhar",
+    "name_hi": "जालंधर",
+    "state_slug": "punjab",
+    "aliases": [
+      "Jullundur"
+    ],
+    "lat": 31.33,
+    "lng": 75.58,
+    "is_capital": false
+  },
+  {
+    "slug": "patiala",
+    "name": "Patiala",
+    "name_hi": "पटियाला",
+    "state_slug": "punjab",
+    "aliases": [],
+    "lat": 30.34,
+    "lng": 76.39,
+    "is_capital": false
+  },
+  {
+    "slug": "gurugram",
+    "name": "Gurugram",
+    "name_hi": "गुरुग्राम",
+    "state_slug": "haryana",
+    "aliases": [
+      "Gurgaon"
+    ],
+    "lat": 28.46,
+    "lng": 77.03,
+    "is_capital": false
+  },
+  {
+    "slug": "faridabad",
+    "name": "Faridabad",
+    "name_hi": "फ़रीदाबाद",
+    "state_slug": "haryana",
+    "aliases": [],
+    "lat": 28.41,
+    "lng": 77.31,
+    "is_capital": false
+  },
+  {
+    "slug": "jamshedpur",
+    "name": "Jamshedpur",
+    "name_hi": "जमशेदपुर",
+    "state_slug": "jharkhand",
+    "aliases": [],
+    "lat": 22.8,
+    "lng": 86.2,
+    "is_capital": false
+  },
+  {
+    "slug": "dhanbad",
+    "name": "Dhanbad",
+    "name_hi": "धनबाद",
+    "state_slug": "jharkhand",
+    "aliases": [],
+    "lat": 23.8,
+    "lng": 86.43,
+    "is_capital": false
+  },
+  {
+    "slug": "cuttack",
+    "name": "Cuttack",
+    "name_hi": "कटक",
+    "state_slug": "odisha",
+    "aliases": [],
+    "lat": 20.46,
+    "lng": 85.88,
+    "is_capital": false
+  },
+  {
+    "slug": "guwahati",
+    "name": "Guwahati",
+    "name_hi": "गुवाहाटी",
+    "state_slug": "assam",
+    "aliases": [],
+    "lat": 26.14,
+    "lng": 91.74,
+    "is_capital": false
+  },
+  {
+    "slug": "jammu",
+    "name": "Jammu",
+    "name_hi": "जम्मू",
+    "state_slug": "jammu-and-kashmir",
+    "aliases": [],
+    "lat": 32.73,
+    "lng": 74.86,
+    "is_capital": false
+  }
+]

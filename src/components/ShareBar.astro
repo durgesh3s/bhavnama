@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../seo/types';
+import { t } from '../lib/i18n';
+interface Props { text: string; url: string; lang?: Lang }
+const { text, url, lang = 'en' } = Astro.props;
+const full = `${text} – ${url}`;
+---
+<div class="share" data-share>
+  <a class="btn wa sm" href={`https://wa.me/?text=${encodeURIComponent(full)}`} rel="noopener nofollow" target="_blank">{t(lang, 'whatsapp')} {t(lang, 'share')}</a>
+  <a class="btn tg sm" href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`} rel="noopener nofollow" target="_blank">{t(lang, 'telegram')}</a>
+  <button type="button" class="btn sec sm" data-copy={url} data-done={t(lang, 'copied')}>{t(lang, 'copyLink')}</button>
+</div>
