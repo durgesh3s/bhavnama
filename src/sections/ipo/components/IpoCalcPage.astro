@@ -1,0 +1,25 @@
+---
+import CalcPage from '../../../layouts/CalcPage.astro';
+import IpoCalc from '../calc/IpoCalc';
+import type { PageEntry } from '../../../seo/types';
+import { lp } from '../../../lib/i18n';
+const { entry } = Astro.props as { entry: PageEntry };
+const p = entry.props as any;
+const lang = entry.lang;
+const L = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+const related = [
+  { text: L('IPO calendar', 'IPO कैलेंडर'), href: lp(lang, '/ipo/') },
+  { text: L('Allotment status', 'अलॉटमेंट स्टेटस'), href: lp(lang, '/ipo/allotment-status/') },
+  { text: L('IPO lot size calculator', 'IPO लॉट कैलकुलेटर'), href: lp(lang, '/ipo-lot-calculator/') },
+  { text: L('IPO listing gain calculator', 'IPO लिस्टिंग गेन कैलकुलेटर'), href: lp(lang, '/ipo-listing-gain-calculator/') },
+  { text: L('IPO allotment chance calculator', 'IPO अलॉटमेंट चांस कैलकुलेटर'), href: lp(lang, '/ipo-allotment-chance-calculator/') },
+  { text: L('Share capital gains tax calculator', 'शेयर कैपिटल गेन टैक्स कैलकुलेटर'), href: lp(lang, '/share-capital-gains-tax-calculator/') },
+];
+const kind = p.id as 'lot' | 'listing' | 'allot' | 'cgt';
+const SEBI = { name: L('SEBI (ICDR) Regulations', 'SEBI (ICDR) नियम'), href: 'https://www.sebi.gov.in/acts/icdrreg.html' };
+const IT = { name: L('Income Tax India', 'आयकर विभाग (Income Tax India)'), href: 'https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains' };
+const sources = kind === 'lot' || kind === 'allot' ? [SEBI] : kind === 'cgt' ? [IT] : [{ name: L('Standard listing gain formula, your inputs', 'लाभ का सामान्य फॉर्मूला, आपके इनपुट') }];
+---
+<CalcPage entry={entry} intro={p.copy.intro} example={p.copy.example} method={p.copy.method} faqs={p.copy.faqs} sources={sources} related={related} finance={true} updated={p.td + ' 09:15 IST'}>
+  <IpoCalc client:visible kind={kind} lang={lang} ipos={p.ipos} caps={p.caps} rates={p.rates} />
+</CalcPage>

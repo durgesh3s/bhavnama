@@ -1,10 +1,10 @@
 {
   "key": "ltcg_equity_exemption_inr",
-  "label": "LTCG exemption per financial year (s.112A)",
+  "label": "LTCG exemption per financial year on listed equity (s.112A)",
   "value": 125000,
   "unit": "INR",
   "source_url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-new-capital-gains-taxation-regime-pdf",
   "source_name": "Income Tax Dept FAQ on new capital gains regime",
   "checked_on": "2026-12-24",
-  "note": "Income Tax Dept FAQ excerpt: exemption Rs 1.25 lakh per year, applicable from FY 2024-25 onward."
+  "note": "Rs 1.25 lakh per financial year, confirmed on Income Tax India FAQ excerpt."
 }

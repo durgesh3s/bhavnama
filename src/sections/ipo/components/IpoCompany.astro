@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import RateTable from '../../../components/RateTable.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { fmtDate } from '../../../lib/format';
+import { lp } from '../../../lib/i18n';
+import { ipoLabels } from '../entries';
+import { D, money } from '../prose';
+import type { PageEntry } from '../../../seo/types';
+const { entry } = Astro.props as { entry: PageEntry };
+const { view: v, prose: pr, regName, td, related } = entry.props as any;
+const lang = entry.lang;
+const L = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+const labels = ipoLabels[lang];
+const host = (() => { try { return new URL(v.source).hostname.replace(/^www\./, ''); } catch { return 'source'; } })();
+const catName = (k: string) => (k === 'retail' ? L('Retail (up to ₹2 lakh)', 'रिटेल (₹2 लाख तक)') : k === 'snii' ? L('Small NII (above ₹2 lakh to ₹10 lakh)', 'छोटे NII (₹2 लाख से ऊपर, ₹10 लाख तक)') : L('Big NII (above ₹10 lakh)', 'बड़े NII (₹10 लाख से ऊपर)'));
+const fmtLots = (a: number | null, b: number | null) => (a == null ? '—' : b == null ? `${a} +` : a === b ? String(a) : `${a}–${b}`);
+const fmtAmt = (a: number | null, b: number | null) => (a == null ? '—' : b == null ? `${money(a, lang)} +` : `${money(a, lang)}–${money(b, lang)}`);
+const catRows = (v.rows as any[]).map((r) => ({ cat: catName(r.key), lots: fmtLots(r.minLots, r.maxLots), amt: fmtAmt(r.minAmount, r.maxAmount) }));
+const steps = [
+  ['open', L('Bidding opens', 'बोली शुरू'), v.open], ['close', L('Bidding closes', 'बोली बंद'), v.close],
+  ['allot', L('Allotment', 'अलॉटमेंट'), v.allotment], ['refund', L('Refund', 'रिफंड'), v.refund],
+  ['demat', L('Shares credited to demat', 'डीमैट में शेयर'), v.demat], ['listing', L('Listing', 'लिस्टिंग'), v.listing],
+] as const;
+---
+<Base entry={entry} faqs={pr.faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.lede}</p></div>
+  <section class="answer" aria-label={L('Status today', 'आज की स्थिति')}>
+    <div class="lbl">{L('Status today', 'आज की स्थिति')}</div>
+    <div class="big"><span class="val" style="font-size:clamp(1.5rem,7vw,2.2rem)" data-ipo-status data-open={v.open ?? ''} data-close={v.close ?? ''} data-listing={v.listing ?? ''} data-listed-price={v.listingPrice != null ? '1' : '0'} data-labels={JSON.stringify(labels)}>{labels[v.status]}</span></div>
+    <div class="meta">
+      {v.open && v.close && <span>{D(v.open, lang)} – {D(v.close, lang)}</span>}
+      {v.listing && <span>{L('Listing', 'लिस्टिंग')}: {D(v.listing, lang)}</span>}
+      {v.priceHigh && <span>{L('Price band', 'प्राइस बैंड')}: ₹{v.priceLow ?? v.priceHigh}–₹{v.priceHigh}</span>}
+      {v.lot && <span>{L('Lot', 'लॉट')}: {v.lot} {L('shares', 'शेयर')}</span>}
+    </div>
+  </section>
+  <AdSlot slot={1} />
+  <RateTable caption={L(`${v.short} IPO timeline`, `${v.short} IPO की समय-सारणी`)} cols={[{ key: 'step', label: L('Step', 'चरण') }, { key: 'date', label: L('Date', 'तारीख़') }, { key: 'basis', label: L('Basis', 'आधार') }]}
+    rows={steps.map(([k, l, d]) => ({ step: l, date: d ? fmtDate(d, lang) : L('Not announced', 'घोषित नहीं'), basis: d ? L('From source', 'स्रोत से') : (k === 'allot' || k === 'listing') && v.expected ? L('Estimate by T+3 rule', 'T+3 नियम से अनुमान') : L('Not in source', 'स्रोत में नहीं') }))} />
+  {v.expected && !v.allotment && <p class="muted small">{L(`T+3 estimate: allotment ${fmtDate(v.expected.allotment, 'en')}, listing ${fmtDate(v.expected.listing, 'en')}. Not an announced date.`, `T+3 अनुमान: अलॉटमेंट ${fmtDate(v.expected.allotment, 'hi')}, लिस्टिंग ${fmtDate(v.expected.listing, 'hi')}। यह घोषित तारीख़ नहीं है।`)}</p>}
+  <RateTable caption={L(`${v.short} IPO amount by investor category at the cut-off price`, `${v.short} IPO में श्रेणी के अनुसार रकम (कट-ऑफ भाव पर)`)} cols={[{ key: 'cat', label: L('Category', 'श्रेणी') }, { key: 'lots', label: L('Lots', 'लॉट'), right: true }, { key: 'amt', label: L('Amount', 'रकम'), right: true, num: true }]}
+    rows={catRows} />
+  {pr.sections.map((s: any, i: number) => (<section><h2>{s.h}</h2>{s.paras.map((p: string) => <p>{p}</p>)}{i === 0 && <AdSlot slot={2} />}</section>))}
+  {v.sub && <RateTable caption={L('Subscription by category (from source)', 'श्रेणी के अनुसार सब्सक्रिप्शन (स्रोत से)')} cols={[{ key: 'cat', label: L('Category', 'श्रेणी') }, { key: 'x', label: L('Times subscribed', 'कितने गुना'), right: true, num: true }]}
+    rows={[{ cat: L('Retail', 'रिटेल'), x: v.sub.retail }, { cat: 'NII', x: v.sub.nii }, { cat: 'QIB', x: v.sub.qib }, { cat: L('Total', 'कुल'), x: v.sub.total }]} />}
+  <FAQ items={pr.faqs} lang={lang} />
+  <RelatedLinks links={related} lang={lang} />
+  <AdSlot slot={3} />
+  <Disclaimer lang={lang} />
+  <SourceNote updated={td + 'T09:15:00+05:30'} source={host} sourceHref={v.source} lang={lang} anchor="ipo" extra={v.rhp ? undefined : L('RHP link not in source yet.', 'RHP का लिंक अभी स्रोत में नहीं है।')} />
+  {v.rhp && <p class="small"><a href={v.rhp} rel="noopener nofollow">{L('Red herring prospectus (RHP)', 'रेड हेरिंग प्रॉस्पेक्टस (RHP)')}</a></p>}
+  <script>import '../client/status.ts';</script>
+</Base>

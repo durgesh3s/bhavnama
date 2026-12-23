@@ -1,10 +1,10 @@
 {
   "key": "stt_note",
-  "label": "STT note",
-  "value": null,
-  "unit": null,
+  "label": "STT condition for concessional capital gains rates",
+  "value": "The concessional rates for listed equity (20% short term, 12.5% long term) apply only where Securities Transaction Tax has been paid on the transfer. For shares, STT must also have been paid on acquisition, with specified exceptions.",
+  "unit": "text",
   "source_url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-new-capital-gains-taxation-regime-pdf",
-  "source_name": "Income Tax Dept FAQ (partial)",
+  "source_name": "Income Tax Dept FAQ on new capital gains regime (section 111A/112A conditions)",
   "checked_on": "2026-12-24",
-  "note": "FAQ excerpt says s.112A/111A apply only where STT is paid on acquisition and transfer of listed equity. Exact STT rate note not verified from an official page; left null."
+  "note": "Read from the Income Tax FAQ excerpt. Exact exceptions list not read in full; check the FAQ before relying on the exceptions."
 }

@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import RateTable from '../../../components/RateTable.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { fmtDate } from '../../../lib/format';
+import { lp } from '../../../lib/i18n';
+import type { PageEntry } from '../../../seo/types';
+const { entry } = Astro.props as { entry: PageEntry };
+const { prose: pr, win, regs, td } = entry.props as any;
+const lang = entry.lang;
+const L = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+const related = [
+  { text: L('IPO calendar', 'IPO कैलेंडर'), href: lp(lang, '/ipo/') },
+  { text: L('IPO lot size calculator', 'IPO लॉट कैलकुलेटर'), href: lp(lang, '/ipo-lot-calculator/') },
+  { text: L('IPO allotment chance calculator', 'IPO अलॉटमेंट चांस कैलकुलेटर'), href: lp(lang, '/ipo-allotment-chance-calculator/') },
+  { text: L('Why we do not show IPO premium estimates', 'प्रीमियम के अनुमान क्यों नहीं दिखाते'), href: lp(lang, '/ipo/why-no-gmp/') },
+];
+const regRows = regs.map((g: any) => ({ reg: g.name, link: g.url ? { text: L('Allotment page', 'अलॉटमेंट पेज'), href: g.url } : L('Link not confirmed', 'लिंक पक्का नहीं'), checked: g.checked ? fmtDate(g.checked, lang) : '—' }));
+---
+<Base entry={entry} faqs={pr.faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
+  <AdSlot slot={1} />
+  <p>{pr.intro[1]}</p>
+  <section><h2>{L('IPOs in the allotment window', 'अलॉटमेंट की खिड़की में IPO')}</h2>
+    {win.length === 0 ? <p>{L('No IPO in our data is in the allotment window today.', 'आज हमारे डेटा में कोई IPO अलॉटमेंट की खिड़की में नहीं है।')}</p> : (
+      <ul class="related">{win.map((w: any) => <li><a href={lp(lang, `/ipo/${w.slug}/`)}>{w.name}: {L('allotment', 'अलॉटमेंट')} {w.allotment ? fmtDate(w.allotment, lang) : L('not announced', 'घोषित नहीं')}</a></li>)}</ul>
+    )}
+  </section>
+  {pr.sections.map((s: any, i: number) => (<section><h2>{s.h}</h2>{s.paras.map((p: string) => <p>{p}</p>)}{i === 1 && <RateTable caption={L('Registrars and their allotment links', 'रजिस्ट्रार और उनके अलॉटमेंट लिंक')} cols={[{ key: 'reg', label: L('Registrar', 'रजिस्ट्रार') }, { key: 'link', label: L('Link', 'लिंक') }, { key: 'checked', label: L('Last checked', 'अंतिम जांच') }]} rows={regRows} />}</section>))}
+  <FAQ items={pr.faqs} lang={lang} />
+  <RelatedLinks links={related} lang={lang} />
+  <AdSlot slot={3} />
+  <Disclaimer lang={lang} />
+  <SourceNote updated={td + 'T09:15:00+05:30'} source={L('registrar websites (links checked on the date shown)', 'रजिस्ट्रार की वेबसाइट (लिंक उसी तारीख़ पर जांचे गए)')} lang={lang} anchor="ipo" />
+</Base>

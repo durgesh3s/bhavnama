@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import { lp } from '../../../lib/i18n';
+import type { PageEntry } from '../../../seo/types';
+const { entry } = Astro.props as { entry: PageEntry };
+const { prose: pr } = entry.props as any;
+const lang = entry.lang;
+const L = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+const related = [
+  { text: L('IPO calendar', 'IPO कैलेंडर'), href: lp(lang, '/ipo/') },
+  { text: L('Allotment status', 'अलॉटमेंट स्टेटस'), href: lp(lang, '/ipo/allotment-status/') },
+  { text: L('IPO lot size calculator', 'IPO लॉट कैलकुलेटर'), href: lp(lang, '/ipo-lot-calculator/') },
+  { text: L('IPO listing gain calculator', 'IPO लिस्टिंग गेन कैलकुलेटर'), href: lp(lang, '/ipo-listing-gain-calculator/') },
+];
+---
+<Base entry={entry} faqs={pr.faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
+  <p>{pr.intro[1]}</p>
+  {pr.sections.map((s: any) => (<section><h2>{s.h}</h2>{s.paras.map((p: string) => <p>{p}</p>)}</section>))}
+  <p class="small"><strong>{L('Source', 'स्रोत')}:</strong> <a href={pr.src} rel="noopener nofollow">newsonair.gov.in</a></p>
+  <FAQ items={pr.faqs} lang={lang} />
+  <RelatedLinks links={related} lang={lang} />
+  <Disclaimer lang={lang} />
+</Base>
