@@ -1,0 +1,25 @@
+---
+import CalcPage from '../../layouts/CalcPage.astro';
+import { GoldPriceCalc, GoldLoanCalc, OldGoldCalc, SilverPriceCalc, TolaConverter } from './islands/calculators';
+import type { PageEntry } from '../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const p = entry.props as any;
+const lang = entry.lang;
+const hi = lang === 'hi';
+const html = (paras: string[]) => paras.map((x) => `<p>${x}</p>`).join('');
+const method = html([...p.method, ...p.tips]);
+const faqs = p.faqs;
+const finance = true;
+const hasRate = !p.missingRate;
+const missingMsg = hi ? 'आज का संकेतात्मक भाव अभी उपलब्ध नहीं है, इसलिए कैलकुलेटर अभी बंद है।' : "Today's indicative rate is not available, so this calculator is paused for now.";
+const example = p.example ? `<p>${p.example}</p>` : `<p>${hi ? 'उदाहरण आज के भाव के साथ दिखेगा।' : 'The worked example appears with today\'s rate.'}</p>`;
+---
+<CalcPage entry={entry} intro={p.intro} example={example} method={method} faqs={faqs} sources={p.sources.map((s: string) => ({ name: s }))} related={p.related} finance={finance} updated={p.updatedAt}>
+  {p.calc === 'gold-price' && hasRate && <GoldPriceCalc client:visible rate24={p.rate24} gst={p.gst} lang={lang} />}
+  {p.calc === 'gold-loan' && hasRate && <GoldLoanCalc client:visible rate24={p.rate24} tiers={p.tiers} lang={lang} />}
+  {p.calc === 'old-gold' && hasRate && <OldGoldCalc client:visible rate24={p.rate24} lang={lang} />}
+  {p.calc === 'silver-price' && hasRate && <SilverPriceCalc client:visible rateSilver={p.silver} gst={p.gst} lang={lang} />}
+  {p.calc === 'tola-to-gram' && <TolaConverter client:visible lang={lang} />}
+  {!hasRate && <p>{missingMsg}</p>}
+</CalcPage>
