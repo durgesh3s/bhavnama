@@ -1,6 +1,0 @@
-# Shared change requests from p2-ipo
-
-1. **Footer and header GMP text (blocker for the no-GMP rule).** `src/layouts/Footer.astro` (IPO column) and `src/layouts/Header.astro` link to `/ipo/why-no-gmp/` with the visible text "Why no GMP" (EN) and "GMP क्यों नहीं" (HI). Those words appear on every page, which breaks the rule that GMP appears only on the why page. Requested: change the link text to "Why we do not show premium" / "प्रीमियम क्यों नहीं दिखाते". The URL can stay. The lint should exempt the URL `/ipo/why-no-gmp/` (and `/hi/ipo/why-no-gmp/`) but not its link text.
-2. **`src/lib/data.ts` `constants()` fails on any constant with `unit: null`.** `ConstantSchema` declares `unit` optional string, and `src/data/constants/msp_season.json` has `"unit": null`. Requested: make `unit` nullable in `src/lib/schemas.ts` (or set it to a string in msp_season.json, which is not in the IPO section).
-3. **`src/lib/schemas.ts` `IpoSchema` requires `open` and `close` to be dates.** Three records in `data/manual/ipo.json` have null (Carlsberg, Atomberg, Encube). The IPO section reads the file with its own schema. Requested if the shared loader is wanted: make `open` and `close` nullable.
-4. **`scripts/seo-lint.ts` is not on this branch.** `npm run build` will fail until it lands. Run `npx astro build` in the meantime.

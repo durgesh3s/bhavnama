@@ -36,8 +36,8 @@ export const MandiSchema = z.object({
 
 export const IpoSchema = z.object({
   slug: z.string(), name: z.string(), name_hi: z.string().nullable().optional(),
-  segment: z.enum(['mainboard', 'sme']), exchange: z.string(), symbol: z.string().nullable().optional(),
-  open: iso, close: iso, allotment: iso.nullable().optional(), refund: iso.nullable().optional(), demat_credit: iso.nullable().optional(), listing: iso.nullable().optional(),
+  segment: z.enum(['mainboard', 'sme']), exchange: z.string().nullish(), symbol: z.string().nullable().optional(),
+  open: iso.nullish(), close: iso.nullish(), allotment: iso.nullable().optional(), refund: iso.nullable().optional(), demat_credit: iso.nullable().optional(), listing: iso.nullable().optional(),
   price_low: nnum.optional(), price_high: nnum.optional(), lot_size: nnum.optional(), issue_size_cr: nnum.optional(), issue_type: z.string().nullable().optional(),
   registrar: z.string().nullable().optional(),
   sub_times: z.object({ retail: nnum.optional(), nii: nnum.optional(), qib: nnum.optional(), total: nnum.optional() }).nullable().optional(),
