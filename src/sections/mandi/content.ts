@@ -135,6 +135,13 @@ function state(m: Model, lang: Lang, seed: string, entry: PageEntry, dEn: string
   };
 }
 
+/** Districts with the most mandis in a crop-in-state row set, most first (up to 3). */
+function topDistricts(rows: Row[]): { name: string; n: number }[] {
+  const by = new Map<string, Set<string>>();
+  for (const r of rows) { const x = by.get(r.district) ?? new Set<string>(); x.add(r.marketSlug); by.set(r.district, x); }
+  return [...by.entries()].map(([name, set]) => ({ name, n: set.size })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 3);
+}
+
 /** Mandi of the state with the most distinct crops today. */
 function busiestMandi(m: Model, state: string): { name: string; n: number } | null {
   const cur = recentRows(m.stateRows.get(state) ?? [], m.date, WINDOW_DAYS);
@@ -243,7 +250,7 @@ function cropState(m: Model, lang: Lang, seed: string, entry: PageEntry, dEn: st
       note: hiPrim ? `${rsKg(f.median)} प्रति किलो` : `${rsKg(f.median)} per kg`, extra: [{ k: hiPrim ? 'मंडियां' : 'mandis', v: String(f.mandis) }, { k: hiPrim ? 'ज़िले' : 'districts', v: String(f.districts) }] },
     tables,
     trend: { points: trend, label: `${c.name} in ${sname(st)}`, line: L[lang].trendLater },
-    prose: cropStateProse(lang, seed, { crop: hiN, state: hiPrim ? shi(st) : sname(st), date: dEn, mandis: f.mandis, median: f.median, high: f.top ? { mandi: f.top.mandi, modal: f.top.modal, name: '' } : null, low: f.low ? { mandi: f.low.mandi, modal: f.low.modal, name: '' } : null, districts: f.districts, current: f.current }),
+    prose: cropStateProse(lang, seed, { crop: hiN, state: hiPrim ? shi(st) : sname(st), date: dEn, mandis: f.mandis, median: f.median, high: f.top ? { mandi: f.top.mandi, modal: f.top.modal, name: '' } : null, low: f.low ? { mandi: f.low.mandi, modal: f.low.modal, name: '' } : null, districts: f.districts, current: f.current, national: cropFacts(m, slug)?.median ?? null, rank: (() => { const all = cropFacts(m, slug)?.states ?? []; const i = all.findIndex((x) => x.state === st); return i < 0 ? 0 : i + 1; })(), ofStates: cropFacts(m, slug)?.states.length ?? 0, topDistricts: topDistricts(f.rows) }),
     faqs: faqsFor(lang, 'crop-state', { nameHi: c.nameHi ?? c.name, name: c.name, state_hi: shi(st), state: sname(st), date: m.date, median: f.median, mandis: f.mandis, top: f.top }),
     related: [{ text: hiPrim ? `${c.nameHi ?? c.name} का भाव` : `${c.name} price today`, href: pathFor(lang, `/mandi-bhav/crop/${slug}/`) }, { text: hiPrim ? `${shi(st)} मंडी भाव` : `${sname(st)} mandi bhav`, href: pathFor(lang, `/mandi-bhav/${st}/`) }, ...stateList().filter((s) => s.slug !== st && (m.cropStateRows.get(`${slug}/${s.slug}`) ?? []).length >= 3).slice(0, 6).map((s) => ({ text: `${c.name} in ${sname(s.slug)}`, href: pathFor(lang, `/mandi-bhav/crop/${slug}/${s.slug}/`) }))],
     ...base,

@@ -95,23 +95,60 @@ export function cropProse(lang: Lang, seed: string, c: { name: string; date: str
   ];
 }
 
-export function cropStateProse(lang: Lang, seed: string, c: { crop: string; state: string; date: string; mandis: number; median: number | null; high: Named | null; low: Named | null; districts: number; current: number }): string[] {
-  const cur = lang === 'hi' ? `पिछले 14 दिनों में ${count(c.mandis)} मंडियों ने ${c.crop} के भाव भेजे, और उनमें से ${count(c.current)} ने पिछले 7 दिनों में।` : `Over the last 14 days, ${count(c.mandis)} mandis quoted ${c.crop} here, and ${count(c.current)} of them did so in the last 7 days.`;
+export interface CropStateCtx {
+  crop: string; state: string; date: string; mandis: number; median: number | null; high: Named | null; low: Named | null; districts: number; current: number;
+  national: number | null; rank: number; ofStates: number; topDistricts: { name: string; n: number }[];
+}
+
+/** Sentences built from this page's facts. Each slot has several phrasings; the phrasing is chosen with the data as well as the URL, so pages differ. */
+function hiFactSentences(c: CropStateCtx, seed: string): string[] {
+  const out: string[] = [];
+  if (c.median != null && c.national != null && c.national > 0) {
+    const d = ((c.median - c.national) / c.national) * 100;
+    const dir = d >= 0 ? 'ऊपर' : 'नीचे';
+    out.push(v(seed + '|nat|' + Math.round(d * 10), 40, [
+      `${c.state} में ${c.crop} का सबसे आम भाव देश के औसत ${rs(c.national)} से ${Math.abs(d).toFixed(1)}% ${dir} है।`,
+      `देश भर के सबसे आम भाव ${rs(c.national)} के मुकाबले ${c.state} में ${c.crop} ${Math.abs(d).toFixed(1)}% ${dir} बिक रहा है।`,
+    ]));
+  }
+  if (c.ofStates > 1) out.push(v(seed + '|rank|' + c.rank, 41, [
+    `${c.crop} के भाव की सूची में ${c.state} ${c.ofStates} राज्यों में ${c.rank} नंबर पर है।`,
+    `${c.ofStates} राज्यों के बीच ${c.state} का ${c.crop} भाव ${c.rank} नंबर पर आता है।`,
+  ]));
+  if (c.topDistricts.length) {
+    const names = listJoin(c.topDistricts.map((d) => `${d.name} (${count(d.n)})`), 'hi');
+    out.push(v(seed + '|dist|' + c.topDistricts.length, 42, [
+      `सबसे ज़्यादा मंडियां ${names} ज़िलों में हैं।`,
+      `${names} ज़िलों से ${c.crop} के सबसे ज़्यादा भाव आए।`,
+    ]));
+  }
+  if (c.high && c.low && c.low.modal > 0) {
+    const pct = ((c.high.modal - c.low.modal) / c.low.modal * 100).toFixed(1);
+    out.push(v(seed + '|spread|' + pct, 43, [
+      `${c.high.mandi ?? 'सबसे ऊंची मंडी'} में ${rs(c.high.modal)} और ${c.low.mandi ?? 'सबसे नीची मंडी'} में ${rs(c.low.modal)} प्रति क्विंटल का भाव है, यानी ${pct}% का फर्क।`,
+      `ऊंचे और नीचे भाव के बीच ${pct}% का अंतर है: ${c.high.mandi ?? 'सबसे ऊंची मंडी'} ${rs(c.high.modal)}, ${c.low.mandi ?? 'सबसे नीची मंडी'} ${rs(c.low.modal)}।`,
+    ]));
+  }
+  out.push(v(seed + '|count|' + c.mandis + '|' + c.current, 44, [
+    `${count(c.mandis)} मंडियों की रिपोर्ट से यह भाव बना है, जिनमें से ${count(c.current)} ने पिछले 7 दिनों में भाव भेजा।`,
+    `पिछले 14 दिनों में ${count(c.mandis)} मंडियों ने ${c.crop} के भाव भेजे और ${count(c.current)} ने हाल के 7 दिनों में।`,
+  ]));
+  return out;
+}
+
+export function cropStateProse(lang: Lang, seed: string, c: CropStateCtx): string[] {
+  if (lang === 'hi') return [
+    ...hiFactSentences(c, seed),
+    v(seed, 3, ['दो मंडियों के भाव में फर्क गुणवत्ता, ग्रेड और माल की आवक से आता है। ऊपर वाले भाव को ही पक्का भाव न मानें।', 'मंडी के नाम पर क्लिक करके उसकी बाकी फसलें भी देखें।']),
+    v(seed, 9, [`${count(c.districts)} ज़िलों के बीच ${c.crop} का औसत ${rs(c.median)} प्रति क्विंटल है। मंडियों की संख्या कम हो तो यह औसत एक-दो रिपोर्ट से भी बदल सकता है।`, 'आगे के दिनों के रिकॉर्ड जमा होने पर इस पन्ने पर रुझान भी दिखेगा।']),
+    v(seed, 11, ['तालिका में मंडी के नाम पर क्लिक करके उस मंडी की सभी फसलें और उनके भाव एक साथ खुल जाते हैं।', 'मंडी के नाम पर क्लिक करते ही उस मंडी का पूरा भाव-पत्र खुल जाता है।']),
+    v(seed, 12, ['तालिका सबसे ऊंचे सबसे आम भाव से नीचे की ओर क्रम में है, इसलिए पहली पंक्ति इस राज्य का सबसे ऊंचा भाव है।', 'अगर आपकी जानी-पहचानी मंडी नहीं दिख रही, तो उसने पिछले 14 दिनों में इस फसल का भाव नहीं भेजा।']),
+    v(seed, 1, [`${c.state} में ${c.crop} का सबसे आम भाव आज ${rs(c.median)} प्रति क्विंटल है। ${c.date} को ${count(c.mandis)} मंडियों ने इसका भाव भेजा।`, `${c.state} की ${count(c.districts)} ज़िलों में फैली ${count(c.mandis)} मंडियों में ${c.crop} का भाव नीचे तालिका में है।`]),
+  ];
   const gap = c.high && c.low ? c.high.modal - c.low.modal : null;
   const gapPct = c.high && c.low && c.low.modal > 0 ? ((c.high.modal - c.low.modal) / c.low.modal) * 100 : null;
   const rangeEn = gap == null ? 'Only one mandi quoted this crop, so no range can be shown.' : `Across ${count(c.mandis)} mandis the modal price runs from ${rs(c.low!.modal)} to ${rs(c.high!.modal)} per quintal, a gap of ${rs(gap)} (${gapPct!.toFixed(1)}%).`;
-  const rangeHi = gap == null ? 'इस फसल का भाव सिर्फ़ एक मंडी से आया है, इसलिए अंतर नहीं दिखाया जा सकता।' : `${count(c.mandis)} मंडियों में सबसे आम भाव ${rs(c.low!.modal)} से ${rs(c.high!.modal)} प्रति क्विंटल तक है, यानी ${rs(gap)} (${gapPct!.toFixed(1)}%) का फर्क।`;
-  if (lang === 'hi') return [
-    v(seed, 8, [rangeHi, 'फर्क ज़्यादा हो तो गुणवत्ता और माल की आवक अलग होने की संभावना ज़्यादा होती है।']),
-    v(seed, 10, [cur, 'जितनी ज़्यादा मंडियां ताज़ा रिपोर्ट भेजें, उतना ही यह पन्ना भरोसेमंद होता है।']),
-    v(seed, 11, ['तालिका में मंडी के नाम पर क्लिक करके उस मंडी की सभी फसलें और उनके भाव एक साथ खुल जाते हैं।', 'मंडी के नाम पर क्लिक करते ही उस मंडी का पूरा भाव-पत्र खुल जाता है।']),
-    v(seed, 12, ['तालिका सबसे ऊंचे सबसे आम भाव से नीचे की ओर क्रम में है, इसलिए पहली पंक्ति इस राज्य का सबसे ऊंचा भाव है।', 'अगर आपकी जानी-पहचानी मंडी नहीं दिख रही, तो उसने पिछले 14 दिनों में इस फसल का भाव नहीं भेजा।']),
-
-    v(seed, 9, [`${count(c.districts)} ज़िलों के बीच ${c.crop} का औसत ${rs(c.median)} प्रति क्विंटल है। मंडियों की संख्या कम हो तो यह औसत एक-दो रिपोर्ट से भी बदल सकता है।`, 'आगे के दिनों के रिकॉर्ड जमा होने पर इस पन्ने पर रुझान भी दिखेगा।']),
-    v(seed, 1, [`${c.state} में ${c.crop} का सबसे आम भाव आज ${rs(c.median)} प्रति क्विंटल है। ${c.date} को ${count(c.mandis)} मंडियों ने इसका भाव भेजा।`, `${c.state} की ${count(c.districts)} ज़िलों में फैली ${count(c.mandis)} मंडियों में ${c.crop} का भाव नीचे तालिका में है।`]),
-    v(seed, 2, [c.high ? `सबसे महंगा भाव ${c.high.mandi ?? ''} में ${rs(c.high.modal)} प्रति क्विंटल रहा।` : '', c.low ? `सबसे सस्ता भाव ${c.low.mandi ?? ''} में ${rs(c.low.modal)} प्रति क्विंटल रहा।` : ''].filter(Boolean).join(' ')),
-    v(seed, 3, ['दो मंडियों के भाव में फर्क गुणवत्ता, ग्रेड और माल की आवक से आता है। ऊपर वाले भाव को ही पक्का भाव न मानें।', 'मंडी के नाम पर क्लिक करके उसकी बाकी फसलें भी देखें।']),
-  ];
+  const cur = `Over the last 14 days, ${count(c.mandis)} mandis quoted ${c.crop} here, and ${count(c.current)} of them did so in the last 7 days.`;
   return [
     v(seed, 8, [rangeEn, 'A wide gap usually reflects grade, moisture or arrival volume rather than one mandi being unfair.']),
     v(seed, 10, [cur, 'The more mandis send fresh reports, the more this page can be trusted as a picture of the state.']),
