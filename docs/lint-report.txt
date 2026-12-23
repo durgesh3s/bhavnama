@@ -1,3 +1,4 @@
-SEO lint: 411 entries (404 indexable), 411 built pages, 505 files, 0 errors, 1 warnings
+SEO lint: 988 entries (981 indexable), 988 built pages, 1085 files, 0 errors, 2 warnings
 
+WARN  /mandi-bhav/crop/bitter-gourd/: title 71 chars
 WARN  /hi/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/: title 71 chars

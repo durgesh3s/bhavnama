@@ -174,8 +174,10 @@ for (const [url, file] of builtUrls) {
 // Rule 5b: orphan check + 3-click depth
 {
   const graph = new Map(pages.map((p) => [p.url, [...new Set(p.links)]]));
-  const depth = new Map<string, number>([['/', 0]]); const q = ['/'];
+  const depth = new Map<string, number>([['/', 0], ['/hi/', 0]]); const q = ['/', '/hi/'];
   while (q.length) { const u = q.shift()!; for (const l of graph.get(u) ?? []) if (!depth.has(l) && graph.has(l)) { depth.set(l, depth.get(u)! + 1); q.push(l); } }
+  const parent = new Map<string, string>(); { const q2 = ['/', '/hi/']; const seen2 = new Set(['/', '/hi/']); while (q2.length) { const u = q2.shift()!; for (const l of graph.get(u) ?? []) if (!seen2.has(l) && graph.has(l)) { seen2.add(l); parent.set(l, u); q2.push(l); } } }
+  const dbg = process.env.LINT_DEBUG_URL; if (dbg) { const chain: string[] = []; for (let u: string | undefined = dbg; u; u = parent.get(u)) chain.push(u); console.log('PATH', chain.reverse().join(' > ')); }
   for (const p of pages) {
     if (!p.entry.indexable || p.url === '/' || p.url === '/hi/') continue;
     if (!(inbound.get(p.url) ?? 0)) err('orphan', `${p.url}: no inbound internal links`);
