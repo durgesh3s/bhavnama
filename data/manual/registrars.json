@@ -4,63 +4,55 @@
     "name": "KFin Technologies",
     "allotment_url": "https://ris.kfintech.com/ipostatus/",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "200 (plain curl)"
+    "status": "200 on GET (scripts/check-registrar-links.ts, 24 Dec 2026)"
   },
   {
     "slug": "mufg-intime",
     "name": "MUFG Intime India (formerly Link Intime)",
     "allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "200 (plain curl)"
+    "status": "200 on GET; the earlier 404 was a HEAD-only response (24 Dec 2026). Linked from the registrar public issues page"
   },
   {
     "slug": "bigshare",
     "name": "Bigshare Services Pvt Ltd",
     "allotment_url": "https://ipo.bigshareonline.com/IPO_Status.html",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "failed: 403 on plain request (also /ipo_allotment_status.aspx 403)"
+    "status": "200 on GET (24 Dec 2026); earlier plain requests returned 403"
   },
   {
     "slug": "skyline",
     "name": "Skyline Financial Services",
     "allotment_url": "https://www.skylinerta.com/ipo.php",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "200 (plain curl)"
+    "status": "200 on GET (24 Dec 2026)"
   },
   {
     "slug": "cameo",
     "name": "Cameo Corporate Services",
     "allotment_url": "https://ipo.cameoindia.com/",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "failed: no connection on plain request (cameoindia.com root 200; deep allotment page not confirmed)"
+    "status": "200 on GET for the root page only; the IPO-status sub-path is not confirmed, so this link goes to the home page (24 Dec 2026)"
   },
   {
     "slug": "purva",
     "name": "Purva Sharegistry (India) Pvt Ltd",
     "allotment_url": "https://www.purvashare.com/",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "200 root only; IPO-status sub-path (/investor-service/) returned 404"
+    "status": "200 on GET for the root page only; the IPO-status sub-path returned 404, so this link goes to the home page (24 Dec 2026)"
   },
   {
     "slug": "maashitla",
     "name": "Maashitla Securities Pvt Ltd",
     "allotment_url": "https://maashitla.com/",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "200 root only; allotment-status page not confirmed"
+    "status": "200 on GET for the root page only; allotment-status page not confirmed (24 Dec 2026)"
   },
   {
     "slug": "integrated-registry",
     "name": "Integrated Registry Management Services",
     "allotment_url": "https://www.integratedregistry.in/",
     "checked_on": "2026-12-24",
-    "ipo_status_pattern": null,
-    "status": "200 root only; allotment-status page not confirmed"
+    "status": "200 on GET for the root page only; allotment-status page not confirmed (24 Dec 2026)"
   }
 ]

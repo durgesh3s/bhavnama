@@ -1,10 +1,10 @@
 {
   "key": "ltcg_equity_pct",
-  "label": "LTCG on listed equity (s.112A, STT paid)",
+  "label": "LTCG on listed equity shares (section 112A, STT paid)",
   "value": 12.5,
   "unit": "%",
-  "source_url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-new-capital-gains-taxation-regime-pdf",
-  "source_name": "Income Tax Dept FAQ on new capital gains regime (s.112A)",
+  "source_url": "https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains",
+  "source_name": "Income Tax India: tax on long-term capital gains (s.112A); Budget 2026 kept rates unchanged",
   "checked_on": "2026-12-24",
-  "note": "Income Tax Dept FAQ excerpt: 12.5% for transfers on or after 23-07-2024. CBDT ITR validation rules (AY 2026-27) also show 12.5% under s.112A. Budget 2026 reportedly left it unchanged."
+  "note": "Applies to transfers on or after 23 Jul 2024, on gains above the Rs 1.25 lakh exemption. Rate confirmed on Income Tax India pages via search excerpt; surcharge and cess excluded."
 }

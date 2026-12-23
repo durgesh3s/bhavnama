@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { fmtDate } from '../../../lib/format';
+import { lp } from '../../../lib/i18n';
+import { ipoLabels } from '../entries';
+import type { PageEntry } from '../../../seo/types';
+const { entry } = Astro.props as { entry: PageEntry };
+const { views, prose: pr, td } = entry.props as any;
+const lang = entry.lang;
+const L = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+const labels = ipoLabels[lang];
+const initial = pr.counts.open ? 'open' : 'upcoming';
+const tabs: [string, string, number][] = [
+  ['open', L('Open', 'खुले'), pr.counts.open],
+  ['upcoming', L('Upcoming', 'आने वाले'), pr.counts.up],
+  ['awaiting', L('Closed, awaiting listing', 'बंद, लिस्टिंग बाकी'), pr.counts.aw],
+  ['listed', L('Listed', 'लिस्टेड'), pr.counts.ls],
+];
+const related = [
+  { text: L('Allotment status', 'अलॉटमेंट स्टेटस'), href: lp(lang, '/ipo/allotment-status/') },
+  { text: L('IPO lot size calculator', 'IPO लॉट कैलकुलेटर'), href: lp(lang, '/ipo-lot-calculator/') },
+  { text: L('IPO listing gain calculator', 'IPO लिस्टिंग गेन कैलकुलेटर'), href: lp(lang, '/ipo-listing-gain-calculator/') },
+  { text: L('IPO allotment chance calculator', 'IPO अलॉटमेंट चांस कैलकुलेटर'), href: lp(lang, '/ipo-allotment-chance-calculator/') },
+  { text: L('Share capital gains tax calculator', 'शेयर कैपिटल गेन टैक्स कैलकुलेटर'), href: lp(lang, '/share-capital-gains-tax-calculator/') },
+  { text: L('Why we do not show IPO premium estimates', 'प्रीमियम के अनुमान क्यों नहीं दिखाते'), href: lp(lang, '/ipo/why-no-gmp/') },
+];
+---
+<Base entry={entry} faqs={pr.faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
+  <AdSlot slot={1} />
+  <p class="muted small">{L('Counts: open · upcoming · awaiting listing · listed', 'गिनती: खुले · आने वाले · लिस्टिंग बाकी · लिस्टेड')}</p>
+  <div class="ipo-hub" data-ipo-hub data-initial-tab={initial} data-labels={JSON.stringify(labels)}>
+    <div class="tabs" role="tablist" aria-label={L('IPO status', 'IPO की स्थिति')}>
+      {tabs.map(([k, l, n]) => <button type="button" role="tab" data-tab-btn={k} aria-selected={k === initial ? 'true' : 'false'} tabindex={k === initial ? 0 : -1}>{l} <span data-n>{n}</span></button>)}
+    </div>
+    <div class="tabs" role="group" aria-label={L('Segment', 'सेगमेंट')} style="margin-top:8px">
+      <button type="button" data-seg-btn="all" aria-pressed="true">{L('All', 'सभी')}</button>
+      <button type="button" data-seg-btn="mainboard" aria-pressed="false">{L('Mainboard', 'मेनबोर्ड')}</button>
+      <button type="button" data-seg-btn="sme" aria-pressed="false">SME</button>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table class="ipo-tbl">
+        <caption>{L('IPO list with status, bidding dates, price band, lot and listing', 'IPO की सूची: स्थिति, बोली की तारीख़ें, प्राइस बैंड, लॉट और लिस्टिंग')}</caption>
+        <thead><tr><th scope="col">{L('IPO', 'IPO')}</th><th scope="col">{L('Segment', 'सेगमेंट')}</th><th scope="col">{L('Status', 'स्थिति')}</th><th scope="col">{L('Bidding', 'बोली')}</th><th scope="col" class="r">{L('Price band', 'प्राइस बैंड')}</th><th scope="col" class="r">{L('Lot', 'लॉट')}</th><th scope="col">{L('Listing', 'लिस्टिंग')}</th></tr></thead>
+        <tbody>
+          {views.map((v: any) => {
+            const url = lp(lang, `/ipo/${v.slug}/`);
+            const nm = lang === 'hi' ? v.shortHi : v.short;
+            const band = v.priceHigh ? `₹${v.priceLow ?? v.priceHigh}–${v.priceHigh}` : '—';
+            return (
+              <tr data-ipo-row data-open={v.open ?? ''} data-close={v.close ?? ''} data-listing={v.listing ?? ''} data-listed-price={v.listingPrice != null ? '1' : '0'} data-seg={v.segment} data-tab={v.tab}>
+                <th scope="row"><a href={url}>{nm}</a></th>
+                <td>{lang === 'hi' ? v.segmentLabel.hi : v.segmentLabel.en}</td>
+                <td><span data-status data-status-v={v.status}>{labels[v.status]}</span></td>
+                <td class="num">{v.open && v.close ? `${fmtDate(v.open, lang)}–${fmtDate(v.close, lang)}` : L('Not confirmed', 'पक्की नहीं')}</td>
+                <td class="r num">{band}</td>
+                <td class="r num">{v.lot ?? '—'}</td>
+                <td class="num">{v.listing ? fmtDate(v.listing, lang) : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small" data-empty hidden>{L('No IPO in this tab for the chosen filter.', 'इस टैब और फ़िल्टर में कोई IPO नहीं है।')}</p>
+  </div>
+  {pr.sections.map((s: any) => (<section><h2>{s.h}</h2>{s.paras.map((p: string) => <p>{p}</p>)}</section>))}
+  <AdSlot slot={2} />
+  <FAQ items={pr.faqs} lang={lang} />
+  <RelatedLinks links={related} lang={lang} />
+  <Disclaimer lang={lang} />
+  <SourceNote updated={td + 'T09:15:00+05:30'} source={L('IPO dates and prices from the sources linked on each IPO page', 'हर IPO पेज पर दिए स्रोतों से तारीख़ें और भाव')} lang={lang} anchor="ipo" />
+  <AdSlot slot={3} />
+  <script>import '../client/status.ts';</script>
+</Base>

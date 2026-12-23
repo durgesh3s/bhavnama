@@ -1,10 +1,10 @@
 {
   "key": "sebi_shni_min_inr",
-  "label": "SEBI sNII (small HNI) minimum application",
-  "value": null,
+  "label": "SEBI small NII (sNII/sHNI): applications above this amount fall in sNII",
+  "value": 200000,
   "unit": "INR",
-  "source_url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf",
-  "source_name": "SEBI ICDR / FAQ (not confirmed)",
+  "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+  "source_name": "SEBI (ICDR) Regulations, non-institutional sub-categories (secondary reading)",
   "checked_on": "2026-12-24",
-  "note": "Only secondary sources state Rs 2 lakh+ for sNII; the SEBI text could not be read here. Left null."
+  "note": "UNVERIFIED: stored as the lower limit (bids MORE than Rs 2 lakh). Consistent across secondary sources; official clause not parsed here."
 }

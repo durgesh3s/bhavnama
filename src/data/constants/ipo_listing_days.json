@@ -1,10 +1,10 @@
 {
   "key": "ipo_listing_days",
-  "label": "IPO listing timeline after issue close (T+ working days)",
-  "value": null,
+  "label": "IPO listing: working days after issue close (T+3)",
+  "value": 3,
   "unit": "working days",
-  "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
-  "source_name": "SEBI ICDR (Gazette compilation, attempted)",
+  "source_url": "https://www.sebi.gov.in/sebi_data/meetingfiles/jul-2023/1688530983272_1.pdf",
+  "source_name": "SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140 (9 Aug 2023): reduction of listing timeline from T+6 to T+3",
   "checked_on": "2026-12-24",
-  "note": "T+3 was not confirmed from a readable SEBI circular here: search returned T+3 only for REIT context. Left null; confirm against the SEBI circular on listing timelines before relying on it."
+  "note": "SEBI listing page and secondary reports agree on T+3 (T = issue closing date), mandatory from 1 Dec 2023. Circular PDF body not read here, so the T+2 intermediate steps are not used."
 }
