@@ -1,0 +1,7 @@
+SEO lint: 2 entries (2 indexable), 2 built pages, 7 files, 4 errors, 1 warnings
+
+ERROR [rule GMP] /hi/: contains GMP / grey market wording
+ERROR [rule 7] /hi/: only 12 words of unique body text (<250)
+ERROR [rule GMP] /: contains GMP / grey market wording
+ERROR [rule 7] /: only 11 words of unique body text (<250)
+WARN  no sitemap files found in dist (site builder output pending)

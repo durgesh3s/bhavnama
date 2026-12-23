@@ -56,7 +56,7 @@ export const MarketHolidaySchema = z.object({
 }).passthrough();
 
 export const ConstantSchema = z.object({
-  key: z.string(), label: z.string(), value: z.any(), unit: z.string().optional(), source_url: z.string(), source_name: z.string().optional(), checked_on: iso, note: z.string().optional(),
+  key: z.string(), label: z.string(), value: z.any(), unit: z.string().nullish(), source_url: z.string(), source_name: z.string().nullish(), checked_on: iso, note: z.string().nullish(), verified: z.boolean().nullish(),
 });
 export type Place = z.infer<typeof PlaceSchema>;
 export type State = z.infer<typeof StateSchema>;

@@ -6,7 +6,7 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
 const cols: [string, [string, string][]][] = [
   [t(lang, 'fuel'), [['/petrol-price/', t(lang, 'petrol')], ['/diesel-price/', t(lang, 'diesel')], ['/cng-price/', t(lang, 'cng')], ['/lpg-price/', t(lang, 'lpg')]]],
   [t(lang, 'gold') + ' / ' + t(lang, 'silver'), [['/gold-rate/', t(lang, 'gold')], ['/silver-rate/', t(lang, 'silver')], ['/gold-price-calculator/', lang === 'hi' ? 'सोने का कैलकुलेटर' : 'Gold calculator']]],
-  [t(lang, 'ipo'), [['/ipo/', t(lang, 'ipo')], ['/ipo/allotment-status/', lang === 'hi' ? 'अलॉटमेंट स्टेटस' : 'Allotment status'], ['/ipo/why-no-gmp/', lang === 'hi' ? 'GMP क्यों नहीं' : 'Why no GMP']]],
+  [t(lang, 'ipo'), [['/ipo/', t(lang, 'ipo')], ['/ipo/allotment-status/', lang === 'hi' ? 'अलॉटमेंट स्टेटस' : 'Allotment status'], ['/ipo/why-no-gmp/', lang === 'hi' ? 'आईपीओ कवरेज नीति' : 'How we cover IPOs']]],
   [t(lang, 'mandi'), [['/mandi-bhav/', lang === 'hi' ? 'मंडी भाव' : 'Mandi bhav'], ['/msp/', 'MSP']]],
   [t(lang, 'holidays'), [['/bank-holidays/', lang === 'hi' ? 'बैंक छुट्टियां' : 'Bank holidays'], ['/stock-market-holidays/', lang === 'hi' ? 'शेयर बाज़ार छुट्टियां' : 'Stock market holidays'], ['/is-bank-open-today/', lang === 'hi' ? 'आज बैंक खुला है?' : 'Is bank open today']]],
   [t(lang, 'trust'), [['/about/', t(lang, 'aboutSite')], ['/contact/', t(lang, 'contact')], ['/editorial-policy/', t(lang, 'editorial')], ['/data-sources/', t(lang, 'dataSources')], ['/corrections/', t(lang, 'corrections')], ['/privacy-policy/', t(lang, 'privacy')], ['/terms/', t(lang, 'terms')], ['/disclaimer/', t(lang, 'disclaimerPage')]]],

@@ -9,6 +9,7 @@
     "build": "TZ=Asia/Kolkata astro build && tsx scripts/seo-lint.ts",
     "build:prod": "SITE_MODE=production npm run build",
     "lint:seo": "tsx scripts/seo-lint.ts",
+    "index": "tsx scripts/page-index.ts",
     "preview": "astro preview",
     "test": "vitest run",
     "e2e": "playwright test",

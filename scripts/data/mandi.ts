@@ -28,6 +28,7 @@ async function fetchPage(offset: number, attempt = 0): Promise<any> {
   const url = `https://api.data.gov.in/resource/${RESOURCE}?api-key=${KEY}&format=json&limit=10&offset=${offset}`;
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    if (r.status === 429) { await new Promise((res) => setTimeout(res, 65000)); throw new Error('HTTP 429 (rate limited, backing off)'); }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return await r.json();
   } catch (e) {
@@ -45,14 +46,21 @@ async function main() {
   const pageSize = Number(first.count) || 10;
   const offsets: number[] = [];
   for (let o = 0; o < total; o += pageSize) offsets.push(o);
+  const CP = path.join(ROOT, 'data/raw/mandi-checkpoint.json');
+  fs.mkdirSync(path.dirname(CP), { recursive: true });
+  let cp: Record<number, any[]> = {};
+  try { const c = JSON.parse(fs.readFileSync(CP, 'utf8')); cp = c; } catch {}
   const rows: any[] = new Array(offsets.length);
   let done = 0, idx = 0;
-  const workers = Array.from({ length: 4 }, async () => {
+  const workers = Array.from({ length: 1 }, async () => {
     while (true) {
       const i = idx++;
       if (i >= offsets.length) return;
+      if (cp[i]) { rows[i] = cp[i]; done++; continue; }
       const d = i === 0 ? first : await fetchPage(offsets[i]);
-      rows[i] = d.records;
+      rows[i] = d.records; cp[i] = d.records;
+      await new Promise((res) => setTimeout(res, 900));
+      if (i % 100 === 0) fs.writeFileSync(CP, JSON.stringify(cp));
       if (++done % 200 === 0) console.log(done, '/', offsets.length);
     }
   });
