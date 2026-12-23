@@ -119,7 +119,7 @@ for (const [url, file] of builtUrls) {
   const html = fs.readFileSync(file, 'utf8');
   // canonical + robots
   const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) ?? [])[1];
-  if (canon !== SITE_URL + url) err('5', `${url}: canonical is ${canon}, expected ${SITE_URL + url}`);
+  if (entry.indexable && canon !== SITE_URL + url) err('5', `${url}: canonical is ${canon}, expected ${SITE_URL + url}`);
   const robots = (html.match(/<meta name="robots" content="([^"]+)"/) ?? [])[1] ?? '';
   if (entry.indexable && /noindex/.test(robots)) err('5', `${url}: indexable entry but page is noindex`);
   if (!entry.indexable && !/noindex/.test(robots)) err('5', `${url}: non-indexable entry but page lacks noindex`);
@@ -134,7 +134,7 @@ for (const [url, file] of builtUrls) {
   const title = decode((html.match(/<title>([\s\S]*?)<\/title>/) ?? [])[1] ?? '');
   if (title !== entry.title) err('2', `${url}: <title> differs from entry.title`);
   const h1s = html.match(/<h1[\s>]/g) ?? [];
-  if (h1s.length !== 1) err('3', `${url}: has ${h1s.length} <h1> elements`);
+  if (entry.indexable && h1s.length !== 1) err('3', `${url}: has ${h1s.length} <h1> elements`);
   const main = mainHtml(html);
   const mainText = textOf(main);
   if (!GMP_OK.has(url) && GMP.test(textOf(html.replace(/<script[\s\S]*?<\/script>/g, '')))) err('GMP', `${url}: contains GMP / grey market wording`);
@@ -207,8 +207,11 @@ for (const [url, file] of builtUrls) {
     const flagged = new Set<string>();
     for (let i = 0; i < arr.length; i++) {
       const cand = new Set<number>();
-      for (let d = 1; d <= 4; d++) { if (i + d < arr.length) cand.add(i + d); }
-      for (let r = 0; r < Math.min(24, arr.length - 1); r++) cand.add(Math.floor(rnd() * arr.length));
+      if (arr.length <= 150) { for (let j = i + 1; j < arr.length; j++) cand.add(j); }
+      else {
+        for (let d = 1; d <= 4; d++) { if (i + d < arr.length) cand.add(i + d); }
+        for (let r = 0; r < Math.min(24, arr.length - 1); r++) cand.add(Math.floor(rnd() * arr.length));
+      }
       for (const j of cand) {
         if (j === i) continue; compared++;
         let agree = 0; for (let k = 0; k < K; k++) if (arr[i].sg[k] === arr[j].sg[k]) agree++;

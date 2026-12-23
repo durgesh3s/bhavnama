@@ -3,6 +3,29 @@ query,normalised,lang,owner_url,kind
 "aaj ka bhav","rate",en,/,secondary
 "आज का भाव","rate",hi,/hi/,primary
 "आज का भाव","rate",hi,/hi/,secondary
+"about aaj ka bhav","about rate",en,/about/,primary
+"आज का भाव के बारे में","rate बारे",hi,/hi/about/,primary
+"contact aaj ka bhav","contact rate",en,/contact/,primary
+"आज का भाव से संपर्क","rate संपर्क",hi,/hi/contact/,primary
+"aaj ka bhav privacy policy","policy privacy rate",en,/privacy-policy/,primary
+"प्राइवेसी पॉलिसी","पॉलिसी प्राइवेसी",hi,/hi/privacy-policy/,primary
+"aaj ka bhav terms of use","rate terms use",en,/terms/,primary
+"इस्तेमाल की शर्तें","इस्तेमाल शर्तें",hi,/hi/terms/,primary
+"aaj ka bhav disclaimer","disclaimer rate",en,/disclaimer/,primary
+"अस्वीकरण","अस्वीकरण",hi,/hi/disclaimer/,primary
+"aaj ka bhav editorial policy","editorial policy rate",en,/editorial-policy/,primary
+"संपादकीय नीति","नीति संपादकीय",hi,/hi/editorial-policy/,primary
+"aaj ka bhav data sources","data rate sources",en,/data-sources/,primary
+"डेटा स्रोत और तरीका","डेटा तरीका स्रोत",hi,/hi/data-sources/,primary
+"aaj ka bhav corrections","corrections rate",en,/corrections/,primary
+"सुधार","सुधार",hi,/hi/corrections/,primary
+"bhav calculators","calculators rate",en,/calculators/,primary
+"price calculators india","calculators india rate",en,/calculators/,secondary
+"sitemap","sitemap",en,/sitemap/,primary
+"free gold rate widget","free gold rate widget",en,/widgets/,primary
+"भाव कैलकुलेटर","calculator rate",hi,/hi/calculators/,primary
+"साइटमैप","साइटमैप",hi,/hi/sitemap/,primary
+"मुफ़्त भाव विजेट","rate मुफ़्त विजेट",hi,/hi/widgets/,primary
 "petrol price today","petrol rate",en,/petrol-price/,primary
 "petrol price in india","india petrol rate",en,/petrol-price/,secondary
 "petrol price in agartala","agartala petrol rate",en,/petrol-price/agartala/,primary
@@ -240,3 +263,263 @@ query,normalised,lang,owner_url,kind
 "ईंधन खर्च कैलकुलेटर","calculator ईंधन खर्च",hi,/hi/fuel-cost-calculator/,primary
 "पेट्रोल बनाम सीएनजी बनाम ईवी कैलकुलेटर","calculator cng petrol ईवी बनाम बनाम",hi,/hi/petrol-vs-cng-vs-ev-calculator/,primary
 "माइलेज कैलकुलेटर","calculator माइलेज",hi,/hi/mileage-calculator/,primary
+"gold rate today","gold rate",en,/gold-rate/,primary
+"gold price in india","gold india rate",en,/gold-rate/,secondary
+"1 tola gold price","1 gold rate tola",en,/gold-rate/,secondary
+"22 carat gold rate","22 carat gold rate",en,/gold-rate/,secondary
+"gold price today","gold rate",en,/gold-rate/,secondary
+"silver rate today","rate silver",en,/silver-rate/,primary
+"silver price in india","india rate silver",en,/silver-rate/,secondary
+"silver rate per kg","kg per rate silver",en,/silver-rate/,secondary
+"silver price today","rate silver",en,/silver-rate/,secondary
+"gold price calculator","calculator gold rate",en,/gold-price-calculator/,primary
+"gold jewellery price calculator","calculator gold jewellery rate",en,/gold-price-calculator/,secondary
+"gold making charge calculator","calculator charge gold making",en,/gold-price-calculator/,secondary
+"gold loan calculator","calculator gold loan",en,/gold-loan-calculator/,primary
+"gold loan emi calculator","calculator emi gold loan",en,/gold-loan-calculator/,secondary
+"loan against gold calculator","against calculator gold loan",en,/gold-loan-calculator/,secondary
+"old gold value calculator","calculator gold old value",en,/old-gold-calculator/,primary
+"old gold price calculator","calculator gold old rate",en,/old-gold-calculator/,secondary
+"old gold value india","gold india old value",en,/old-gold-calculator/,secondary
+"silver price calculator","calculator rate silver",en,/silver-price-calculator/,primary
+"silver making charge calculator","calculator charge making silver",en,/silver-price-calculator/,secondary
+"silver weight price calculator","calculator rate silver weight",en,/silver-price-calculator/,secondary
+"tola to gram","gram tola",en,/tola-to-gram/,primary
+"gram to tola","gram tola",en,/tola-to-gram/,secondary
+"sovereign to gram","gram sovereign",en,/tola-to-gram/,secondary
+"troy ounce to gram","gram ounce troy",en,/tola-to-gram/,secondary
+"सोने का भाव","gold rate",hi,/hi/gold-rate/,primary
+"आज सोने का भाव","gold rate",hi,/hi/gold-rate/,secondary
+"सोने का भाव आज","gold rate",hi,/hi/gold-rate/,secondary
+"1 तोला सोने का भाव","1 gold rate तोला",hi,/hi/gold-rate/,secondary
+"22 कैरेट सोने का भाव","22 gold rate कैरेट",hi,/hi/gold-rate/,secondary
+"sone ka bhav","gold rate",hi,/hi/gold-rate/,secondary
+"aaj ka sone ka bhav","gold rate",hi,/hi/gold-rate/,secondary
+"चांदी का भाव","rate silver",hi,/hi/silver-rate/,primary
+"आज चांदी का भाव","rate silver",hi,/hi/silver-rate/,secondary
+"चांदी का भाव आज","rate silver",hi,/hi/silver-rate/,secondary
+"1 किलो चांदी का भाव","1 rate silver किलो",hi,/hi/silver-rate/,secondary
+"chandi ka bhav","rate silver",hi,/hi/silver-rate/,secondary
+"aaj ki chandi","silver",hi,/hi/silver-rate/,secondary
+"सोने की कीमत कैलकुलेटर","calculator gold rate",hi,/hi/gold-price-calculator/,primary
+"गहनों की कीमत कैलकुलेटर","calculator rate गहनों",hi,/hi/gold-price-calculator/,secondary
+"सोने का मेकिंग चार्ज कैलकुलेटर","calculator gold चार्ज मेकिंग",hi,/hi/gold-price-calculator/,secondary
+"sone ki keemat calculator","calculator gold keemat",hi,/hi/gold-price-calculator/,secondary
+"सोने पर लोन कैलकुलेटर","calculator gold लोन",hi,/hi/gold-loan-calculator/,primary
+"गोल्ड लोन EMI कैलकुलेटर","calculator emi गोल्ड लोन",hi,/hi/gold-loan-calculator/,secondary
+"सोना गिरवी लोन कैलकुलेटर","calculator gold गिरवी लोन",hi,/hi/gold-loan-calculator/,secondary
+"पुराने सोने की कीमत कैलकुलेटर","calculator gold rate पुराने",hi,/hi/old-gold-calculator/,primary
+"पुराना सोना कैलकुलेटर","calculator gold पुराना",hi,/hi/old-gold-calculator/,secondary
+"पुराने गहने की कीमत","rate गहने पुराने",hi,/hi/old-gold-calculator/,secondary
+"purani gold ki value","gold purani value",hi,/hi/old-gold-calculator/,secondary
+"चांदी की कीमत कैलकुलेटर","calculator rate silver",hi,/hi/silver-price-calculator/,primary
+"चांदी का मेकिंग चार्ज कैलकुलेटर","calculator silver चार्ज मेकिंग",hi,/hi/silver-price-calculator/,secondary
+"चांदी के वज़न से दाम","rate silver वज़न",hi,/hi/silver-price-calculator/,secondary
+"तोला से ग्राम","ग्राम तोला",hi,/hi/tola-to-gram/,primary
+"ग्राम से तोला","ग्राम तोला",hi,/hi/tola-to-gram/,secondary
+"सॉवरेन से ग्राम","ग्राम सॉवरेन",hi,/hi/tola-to-gram/,secondary
+"ट्रॉय औंस से ग्राम","औंस ग्राम ट्रॉय",hi,/hi/tola-to-gram/,secondary
+"bank holidays 2027","2027 bank holiday",en,/bank-holidays/,primary
+"bank holiday list","bank holiday list",en,/bank-holidays/,secondary
+"bank holidays india 2027","2027 bank holiday india",en,/bank-holidays/,secondary
+"bank holidays january 2027","2027 bank holiday january",en,/bank-holidays/january/,primary
+"january 2027 bank holiday list","2027 bank holiday january list",en,/bank-holidays/january/,secondary
+"bank holidays february 2027","2027 bank february holiday",en,/bank-holidays/february/,primary
+"february 2027 bank holiday list","2027 bank february holiday list",en,/bank-holidays/february/,secondary
+"bank holidays march 2027","2027 bank holiday march",en,/bank-holidays/march/,primary
+"march 2027 bank holiday list","2027 bank holiday list march",en,/bank-holidays/march/,secondary
+"bank holidays april 2027","2027 april bank holiday",en,/bank-holidays/april/,primary
+"april 2027 bank holiday list","2027 april bank holiday list",en,/bank-holidays/april/,secondary
+"bank holidays may 2027","2027 bank holiday may",en,/bank-holidays/may/,primary
+"may 2027 bank holiday list","2027 bank holiday list may",en,/bank-holidays/may/,secondary
+"bank holidays june 2027","2027 bank holiday june",en,/bank-holidays/june/,primary
+"june 2027 bank holiday list","2027 bank holiday june list",en,/bank-holidays/june/,secondary
+"bank holidays july 2027","2027 bank holiday july",en,/bank-holidays/july/,primary
+"july 2027 bank holiday list","2027 bank holiday july list",en,/bank-holidays/july/,secondary
+"bank holidays august 2027","2027 august bank holiday",en,/bank-holidays/august/,primary
+"august 2027 bank holiday list","2027 august bank holiday list",en,/bank-holidays/august/,secondary
+"bank holidays september 2027","2027 bank holiday september",en,/bank-holidays/september/,primary
+"september 2027 bank holiday list","2027 bank holiday list september",en,/bank-holidays/september/,secondary
+"bank holidays october 2027","2027 bank holiday october",en,/bank-holidays/october/,primary
+"october 2027 bank holiday list","2027 bank holiday list october",en,/bank-holidays/october/,secondary
+"bank holidays november 2027","2027 bank holiday november",en,/bank-holidays/november/,primary
+"november 2027 bank holiday list","2027 bank holiday list november",en,/bank-holidays/november/,secondary
+"bank holidays december 2027","2027 bank december holiday",en,/bank-holidays/december/,primary
+"december 2027 bank holiday list","2027 bank december holiday list",en,/bank-holidays/december/,secondary
+"bank holidays 2027 andhra pradesh","2027 andhra bank holiday pradesh",en,/bank-holidays/andhra-pradesh/,primary
+"is bank open today in andhra pradesh","andhra bank open pradesh",en,/bank-holidays/andhra-pradesh/,secondary
+"andhra pradesh bank holiday list 2027","2027 andhra bank holiday list pradesh",en,/bank-holidays/andhra-pradesh/,secondary
+"bank holidays 2027 arunachal pradesh","2027 arunachal bank holiday pradesh",en,/bank-holidays/arunachal-pradesh/,primary
+"is bank open today in arunachal pradesh","arunachal bank open pradesh",en,/bank-holidays/arunachal-pradesh/,secondary
+"arunachal pradesh bank holiday list 2027","2027 arunachal bank holiday list pradesh",en,/bank-holidays/arunachal-pradesh/,secondary
+"bank holidays 2027 assam","2027 assam bank holiday",en,/bank-holidays/assam/,primary
+"is bank open today in assam","assam bank open",en,/bank-holidays/assam/,secondary
+"assam bank holiday list 2027","2027 assam bank holiday list",en,/bank-holidays/assam/,secondary
+"bank holidays 2027 bihar","2027 bank bihar holiday",en,/bank-holidays/bihar/,primary
+"is bank open today in bihar","bank bihar open",en,/bank-holidays/bihar/,secondary
+"bihar bank holiday list 2027","2027 bank bihar holiday list",en,/bank-holidays/bihar/,secondary
+"bank holidays 2027 chhattisgarh","2027 bank chhattisgarh holiday",en,/bank-holidays/chhattisgarh/,primary
+"is bank open today in chhattisgarh","bank chhattisgarh open",en,/bank-holidays/chhattisgarh/,secondary
+"chhattisgarh bank holiday list 2027","2027 bank chhattisgarh holiday list",en,/bank-holidays/chhattisgarh/,secondary
+"bank holidays 2027 goa","2027 bank goa holiday",en,/bank-holidays/goa/,primary
+"is bank open today in goa","bank goa open",en,/bank-holidays/goa/,secondary
+"goa bank holiday list 2027","2027 bank goa holiday list",en,/bank-holidays/goa/,secondary
+"bank holidays 2027 gujarat","2027 bank gujarat holiday",en,/bank-holidays/gujarat/,primary
+"is bank open today in gujarat","bank gujarat open",en,/bank-holidays/gujarat/,secondary
+"gujarat bank holiday list 2027","2027 bank gujarat holiday list",en,/bank-holidays/gujarat/,secondary
+"bank holidays 2027 haryana","2027 bank haryana holiday",en,/bank-holidays/haryana/,primary
+"is bank open today in haryana","bank haryana open",en,/bank-holidays/haryana/,secondary
+"haryana bank holiday list 2027","2027 bank haryana holiday list",en,/bank-holidays/haryana/,secondary
+"bank holidays 2027 himachal pradesh","2027 bank himachal holiday pradesh",en,/bank-holidays/himachal-pradesh/,primary
+"is bank open today in himachal pradesh","bank himachal open pradesh",en,/bank-holidays/himachal-pradesh/,secondary
+"himachal pradesh bank holiday list 2027","2027 bank himachal holiday list pradesh",en,/bank-holidays/himachal-pradesh/,secondary
+"bank holidays 2027 jharkhand","2027 bank holiday jharkhand",en,/bank-holidays/jharkhand/,primary
+"is bank open today in jharkhand","bank jharkhand open",en,/bank-holidays/jharkhand/,secondary
+"jharkhand bank holiday list 2027","2027 bank holiday jharkhand list",en,/bank-holidays/jharkhand/,secondary
+"bank holidays 2027 karnataka","2027 bank holiday karnataka",en,/bank-holidays/karnataka/,primary
+"is bank open today in karnataka","bank karnataka open",en,/bank-holidays/karnataka/,secondary
+"karnataka bank holiday list 2027","2027 bank holiday karnataka list",en,/bank-holidays/karnataka/,secondary
+"bank holidays 2027 kerala","2027 bank holiday kerala",en,/bank-holidays/kerala/,primary
+"is bank open today in kerala","bank kerala open",en,/bank-holidays/kerala/,secondary
+"kerala bank holiday list 2027","2027 bank holiday kerala list",en,/bank-holidays/kerala/,secondary
+"bank holidays 2027 madhya pradesh","2027 bank holiday madhya pradesh",en,/bank-holidays/madhya-pradesh/,primary
+"is bank open today in madhya pradesh","bank madhya open pradesh",en,/bank-holidays/madhya-pradesh/,secondary
+"madhya pradesh bank holiday list 2027","2027 bank holiday list madhya pradesh",en,/bank-holidays/madhya-pradesh/,secondary
+"bank holidays 2027 maharashtra","2027 bank holiday maharashtra",en,/bank-holidays/maharashtra/,primary
+"is bank open today in maharashtra","bank maharashtra open",en,/bank-holidays/maharashtra/,secondary
+"maharashtra bank holiday list 2027","2027 bank holiday list maharashtra",en,/bank-holidays/maharashtra/,secondary
+"bank holidays 2027 manipur","2027 bank holiday manipur",en,/bank-holidays/manipur/,primary
+"is bank open today in manipur","bank manipur open",en,/bank-holidays/manipur/,secondary
+"manipur bank holiday list 2027","2027 bank holiday list manipur",en,/bank-holidays/manipur/,secondary
+"bank holidays 2027 meghalaya","2027 bank holiday meghalaya",en,/bank-holidays/meghalaya/,primary
+"is bank open today in meghalaya","bank meghalaya open",en,/bank-holidays/meghalaya/,secondary
+"meghalaya bank holiday list 2027","2027 bank holiday list meghalaya",en,/bank-holidays/meghalaya/,secondary
+"bank holidays 2027 mizoram","2027 bank holiday mizoram",en,/bank-holidays/mizoram/,primary
+"is bank open today in mizoram","bank mizoram open",en,/bank-holidays/mizoram/,secondary
+"mizoram bank holiday list 2027","2027 bank holiday list mizoram",en,/bank-holidays/mizoram/,secondary
+"bank holidays 2027 nagaland","2027 bank holiday nagaland",en,/bank-holidays/nagaland/,primary
+"is bank open today in nagaland","bank nagaland open",en,/bank-holidays/nagaland/,secondary
+"nagaland bank holiday list 2027","2027 bank holiday list nagaland",en,/bank-holidays/nagaland/,secondary
+"bank holidays 2027 odisha","2027 bank holiday odisha",en,/bank-holidays/odisha/,primary
+"is bank open today in odisha","bank odisha open",en,/bank-holidays/odisha/,secondary
+"odisha bank holiday list 2027","2027 bank holiday list odisha",en,/bank-holidays/odisha/,secondary
+"bank holidays 2027 punjab","2027 bank holiday punjab",en,/bank-holidays/punjab/,primary
+"is bank open today in punjab","bank open punjab",en,/bank-holidays/punjab/,secondary
+"punjab bank holiday list 2027","2027 bank holiday list punjab",en,/bank-holidays/punjab/,secondary
+"bank holidays 2027 rajasthan","2027 bank holiday rajasthan",en,/bank-holidays/rajasthan/,primary
+"is bank open today in rajasthan","bank open rajasthan",en,/bank-holidays/rajasthan/,secondary
+"rajasthan bank holiday list 2027","2027 bank holiday list rajasthan",en,/bank-holidays/rajasthan/,secondary
+"bank holidays 2027 sikkim","2027 bank holiday sikkim",en,/bank-holidays/sikkim/,primary
+"is bank open today in sikkim","bank open sikkim",en,/bank-holidays/sikkim/,secondary
+"sikkim bank holiday list 2027","2027 bank holiday list sikkim",en,/bank-holidays/sikkim/,secondary
+"bank holidays 2027 tamil nadu","2027 bank holiday nadu tamil",en,/bank-holidays/tamil-nadu/,primary
+"is bank open today in tamil nadu","bank nadu open tamil",en,/bank-holidays/tamil-nadu/,secondary
+"tamil nadu bank holiday list 2027","2027 bank holiday list nadu tamil",en,/bank-holidays/tamil-nadu/,secondary
+"bank holidays 2027 telangana","2027 bank holiday telangana",en,/bank-holidays/telangana/,primary
+"is bank open today in telangana","bank open telangana",en,/bank-holidays/telangana/,secondary
+"telangana bank holiday list 2027","2027 bank holiday list telangana",en,/bank-holidays/telangana/,secondary
+"bank holidays 2027 tripura","2027 bank holiday tripura",en,/bank-holidays/tripura/,primary
+"is bank open today in tripura","bank open tripura",en,/bank-holidays/tripura/,secondary
+"tripura bank holiday list 2027","2027 bank holiday list tripura",en,/bank-holidays/tripura/,secondary
+"bank holidays 2027 uttar pradesh","2027 bank holiday pradesh uttar",en,/bank-holidays/uttar-pradesh/,primary
+"is bank open today in uttar pradesh","bank open pradesh uttar",en,/bank-holidays/uttar-pradesh/,secondary
+"uttar pradesh bank holiday list 2027","2027 bank holiday list pradesh uttar",en,/bank-holidays/uttar-pradesh/,secondary
+"bank holidays 2027 uttarakhand","2027 bank holiday uttarakhand",en,/bank-holidays/uttarakhand/,primary
+"is bank open today in uttarakhand","bank open uttarakhand",en,/bank-holidays/uttarakhand/,secondary
+"uttarakhand bank holiday list 2027","2027 bank holiday list uttarakhand",en,/bank-holidays/uttarakhand/,secondary
+"bank holidays 2027 west bengal","2027 bank bengal holiday west",en,/bank-holidays/west-bengal/,primary
+"is bank open today in west bengal","bank bengal open west",en,/bank-holidays/west-bengal/,secondary
+"west bengal bank holiday list 2027","2027 bank bengal holiday list west",en,/bank-holidays/west-bengal/,secondary
+"bank holidays 2027 andaman and nicobar islands","2027 andaman bank holiday islands nicobar",en,/bank-holidays/andaman-and-nicobar-islands/,primary
+"is bank open today in andaman and nicobar islands","andaman bank islands nicobar open",en,/bank-holidays/andaman-and-nicobar-islands/,secondary
+"andaman and nicobar islands bank holiday list 2027","2027 andaman bank holiday islands list nicobar",en,/bank-holidays/andaman-and-nicobar-islands/,secondary
+"bank holidays 2027 chandigarh","2027 bank chandigarh holiday",en,/bank-holidays/chandigarh/,primary
+"is bank open today in chandigarh","bank chandigarh open",en,/bank-holidays/chandigarh/,secondary
+"chandigarh bank holiday list 2027","2027 bank chandigarh holiday list",en,/bank-holidays/chandigarh/,secondary
+"bank holidays 2027 dadra and nagar haveli and daman and diu","2027 bank dadra daman diu haveli holiday nagar",en,/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/,primary
+"is bank open today in dadra and nagar haveli and daman and diu","bank dadra daman diu haveli nagar open",en,/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/,secondary
+"dadra and nagar haveli and daman and diu bank holiday list 2027","2027 bank dadra daman diu haveli holiday list nagar",en,/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/,secondary
+"bank holidays 2027 delhi","2027 bank delhi holiday",en,/bank-holidays/delhi/,primary
+"is bank open today in delhi","bank delhi open",en,/bank-holidays/delhi/,secondary
+"delhi bank holiday list 2027","2027 bank delhi holiday list",en,/bank-holidays/delhi/,secondary
+"bank holidays 2027 jammu and kashmir","2027 bank holiday jammu kashmir",en,/bank-holidays/jammu-and-kashmir/,primary
+"is bank open today in jammu and kashmir","bank jammu kashmir open",en,/bank-holidays/jammu-and-kashmir/,secondary
+"jammu and kashmir bank holiday list 2027","2027 bank holiday jammu kashmir list",en,/bank-holidays/jammu-and-kashmir/,secondary
+"bank holidays 2027 ladakh","2027 bank holiday ladakh",en,/bank-holidays/ladakh/,primary
+"is bank open today in ladakh","bank ladakh open",en,/bank-holidays/ladakh/,secondary
+"ladakh bank holiday list 2027","2027 bank holiday ladakh list",en,/bank-holidays/ladakh/,secondary
+"bank holidays 2027 lakshadweep","2027 bank holiday lakshadweep",en,/bank-holidays/lakshadweep/,primary
+"is bank open today in lakshadweep","bank lakshadweep open",en,/bank-holidays/lakshadweep/,secondary
+"lakshadweep bank holiday list 2027","2027 bank holiday lakshadweep list",en,/bank-holidays/lakshadweep/,secondary
+"bank holidays 2027 puducherry","2027 bank holiday puducherry",en,/bank-holidays/puducherry/,primary
+"is bank open today in puducherry","bank open puducherry",en,/bank-holidays/puducherry/,secondary
+"puducherry bank holiday list 2027","2027 bank holiday list puducherry",en,/bank-holidays/puducherry/,secondary
+"is bank open today","bank open",en,/is-bank-open-today/,primary
+"bank closed today","bank closed",en,/is-bank-open-today/,secondary
+"is bank closed today","bank closed",en,/is-bank-open-today/,secondary
+"stock market holidays 2027","2027 holiday market stock",en,/stock-market-holidays/,primary
+"nse holidays 2027","2027 holiday nse",en,/stock-market-holidays/,secondary
+"bse holidays 2027","2027 bse holiday",en,/stock-market-holidays/,secondary
+"share market holiday today","holiday market share",en,/stock-market-holidays/,secondary
+"bank working days calculator","bank calculator days working",en,/working-days-calculator/,primary
+"working days calculator bank","bank calculator days working",en,/working-days-calculator/,secondary
+"bank working days between dates","bank between dates days working",en,/working-days-calculator/,secondary
+"बैंक छुट्टियां 2027","2027 bank holiday",hi,/hi/bank-holidays/,primary
+"बैंक की छुट्टी सूची","bank holiday सूची",hi,/hi/bank-holidays/,secondary
+"भारत बैंक छुट्टियां","bank holiday भारत",hi,/hi/bank-holidays/,secondary
+"जनवरी 2027 बैंक छुट्टियां","2027 bank holiday जनवरी",hi,/hi/bank-holidays/january/,primary
+"फ़रवरी 2027 बैंक छुट्टियां","2027 bank holiday फ़रवरी",hi,/hi/bank-holidays/february/,primary
+"मार्च 2027 बैंक छुट्टियां","2027 bank holiday मार्च",hi,/hi/bank-holidays/march/,primary
+"अप्रैल 2027 बैंक छुट्टियां","2027 bank holiday अप्रैल",hi,/hi/bank-holidays/april/,primary
+"मई 2027 बैंक छुट्टियां","2027 bank holiday मई",hi,/hi/bank-holidays/may/,primary
+"जून 2027 बैंक छुट्टियां","2027 bank holiday जून",hi,/hi/bank-holidays/june/,primary
+"जुलाई 2027 बैंक छुट्टियां","2027 bank holiday जुलाई",hi,/hi/bank-holidays/july/,primary
+"अगस्त 2027 बैंक छुट्टियां","2027 bank holiday अगस्त",hi,/hi/bank-holidays/august/,primary
+"सितंबर 2027 बैंक छुट्टियां","2027 bank holiday सितंबर",hi,/hi/bank-holidays/september/,primary
+"अक्टूबर 2027 बैंक छुट्टियां","2027 bank holiday अक्टूबर",hi,/hi/bank-holidays/october/,primary
+"नवंबर 2027 बैंक छुट्टियां","2027 bank holiday नवंबर",hi,/hi/bank-holidays/november/,primary
+"दिसंबर 2027 बैंक छुट्टियां","2027 bank holiday दिसंबर",hi,/hi/bank-holidays/december/,primary
+"आंध्र प्रदेश बैंक छुट्टियां 2027","2027 bank holiday आंध्र प्रदेश",hi,/hi/bank-holidays/andhra-pradesh/,primary
+"अरुणाचल प्रदेश बैंक छुट्टियां 2027","2027 bank holiday अरुणाचल प्रदेश",hi,/hi/bank-holidays/arunachal-pradesh/,primary
+"असम बैंक छुट्टियां 2027","2027 bank holiday असम",hi,/hi/bank-holidays/assam/,primary
+"बिहार बैंक छुट्टियां 2027","2027 bank holiday बिहार",hi,/hi/bank-holidays/bihar/,primary
+"छत्तीसगढ़ बैंक छुट्टियां 2027","2027 bank holiday छत्तीसगढ़",hi,/hi/bank-holidays/chhattisgarh/,primary
+"गोवा बैंक छुट्टियां 2027","2027 bank holiday गोवा",hi,/hi/bank-holidays/goa/,primary
+"गुजरात बैंक छुट्टियां 2027","2027 bank holiday गुजरात",hi,/hi/bank-holidays/gujarat/,primary
+"हरियाणा बैंक छुट्टियां 2027","2027 bank holiday हरियाणा",hi,/hi/bank-holidays/haryana/,primary
+"हिमाचल प्रदेश बैंक छुट्टियां 2027","2027 bank holiday प्रदेश हिमाचल",hi,/hi/bank-holidays/himachal-pradesh/,primary
+"झारखंड बैंक छुट्टियां 2027","2027 bank holiday झारखंड",hi,/hi/bank-holidays/jharkhand/,primary
+"कर्नाटक बैंक छुट्टियां 2027","2027 bank holiday कर्नाटक",hi,/hi/bank-holidays/karnataka/,primary
+"केरल बैंक छुट्टियां 2027","2027 bank holiday केरल",hi,/hi/bank-holidays/kerala/,primary
+"मध्य प्रदेश बैंक छुट्टियां 2027","2027 bank holiday प्रदेश मध्य",hi,/hi/bank-holidays/madhya-pradesh/,primary
+"महाराष्ट्र बैंक छुट्टियां 2027","2027 bank holiday महाराष्ट्र",hi,/hi/bank-holidays/maharashtra/,primary
+"मणिपुर बैंक छुट्टियां 2027","2027 bank holiday मणिपुर",hi,/hi/bank-holidays/manipur/,primary
+"मेघालय बैंक छुट्टियां 2027","2027 bank holiday मेघालय",hi,/hi/bank-holidays/meghalaya/,primary
+"मिज़ोरम बैंक छुट्टियां 2027","2027 bank holiday मिज़ोरम",hi,/hi/bank-holidays/mizoram/,primary
+"नागालैंड बैंक छुट्टियां 2027","2027 bank holiday नागालैंड",hi,/hi/bank-holidays/nagaland/,primary
+"ओडिशा बैंक छुट्टियां 2027","2027 bank holiday ओडिशा",hi,/hi/bank-holidays/odisha/,primary
+"पंजाब बैंक छुट्टियां 2027","2027 bank holiday पंजाब",hi,/hi/bank-holidays/punjab/,primary
+"राजस्थान बैंक छुट्टियां 2027","2027 bank holiday राजस्थान",hi,/hi/bank-holidays/rajasthan/,primary
+"सिक्किम बैंक छुट्टियां 2027","2027 bank holiday सिक्किम",hi,/hi/bank-holidays/sikkim/,primary
+"तमिलनाडु बैंक छुट्टियां 2027","2027 bank holiday तमिलनाडु",hi,/hi/bank-holidays/tamil-nadu/,primary
+"तेलंगाना बैंक छुट्टियां 2027","2027 bank holiday तेलंगाना",hi,/hi/bank-holidays/telangana/,primary
+"त्रिपुरा बैंक छुट्टियां 2027","2027 bank holiday त्रिपुरा",hi,/hi/bank-holidays/tripura/,primary
+"उत्तर प्रदेश बैंक छुट्टियां 2027","2027 bank holiday उत्तर प्रदेश",hi,/hi/bank-holidays/uttar-pradesh/,primary
+"उत्तराखंड बैंक छुट्टियां 2027","2027 bank holiday उत्तराखंड",hi,/hi/bank-holidays/uttarakhand/,primary
+"पश्चिम बंगाल बैंक छुट्टियां 2027","2027 bank holiday पश्चिम बंगाल",hi,/hi/bank-holidays/west-bengal/,primary
+"अंडमान और निकोबार द्वीप समूह बैंक छुट्टियां 2027","2027 bank holiday अंडमान द्वीप निकोबार समूह",hi,/hi/bank-holidays/andaman-and-nicobar-islands/,primary
+"चंडीगढ़ बैंक छुट्टियां 2027","2027 bank holiday चंडीगढ़",hi,/hi/bank-holidays/chandigarh/,primary
+"दादरा और नगर हवेली और दमन और दीव बैंक छुट्टियां 2027","2027 bank holiday दमन दादरा दीव नगर हवेली",hi,/hi/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/,primary
+"दिल्ली बैंक छुट्टियां 2027","2027 bank holiday दिल्ली",hi,/hi/bank-holidays/delhi/,primary
+"जम्मू और कश्मीर बैंक छुट्टियां 2027","2027 bank holiday कश्मीर जम्मू",hi,/hi/bank-holidays/jammu-and-kashmir/,primary
+"लद्दाख बैंक छुट्टियां 2027","2027 bank holiday लद्दाख",hi,/hi/bank-holidays/ladakh/,primary
+"लक्षद्वीप बैंक छुट्टियां 2027","2027 bank holiday लक्षद्वीप",hi,/hi/bank-holidays/lakshadweep/,primary
+"पुदुचेरी बैंक छुट्टियां 2027","2027 bank holiday पुदुचेरी",hi,/hi/bank-holidays/puducherry/,primary
+"आज बैंक खुला है या नहीं","bank खुला नहीं या",hi,/hi/is-bank-open-today/,primary
+"आज बैंक बंद है","bank बंद",hi,/hi/is-bank-open-today/,secondary
+"बैंक खुला है","bank खुला",hi,/hi/is-bank-open-today/,secondary
+"शेयर बाजार छुट्टियां 2027","2027 holiday बाजार शेयर",hi,/hi/stock-market-holidays/,primary
+"NSE छुट्टियां 2027","2027 holiday nse",hi,/hi/stock-market-holidays/,secondary
+"BSE छुट्टियां 2027","2027 bse holiday",hi,/hi/stock-market-holidays/,secondary
+"बैंक कार्य दिवस कैलकुलेटर","bank calculator कार्य दिवस",hi,/hi/working-days-calculator/,primary
+"कार्य दिवस गिनती","कार्य गिनती दिवस",hi,/hi/working-days-calculator/,secondary
