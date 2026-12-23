@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import ProvisionalBanner from '../../../components/ProvisionalBanner.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import ClientData from '../components/ClientData.astro';
+import TodayBox from '../components/TodayBox.astro';
+import MonthTabs from '../components/MonthTabs.astro';
+import HolidayTable from '../components/HolidayTable.astro';
+import { model, l, yearClosures, restOf2026, MONTH_SLUGS } from '../model';
+import { stateProse, stateFaqs } from '../prose';
+import { allStates, stateInfo } from '../data';
+import { lp } from '../../../lib/i18n';
+import { absUrl } from '../../../config';
+import { MONTHS_EN, MONTHS_HI } from '../../../lib/format';
+import type { PageEntry } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const slug = (entry.props as { stateSlug: string }).stateSlug;
+const s = stateInfo(slug);
+const m = model();
+const all = yearClosures(slug);
+const months = MONTH_SLUGS.map((ms, i) => ({
+  label: lang === 'hi' ? MONTHS_HI[i] : MONTHS_EN[i].slice(0, 3),
+  caption: l(lang, `${MONTHS_EN[i]} 2027 for ${s.name}`, `${s.name_hi}: ${MONTHS_HI[i]} 2027`),
+  rows: all.filter((c) => c.date.slice(5, 7) === String(i + 1).padStart(2, '0')),
+}));
+const name = lang === 'hi' ? s.name_hi : s.name;
+const paras = stateProse(s, lang);
+const faqs = stateFaqs(s, lang);
+const idx = allStates().findIndex((x) => x.slug === slug);
+const neighbours = allStates().filter((_, i) => i !== idx && Math.abs(i - idx) <= 3).slice(0, 6);
+const ics = `/ics/bank-holidays-${slug}.ics`;
+const gcal = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(absUrl(ics))}`;
+const dec = restOf2026(slug);
+---
+<Base entry={entry} faqs={faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{l(lang, `Bank holidays for ${s.name} in 2027, with today's status, the full year list and a calendar file.`, `${s.name_hi} के बैंकों की 2027 छुट्टियां, आज की स्थिति, पूरे साल की सूची और कैलेंडर फ़ाइल।`)}</p>
+  </div>
+  {m.provisional && <ProvisionalBanner lang={lang} />}
+  <TodayBox lang={lang} stateSlug={slug} stateName={name} />
+  <ClientData lang={lang} />
+  <script>import '../client.ts';</script>
+  <p class="actions" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+    <a class="btn sec sm" href={ics} download>{l(lang, `Download ICS (${s.name})`, `ICS फ़ाइल डाउनलोड करें (${s.name_hi})`)}</a>
+    <a class="btn sec sm" href={gcal} rel="noopener nofollow" target="_blank">{l(lang, 'Add to Google Calendar', 'गूगल कैलेंडर में जोड़ें')}</a>
+  </p>
+  <AdSlot slot={1} />
+  <h2>{l(lang, `2027 closures for ${s.name}, by month`, `${s.name_hi} के लिए 2027 की बंदी, महीने के हिसाब से`)}</h2>
+  <MonthTabs id="year-tabs" lang={lang} months={months} />
+  <h2>{l(lang, 'Rest of December 2026', 'दिसंबर 2026 के बाकी दिन')}</h2>
+  <HolidayTable rows={dec} caption={l(lang, 'December 2026 closures', 'दिसंबर 2026 की बंदी')} lang={lang} />
+  <div class="prose">
+    {paras.map((p) => <p>{p}</p>)}
+  </div>
+  <AdSlot slot={2} />
+  <FAQ items={faqs} lang={lang} />
+  <h2>{l(lang, 'Other states', 'दूसरे राज्य')}</h2>
+  <ul class="related">
+    {neighbours.map((x) => <li><a href={lp(lang, `/bank-holidays/${x.slug}/`)}>{lang === 'hi' ? `${x.name_hi} बैंक छुट्टियां 2027` : `Bank holidays 2027 ${x.name}`}</a></li>)}
+  </ul>
+  <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'All bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
+    { text: l(lang, 'Is bank open today?', 'आज बैंक खुला है?'), href: lp(lang, '/is-bank-open-today/') },
+    { text: l(lang, 'Stock market holidays 2027', 'शेयर बाजार छुट्टियां 2027'), href: lp(lang, '/stock-market-holidays/') },
+    { text: l(lang, 'Bank working days calculator', 'बैंक कार्य दिवस कैलकुलेटर'), href: lp(lang, '/working-days-calculator/') },
+  ]} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote lang={lang} updated={`${m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix, 2027 lists', 'RBI होलिडे मैट्रिक्स, 2027 सूची')} sourceHref={m.bank_source} anchor="bank-holidays" />
+</Base>

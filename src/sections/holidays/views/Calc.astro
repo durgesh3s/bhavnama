@@ -1,0 +1,26 @@
+---
+import CalcPage from '../../../layouts/CalcPage.astro';
+import WorkingDays from '../calc/WorkingDays';
+import { model, l } from '../model';
+import { calcCopy } from '../prose';
+import { lp } from '../../../lib/i18n';
+import { addDays } from '../logic';
+import type { PageEntry } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const m = model();
+const c = calcCopy[lang];
+const states = m.states.map((s) => ({ slug: s.slug, name: s.name, name_hi: s.name_hi }));
+const holidays = m.holidays.map((h) => ({ date: h.date, name: h.name, name_hi: h.name_hi, kind: h.kind, states: h.states }));
+const related = [
+  { text: l(lang, 'Bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
+  { text: l(lang, 'Is bank open today?', 'आज बैंक खुला है?'), href: lp(lang, '/is-bank-open-today/') },
+];
+---
+<CalcPage entry={entry} intro={c.intro} example={`<p>${c.example}</p>`} method={`<p>${c.method}</p>`} faqs={c.faqs}
+  sources={[{ name: l(lang, 'RBI holiday matrix', 'RBI होलिडे मैट्रिक्स'), href: m.bank_source }, { name: l(lang, 'NSE 2027 list', 'NSE 2027 सूची'), href: 'https://www.calendarlabs.com/nse-market-holidays-2027/' }]}
+  related={related} updated={`${m.checked_on}`}>
+  <WorkingDays client:visible lang={lang} states={states} holidays={holidays} from={m.today} to={addDays(m.today, 30)} />
+  <script>import '../client.ts';</script>
+</CalcPage>

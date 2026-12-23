@@ -1,11 +1,16 @@
 {
   "checked_on": "2026-12-24",
   "provisional": true,
-  "source_notes": "PROVISIONAL. No NSE or BSE 2027 trading holiday circular was found on nseindia.com / bseindia.com when checked (third-party sites said the 2027 lists were not yet published). Dates are from calendarlabs.com NSE and BSE 2027 pages. Oct 29 Diwali Laxmi Pujan is in calendarlabs NSE list and swastika.co.in list (swastika calls its list official, not verified). Muharram Jun 16 agrees with calendarlabs and swastika (goodreturns says Jun 15). Muhurat trading: not announced in any source checked, so null. Weekend holidays (Saturday/Sunday entries such as Christmas, Independence Day) excluded. BSE list = calendarlabs BSE page (9 entries) plus Oct 29 from the NSE/swastika lists; BSE calendarlabs page did not list Oct 29, so that entry is less certain for BSE.",
+  "source_notes": "PROVISIONAL. No NSE or BSE 2027 circular found on nseindia.com or bseindia.com (checked 24 Dec 2026; search results said NSE had not yet published 2027). Dates from calendarlabs.com NSE and BSE 2027 pages (fetched 24 Dec 2026). NSE page lists Diwali Laxmi Pujan on 29 Oct 2027; the BSE page does NOT list it, so it is not added to BSE. Christmas 25 Dec 2026: NSE and BSE calendarlabs pages both list it as a market holiday (Friday). Muhurat trading: not announced in any source, so null.",
   "exchanges": {
     "NSE": {
       "source_url": "https://www.calendarlabs.com/nse-market-holidays-2027/",
       "holidays": [
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "name_hi": "क्रिसमस"
+        },
         {
           "date": "2027-01-26",
           "name": "Republic Day",
@@ -63,6 +68,11 @@
       "source_url": "https://www.calendarlabs.com/bse-market-holidays-2027/",
       "holidays": [
         {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "name_hi": "क्रिसमस"
+        },
+        {
           "date": "2027-01-26",
           "name": "Republic Day",
           "name_hi": "गणतंत्र दिवस"
@@ -106,11 +116,6 @@
           "date": "2027-06-16",
           "name": "Muharram",
           "name_hi": "मुहर्रम"
-        },
-        {
-          "date": "2027-10-29",
-          "name": "Diwali Laxmi Pujan",
-          "name_hi": "दिवाली लक्ष्मी पूजन"
         }
       ],
       "muhurat": null

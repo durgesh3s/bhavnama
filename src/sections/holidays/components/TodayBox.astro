@@ -1,0 +1,24 @@
+---
+/** Today answer. Rendered at build time for crawlers; client.ts recomputes it in the browser on load. */
+import type { Lang } from '../../../seo/types';
+import { todayStatus, statusWord, statusReason, nextFor, model, l } from '../model';
+import { fmtDate } from '../../../lib/format';
+import { nextHoliday } from '../logic';
+interface Props { lang: Lang; stateSlug: string | null; stateName: string | null; pick?: boolean }
+const { lang, stateSlug, stateName, pick = false } = Astro.props;
+const st = todayStatus(stateSlug);
+const nx = nextFor(stateSlug);
+const m = model();
+const label = stateName
+  ? l(lang, `Is the bank open today in ${stateName}?`, `आज ${stateName} में बैंक खुला है?`)
+  : l(lang, 'Is the bank open today? (all India, national rules)', 'आज बैंक खुला है? (पूरे भारत के लिए, राष्ट्रीय नियम)');
+const reason = statusReason(st, lang).replace(/^$/, '');
+void nextHoliday;
+---
+<section class="answer hol-today" aria-label={label} data-hol-box data-state={stateSlug ?? ''} data-name={stateName ?? ''} data-pick={pick ? '1' : '0'} data-status={st.code}>
+  <div class="lbl">{label}</div>
+  <div class="big"><span class="val" data-f="value" style="font-size:clamp(1.5rem,6vw,2.2rem)">{statusWord(st, lang)}</span></div>
+  <div class="meta"><span data-f="date">{fmtDate(m.today, lang)}</span></div>
+  <p class="reason" data-f="reason" style="margin:8px 0 2px">{reason}</p>
+  <p class="reason" data-f="next" style="margin:4px 0 0;color:var(--ink-2)">{nx ? l(lang, `Next listed holiday: ${lang === 'hi' ? nx.name_hi ?? nx.name : nx.name}, ${fmtDate(nx.date, lang)}.`, `आगे की सूचीबद्ध छुट्टी: ${nx.name_hi ?? nx.name}, ${fmtDate(nx.date, lang)}।`) : l(lang, 'No listed holiday after today in our list.', 'आज के बाद हमारी सूची में कोई छुट्टी नहीं है।')}</p>
+</section>
