@@ -1,7 +1,9 @@
-SEO lint: 2 entries (2 indexable), 2 built pages, 7 files, 4 errors, 1 warnings
+SEO lint: 230 entries (230 indexable), 230 built pages, 240 files, 6 errors, 1 warnings
 
-ERROR [rule GMP] /hi/: contains GMP / grey market wording
 ERROR [rule 7] /hi/: only 12 words of unique body text (<250)
-ERROR [rule GMP] /: contains GMP / grey market wording
 ERROR [rule 7] /: only 11 words of unique body text (<250)
+ERROR [rule orphan] /hi/mileage-calculator/: not reachable from the home page
+ERROR [rule orphan] /hi/petrol-vs-cng-vs-ev-calculator/: not reachable from the home page
+ERROR [rule orphan] /mileage-calculator/: not reachable from the home page
+ERROR [rule orphan] /petrol-vs-cng-vs-ev-calculator/: not reachable from the home page
 WARN  no sitemap files found in dist (site builder output pending)

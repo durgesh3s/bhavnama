@@ -3,3 +3,240 @@ query,normalised,lang,owner_url,kind
 "aaj ka bhav","rate",en,/,secondary
 "आज का भाव","rate",hi,/hi/,primary
 "आज का भाव","rate",hi,/hi/,secondary
+"petrol price today","petrol rate",en,/petrol-price/,primary
+"petrol price in india","india petrol rate",en,/petrol-price/,secondary
+"petrol price in agartala","agartala petrol rate",en,/petrol-price/agartala/,primary
+"petrol price in agra","agra petrol rate",en,/petrol-price/agra/,primary
+"petrol price in ahmedabad","ahmedabad petrol rate",en,/petrol-price/ahmedabad/,primary
+"petrol price in aizawl","aizawl petrol rate",en,/petrol-price/aizawl/,primary
+"petrol price in amaravati","amaravati petrol rate",en,/petrol-price/amaravati/,primary
+"petrol price in amritsar","amritsar petrol rate",en,/petrol-price/amritsar/,primary
+"petrol price in bengaluru","bengaluru petrol rate",en,/petrol-price/bengaluru/,primary
+"petrol price in bhopal","bhopal petrol rate",en,/petrol-price/bhopal/,primary
+"petrol price in bhubaneswar","bhubaneswar petrol rate",en,/petrol-price/bhubaneswar/,primary
+"petrol price in chandigarh","chandigarh petrol rate",en,/petrol-price/chandigarh/,primary
+"petrol price in chennai","chennai petrol rate",en,/petrol-price/chennai/,primary
+"petrol price in coimbatore","coimbatore petrol rate",en,/petrol-price/coimbatore/,primary
+"petrol price in daman","daman petrol rate",en,/petrol-price/daman/,primary
+"petrol price in dehradun","dehradun petrol rate",en,/petrol-price/dehradun/,primary
+"petrol price in delhi","delhi petrol rate",en,/petrol-price/delhi/,primary
+"petrol price in dispur","dispur petrol rate",en,/petrol-price/dispur/,primary
+"petrol price in faridabad","faridabad petrol rate",en,/petrol-price/faridabad/,primary
+"petrol price in gandhinagar","gandhinagar petrol rate",en,/petrol-price/gandhinagar/,primary
+"petrol price in gangtok","gangtok petrol rate",en,/petrol-price/gangtok/,primary
+"petrol price in ghaziabad","ghaziabad petrol rate",en,/petrol-price/ghaziabad/,primary
+"petrol price in gurugram","gurugram petrol rate",en,/petrol-price/gurugram/,primary
+"petrol price in hyderabad","hyderabad petrol rate",en,/petrol-price/hyderabad/,primary
+"petrol price in imphal","imphal petrol rate",en,/petrol-price/imphal/,primary
+"petrol price in indore","indore petrol rate",en,/petrol-price/indore/,primary
+"petrol price in itanagar","itanagar petrol rate",en,/petrol-price/itanagar/,primary
+"petrol price in jabalpur","jabalpur petrol rate",en,/petrol-price/jabalpur/,primary
+"petrol price in jaipur","jaipur petrol rate",en,/petrol-price/jaipur/,primary
+"petrol price in jodhpur","jodhpur petrol rate",en,/petrol-price/jodhpur/,primary
+"petrol price in kavaratti","kavaratti petrol rate",en,/petrol-price/kavaratti/,primary
+"petrol price in kohima","kohima petrol rate",en,/petrol-price/kohima/,primary
+"petrol price in kolkata","kolkata petrol rate",en,/petrol-price/kolkata/,primary
+"petrol price in leh","leh petrol rate",en,/petrol-price/leh/,primary
+"petrol price in lucknow","lucknow petrol rate",en,/petrol-price/lucknow/,primary
+"petrol price in ludhiana","ludhiana petrol rate",en,/petrol-price/ludhiana/,primary
+"petrol price in madurai","madurai petrol rate",en,/petrol-price/madurai/,primary
+"petrol price in meerut","meerut petrol rate",en,/petrol-price/meerut/,primary
+"petrol price in mumbai","mumbai petrol rate",en,/petrol-price/mumbai/,primary
+"petrol price in nagpur","nagpur petrol rate",en,/petrol-price/nagpur/,primary
+"petrol price in noida","noida petrol rate",en,/petrol-price/noida/,primary
+"petrol price in panaji","panaji petrol rate",en,/petrol-price/panaji/,primary
+"petrol price in patna","patna petrol rate",en,/petrol-price/patna/,primary
+"petrol price in port blair","blair petrol port rate",en,/petrol-price/port-blair/,primary
+"petrol price in puducherry","petrol puducherry rate",en,/petrol-price/puducherry/,primary
+"petrol price in pune","petrol pune rate",en,/petrol-price/pune/,primary
+"petrol price in raipur","petrol raipur rate",en,/petrol-price/raipur/,primary
+"petrol price in rajkot","petrol rajkot rate",en,/petrol-price/rajkot/,primary
+"petrol price in ranchi","petrol ranchi rate",en,/petrol-price/ranchi/,primary
+"petrol price in shillong","petrol rate shillong",en,/petrol-price/shillong/,primary
+"petrol price in shimla","petrol rate shimla",en,/petrol-price/shimla/,primary
+"petrol price in srinagar","petrol rate srinagar",en,/petrol-price/srinagar/,primary
+"petrol price in surat","petrol rate surat",en,/petrol-price/surat/,primary
+"petrol price in thiruvananthapuram","petrol rate thiruvananthapuram",en,/petrol-price/thiruvananthapuram/,primary
+"petrol price in vadodara","petrol rate vadodara",en,/petrol-price/vadodara/,primary
+"petrol price in varanasi","petrol rate varanasi",en,/petrol-price/varanasi/,primary
+"petrol price in visakhapatnam","petrol rate visakhapatnam",en,/petrol-price/visakhapatnam/,primary
+"diesel price today","diesel rate",en,/diesel-price/,primary
+"diesel price in india","diesel india rate",en,/diesel-price/,secondary
+"diesel price in agartala","agartala diesel rate",en,/diesel-price/agartala/,primary
+"diesel price in aizawl","aizawl diesel rate",en,/diesel-price/aizawl/,primary
+"diesel price in amaravati","amaravati diesel rate",en,/diesel-price/amaravati/,primary
+"diesel price in bengaluru","bengaluru diesel rate",en,/diesel-price/bengaluru/,primary
+"diesel price in bhopal","bhopal diesel rate",en,/diesel-price/bhopal/,primary
+"diesel price in bhubaneswar","bhubaneswar diesel rate",en,/diesel-price/bhubaneswar/,primary
+"diesel price in chandigarh","chandigarh diesel rate",en,/diesel-price/chandigarh/,primary
+"diesel price in chennai","chennai diesel rate",en,/diesel-price/chennai/,primary
+"diesel price in daman","daman diesel rate",en,/diesel-price/daman/,primary
+"diesel price in dehradun","dehradun diesel rate",en,/diesel-price/dehradun/,primary
+"diesel price in delhi","delhi diesel rate",en,/diesel-price/delhi/,primary
+"diesel price in dispur","diesel dispur rate",en,/diesel-price/dispur/,primary
+"diesel price in gandhinagar","diesel gandhinagar rate",en,/diesel-price/gandhinagar/,primary
+"diesel price in gangtok","diesel gangtok rate",en,/diesel-price/gangtok/,primary
+"diesel price in gurugram","diesel gurugram rate",en,/diesel-price/gurugram/,primary
+"diesel price in hyderabad","diesel hyderabad rate",en,/diesel-price/hyderabad/,primary
+"diesel price in imphal","diesel imphal rate",en,/diesel-price/imphal/,primary
+"diesel price in itanagar","diesel itanagar rate",en,/diesel-price/itanagar/,primary
+"diesel price in jaipur","diesel jaipur rate",en,/diesel-price/jaipur/,primary
+"diesel price in kavaratti","diesel kavaratti rate",en,/diesel-price/kavaratti/,primary
+"diesel price in kohima","diesel kohima rate",en,/diesel-price/kohima/,primary
+"diesel price in kolkata","diesel kolkata rate",en,/diesel-price/kolkata/,primary
+"diesel price in leh","diesel leh rate",en,/diesel-price/leh/,primary
+"diesel price in lucknow","diesel lucknow rate",en,/diesel-price/lucknow/,primary
+"diesel price in mumbai","diesel mumbai rate",en,/diesel-price/mumbai/,primary
+"diesel price in noida","diesel noida rate",en,/diesel-price/noida/,primary
+"diesel price in panaji","diesel panaji rate",en,/diesel-price/panaji/,primary
+"diesel price in patna","diesel patna rate",en,/diesel-price/patna/,primary
+"diesel price in port blair","blair diesel port rate",en,/diesel-price/port-blair/,primary
+"diesel price in puducherry","diesel puducherry rate",en,/diesel-price/puducherry/,primary
+"diesel price in raipur","diesel raipur rate",en,/diesel-price/raipur/,primary
+"diesel price in ranchi","diesel ranchi rate",en,/diesel-price/ranchi/,primary
+"diesel price in shillong","diesel rate shillong",en,/diesel-price/shillong/,primary
+"diesel price in shimla","diesel rate shimla",en,/diesel-price/shimla/,primary
+"diesel price in srinagar","diesel rate srinagar",en,/diesel-price/srinagar/,primary
+"diesel price in thiruvananthapuram","diesel rate thiruvananthapuram",en,/diesel-price/thiruvananthapuram/,primary
+"cng price today","cng rate",en,/cng-price/,primary
+"cng price in india","cng india rate",en,/cng-price/,secondary
+"cng price in agra","agra cng rate",en,/cng-price/agra/,primary
+"cng price in ahmedabad","ahmedabad cng rate",en,/cng-price/ahmedabad/,primary
+"cng price in chennai","chennai cng rate",en,/cng-price/chennai/,primary
+"cng price in delhi","cng delhi rate",en,/cng-price/delhi/,primary
+"cng price in faridabad","cng faridabad rate",en,/cng-price/faridabad/,primary
+"cng price in jaipur","cng jaipur rate",en,/cng-price/jaipur/,primary
+"cng price in lucknow","cng lucknow rate",en,/cng-price/lucknow/,primary
+"cng price in mumbai","cng mumbai rate",en,/cng-price/mumbai/,primary
+"cng price in pune","cng pune rate",en,/cng-price/pune/,primary
+"lpg price today","lpg rate",en,/lpg-price/,primary
+"lpg cylinder price in india","cylinder india lpg rate",en,/lpg-price/,secondary
+"lpg price in bengaluru","bengaluru lpg rate",en,/lpg-price/bengaluru/,primary
+"lpg price in chennai","chennai lpg rate",en,/lpg-price/chennai/,primary
+"lpg price in delhi","delhi lpg rate",en,/lpg-price/delhi/,primary
+"lpg price in kolkata","kolkata lpg rate",en,/lpg-price/kolkata/,primary
+"lpg price in lucknow","lpg lucknow rate",en,/lpg-price/lucknow/,primary
+"lpg price in mumbai","lpg mumbai rate",en,/lpg-price/mumbai/,primary
+"lpg price in patna","lpg patna rate",en,/lpg-price/patna/,primary
+"आज पेट्रोल का भाव","petrol rate",hi,/hi/petrol-price/,primary
+"भारत में पेट्रोल का भाव","petrol rate भारत",hi,/hi/petrol-price/,secondary
+"अगरतला में पेट्रोल का भाव","petrol rate अगरतला",hi,/hi/petrol-price/agartala/,primary
+"आगरा में पेट्रोल का भाव","petrol rate आगरा",hi,/hi/petrol-price/agra/,primary
+"अहमदाबाद में पेट्रोल का भाव","petrol rate अहमदाबाद",hi,/hi/petrol-price/ahmedabad/,primary
+"आइज़ोल में पेट्रोल का भाव","petrol rate आइज़ोल",hi,/hi/petrol-price/aizawl/,primary
+"अमरावती में पेट्रोल का भाव","petrol rate अमरावती",hi,/hi/petrol-price/amaravati/,primary
+"अमृतसर में पेट्रोल का भाव","petrol rate अमृतसर",hi,/hi/petrol-price/amritsar/,primary
+"बेंगलुरु में पेट्रोल का भाव","petrol rate बेंगलुरु",hi,/hi/petrol-price/bengaluru/,primary
+"भोपाल में पेट्रोल का भाव","petrol rate भोपाल",hi,/hi/petrol-price/bhopal/,primary
+"भुवनेश्वर में पेट्रोल का भाव","petrol rate भुवनेश्वर",hi,/hi/petrol-price/bhubaneswar/,primary
+"चंडीगढ़ में पेट्रोल का भाव","petrol rate चंडीगढ़",hi,/hi/petrol-price/chandigarh/,primary
+"चेन्नई में पेट्रोल का भाव","petrol rate चेन्नई",hi,/hi/petrol-price/chennai/,primary
+"कोयंबटूर में पेट्रोल का भाव","petrol rate कोयंबटूर",hi,/hi/petrol-price/coimbatore/,primary
+"दमन में पेट्रोल का भाव","petrol rate दमन",hi,/hi/petrol-price/daman/,primary
+"देहरादून में पेट्रोल का भाव","petrol rate देहरादून",hi,/hi/petrol-price/dehradun/,primary
+"दिल्ली में पेट्रोल का भाव","petrol rate दिल्ली",hi,/hi/petrol-price/delhi/,primary
+"दिसपुर में पेट्रोल का भाव","petrol rate दिसपुर",hi,/hi/petrol-price/dispur/,primary
+"फ़रीदाबाद में पेट्रोल का भाव","petrol rate फ़रीदाबाद",hi,/hi/petrol-price/faridabad/,primary
+"गांधीनगर में पेट्रोल का भाव","petrol rate गांधीनगर",hi,/hi/petrol-price/gandhinagar/,primary
+"गंगटोक में पेट्रोल का भाव","petrol rate गंगटोक",hi,/hi/petrol-price/gangtok/,primary
+"गाज़ियाबाद में पेट्रोल का भाव","petrol rate गाज़ियाबाद",hi,/hi/petrol-price/ghaziabad/,primary
+"गुरुग्राम में पेट्रोल का भाव","petrol rate गुरुग्राम",hi,/hi/petrol-price/gurugram/,primary
+"हैदराबाद में पेट्रोल का भाव","petrol rate हैदराबाद",hi,/hi/petrol-price/hyderabad/,primary
+"इंफाल में पेट्रोल का भाव","petrol rate इंफाल",hi,/hi/petrol-price/imphal/,primary
+"इंदौर में पेट्रोल का भाव","petrol rate इंदौर",hi,/hi/petrol-price/indore/,primary
+"इटानगर में पेट्रोल का भाव","petrol rate इटानगर",hi,/hi/petrol-price/itanagar/,primary
+"जबलपुर में पेट्रोल का भाव","petrol rate जबलपुर",hi,/hi/petrol-price/jabalpur/,primary
+"जयपुर में पेट्रोल का भाव","petrol rate जयपुर",hi,/hi/petrol-price/jaipur/,primary
+"जोधपुर में पेट्रोल का भाव","petrol rate जोधपुर",hi,/hi/petrol-price/jodhpur/,primary
+"कवरत्ती में पेट्रोल का भाव","petrol rate कवरत्ती",hi,/hi/petrol-price/kavaratti/,primary
+"कोहिमा में पेट्रोल का भाव","petrol rate कोहिमा",hi,/hi/petrol-price/kohima/,primary
+"कोलकाता में पेट्रोल का भाव","petrol rate कोलकाता",hi,/hi/petrol-price/kolkata/,primary
+"लेह में पेट्रोल का भाव","petrol rate लेह",hi,/hi/petrol-price/leh/,primary
+"लखनऊ में पेट्रोल का भाव","petrol rate लखनऊ",hi,/hi/petrol-price/lucknow/,primary
+"लुधियाना में पेट्रोल का भाव","petrol rate लुधियाना",hi,/hi/petrol-price/ludhiana/,primary
+"मदुरै में पेट्रोल का भाव","petrol rate मदुरै",hi,/hi/petrol-price/madurai/,primary
+"मेरठ में पेट्रोल का भाव","petrol rate मेरठ",hi,/hi/petrol-price/meerut/,primary
+"मुंबई में पेट्रोल का भाव","petrol rate मुंबई",hi,/hi/petrol-price/mumbai/,primary
+"नागपुर में पेट्रोल का भाव","petrol rate नागपुर",hi,/hi/petrol-price/nagpur/,primary
+"नोएडा में पेट्रोल का भाव","petrol rate नोएडा",hi,/hi/petrol-price/noida/,primary
+"पणजी में पेट्रोल का भाव","petrol rate पणजी",hi,/hi/petrol-price/panaji/,primary
+"पटना में पेट्रोल का भाव","petrol rate पटना",hi,/hi/petrol-price/patna/,primary
+"पोर्ट ब्लेयर में पेट्रोल का भाव","petrol rate पोर्ट ब्लेयर",hi,/hi/petrol-price/port-blair/,primary
+"पुदुचेरी में पेट्रोल का भाव","petrol rate पुदुचेरी",hi,/hi/petrol-price/puducherry/,primary
+"पुणे में पेट्रोल का भाव","petrol rate पुणे",hi,/hi/petrol-price/pune/,primary
+"रायपुर में पेट्रोल का भाव","petrol rate रायपुर",hi,/hi/petrol-price/raipur/,primary
+"राजकोट में पेट्रोल का भाव","petrol rate राजकोट",hi,/hi/petrol-price/rajkot/,primary
+"रांची में पेट्रोल का भाव","petrol rate रांची",hi,/hi/petrol-price/ranchi/,primary
+"शिलांग में पेट्रोल का भाव","petrol rate शिलांग",hi,/hi/petrol-price/shillong/,primary
+"शिमला में पेट्रोल का भाव","petrol rate शिमला",hi,/hi/petrol-price/shimla/,primary
+"श्रीनगर में पेट्रोल का भाव","petrol rate श्रीनगर",hi,/hi/petrol-price/srinagar/,primary
+"सूरत में पेट्रोल का भाव","petrol rate सूरत",hi,/hi/petrol-price/surat/,primary
+"तिरुवनंतपुरम में पेट्रोल का भाव","petrol rate तिरुवनंतपुरम",hi,/hi/petrol-price/thiruvananthapuram/,primary
+"वडोदरा में पेट्रोल का भाव","petrol rate वडोदरा",hi,/hi/petrol-price/vadodara/,primary
+"वाराणसी में पेट्रोल का भाव","petrol rate वाराणसी",hi,/hi/petrol-price/varanasi/,primary
+"विशाखापट्टनम में पेट्रोल का भाव","petrol rate विशाखापट्टनम",hi,/hi/petrol-price/visakhapatnam/,primary
+"आज डीज़ल का भाव","diesel rate",hi,/hi/diesel-price/,primary
+"भारत में डीज़ल का भाव","diesel rate भारत",hi,/hi/diesel-price/,secondary
+"अगरतला में डीज़ल का भाव","diesel rate अगरतला",hi,/hi/diesel-price/agartala/,primary
+"आइज़ोल में डीज़ल का भाव","diesel rate आइज़ोल",hi,/hi/diesel-price/aizawl/,primary
+"अमरावती में डीज़ल का भाव","diesel rate अमरावती",hi,/hi/diesel-price/amaravati/,primary
+"बेंगलुरु में डीज़ल का भाव","diesel rate बेंगलुरु",hi,/hi/diesel-price/bengaluru/,primary
+"भोपाल में डीज़ल का भाव","diesel rate भोपाल",hi,/hi/diesel-price/bhopal/,primary
+"भुवनेश्वर में डीज़ल का भाव","diesel rate भुवनेश्वर",hi,/hi/diesel-price/bhubaneswar/,primary
+"चंडीगढ़ में डीज़ल का भाव","diesel rate चंडीगढ़",hi,/hi/diesel-price/chandigarh/,primary
+"चेन्नई में डीज़ल का भाव","diesel rate चेन्नई",hi,/hi/diesel-price/chennai/,primary
+"दमन में डीज़ल का भाव","diesel rate दमन",hi,/hi/diesel-price/daman/,primary
+"देहरादून में डीज़ल का भाव","diesel rate देहरादून",hi,/hi/diesel-price/dehradun/,primary
+"दिल्ली में डीज़ल का भाव","diesel rate दिल्ली",hi,/hi/diesel-price/delhi/,primary
+"दिसपुर में डीज़ल का भाव","diesel rate दिसपुर",hi,/hi/diesel-price/dispur/,primary
+"गांधीनगर में डीज़ल का भाव","diesel rate गांधीनगर",hi,/hi/diesel-price/gandhinagar/,primary
+"गंगटोक में डीज़ल का भाव","diesel rate गंगटोक",hi,/hi/diesel-price/gangtok/,primary
+"गुरुग्राम में डीज़ल का भाव","diesel rate गुरुग्राम",hi,/hi/diesel-price/gurugram/,primary
+"हैदराबाद में डीज़ल का भाव","diesel rate हैदराबाद",hi,/hi/diesel-price/hyderabad/,primary
+"इंफाल में डीज़ल का भाव","diesel rate इंफाल",hi,/hi/diesel-price/imphal/,primary
+"इटानगर में डीज़ल का भाव","diesel rate इटानगर",hi,/hi/diesel-price/itanagar/,primary
+"जयपुर में डीज़ल का भाव","diesel rate जयपुर",hi,/hi/diesel-price/jaipur/,primary
+"कवरत्ती में डीज़ल का भाव","diesel rate कवरत्ती",hi,/hi/diesel-price/kavaratti/,primary
+"कोहिमा में डीज़ल का भाव","diesel rate कोहिमा",hi,/hi/diesel-price/kohima/,primary
+"कोलकाता में डीज़ल का भाव","diesel rate कोलकाता",hi,/hi/diesel-price/kolkata/,primary
+"लेह में डीज़ल का भाव","diesel rate लेह",hi,/hi/diesel-price/leh/,primary
+"लखनऊ में डीज़ल का भाव","diesel rate लखनऊ",hi,/hi/diesel-price/lucknow/,primary
+"मुंबई में डीज़ल का भाव","diesel rate मुंबई",hi,/hi/diesel-price/mumbai/,primary
+"नोएडा में डीज़ल का भाव","diesel rate नोएडा",hi,/hi/diesel-price/noida/,primary
+"पणजी में डीज़ल का भाव","diesel rate पणजी",hi,/hi/diesel-price/panaji/,primary
+"पटना में डीज़ल का भाव","diesel rate पटना",hi,/hi/diesel-price/patna/,primary
+"पोर्ट ब्लेयर में डीज़ल का भाव","diesel rate पोर्ट ब्लेयर",hi,/hi/diesel-price/port-blair/,primary
+"पुदुचेरी में डीज़ल का भाव","diesel rate पुदुचेरी",hi,/hi/diesel-price/puducherry/,primary
+"रायपुर में डीज़ल का भाव","diesel rate रायपुर",hi,/hi/diesel-price/raipur/,primary
+"रांची में डीज़ल का भाव","diesel rate रांची",hi,/hi/diesel-price/ranchi/,primary
+"शिलांग में डीज़ल का भाव","diesel rate शिलांग",hi,/hi/diesel-price/shillong/,primary
+"शिमला में डीज़ल का भाव","diesel rate शिमला",hi,/hi/diesel-price/shimla/,primary
+"श्रीनगर में डीज़ल का भाव","diesel rate श्रीनगर",hi,/hi/diesel-price/srinagar/,primary
+"तिरुवनंतपुरम में डीज़ल का भाव","diesel rate तिरुवनंतपुरम",hi,/hi/diesel-price/thiruvananthapuram/,primary
+"आज सीएनजी का भाव","cng rate",hi,/hi/cng-price/,primary
+"भारत में सीएनजी का भाव","cng rate भारत",hi,/hi/cng-price/,secondary
+"आगरा में सीएनजी का भाव","cng rate आगरा",hi,/hi/cng-price/agra/,primary
+"अहमदाबाद में सीएनजी का भाव","cng rate अहमदाबाद",hi,/hi/cng-price/ahmedabad/,primary
+"चेन्नई में सीएनजी का भाव","cng rate चेन्नई",hi,/hi/cng-price/chennai/,primary
+"दिल्ली में सीएनजी का भाव","cng rate दिल्ली",hi,/hi/cng-price/delhi/,primary
+"फ़रीदाबाद में सीएनजी का भाव","cng rate फ़रीदाबाद",hi,/hi/cng-price/faridabad/,primary
+"जयपुर में सीएनजी का भाव","cng rate जयपुर",hi,/hi/cng-price/jaipur/,primary
+"लखनऊ में सीएनजी का भाव","cng rate लखनऊ",hi,/hi/cng-price/lucknow/,primary
+"मुंबई में सीएनजी का भाव","cng rate मुंबई",hi,/hi/cng-price/mumbai/,primary
+"पुणे में सीएनजी का भाव","cng rate पुणे",hi,/hi/cng-price/pune/,primary
+"आज एलपीजी सिलेंडर का भाव","lpg rate सिलेंडर",hi,/hi/lpg-price/,primary
+"भारत में एलपीजी सिलेंडर का भाव","lpg rate भारत सिलेंडर",hi,/hi/lpg-price/,secondary
+"बेंगलुरु में एलपीजी सिलेंडर का भाव","lpg rate बेंगलुरु सिलेंडर",hi,/hi/lpg-price/bengaluru/,primary
+"चेन्नई में एलपीजी सिलेंडर का भाव","lpg rate चेन्नई सिलेंडर",hi,/hi/lpg-price/chennai/,primary
+"दिल्ली में एलपीजी सिलेंडर का भाव","lpg rate दिल्ली सिलेंडर",hi,/hi/lpg-price/delhi/,primary
+"कोलकाता में एलपीजी सिलेंडर का भाव","lpg rate कोलकाता सिलेंडर",hi,/hi/lpg-price/kolkata/,primary
+"लखनऊ में एलपीजी सिलेंडर का भाव","lpg rate लखनऊ सिलेंडर",hi,/hi/lpg-price/lucknow/,primary
+"मुंबई में एलपीजी सिलेंडर का भाव","lpg rate मुंबई सिलेंडर",hi,/hi/lpg-price/mumbai/,primary
+"पटना में एलपीजी सिलेंडर का भाव","lpg rate पटना सिलेंडर",hi,/hi/lpg-price/patna/,primary
+"fuel trip cost calculator","calculator fuel rate trip",en,/fuel-cost-calculator/,primary
+"trip fuel cost calculator","calculator fuel rate trip",en,/fuel-cost-calculator/,secondary
+"petrol vs cng vs ev calculator","calculator cng ev petrol vs vs",en,/petrol-vs-cng-vs-ev-calculator/,primary
+"mileage calculator","calculator mileage",en,/mileage-calculator/,primary
+"ईंधन खर्च कैलकुलेटर","calculator ईंधन खर्च",hi,/hi/fuel-cost-calculator/,primary
+"पेट्रोल बनाम सीएनजी बनाम ईवी कैलकुलेटर","calculator cng petrol ईवी बनाम बनाम",hi,/hi/petrol-vs-cng-vs-ev-calculator/,primary
+"माइलेज कैलकुलेटर","calculator माइलेज",hi,/hi/mileage-calculator/,primary
