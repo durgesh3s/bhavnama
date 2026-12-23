@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { mandi, states as stateList } from '../../lib/data';
 import { slugify } from '../../lib/format';
-import { cropFor, marketName, uniqueSlugs, dayDiff, type CropAlias } from './normalise';
+import { cropFor, cropKey, marketName, uniqueSlugs, dayDiff, NON_FOOD, type CropAlias } from './normalise';
 
 export interface Row {
   state: string; district: string; districtSlug: string;
@@ -36,7 +36,8 @@ export interface RawFile {
 export function buildModel(file: RawFile, aliases: Aliases, cropHi: Record<string, string>, stateName: Model['stateName']): Model {
   // Pass 1: normalise names. Market slugs must be unique within a state.
   const marketNamesByState = new Map<string, string[]>();
-  for (const r of file.records) {
+  const records = file.records.filter((r) => !NON_FOOD.has(cropKey(r[3])));
+  for (const r of records) {
     const st = r[0];
     const list = marketNamesByState.get(st) ?? [];
     list.push(marketName(r[2]));
@@ -46,7 +47,7 @@ export function buildModel(file: RawFile, aliases: Aliases, cropHi: Record<strin
   for (const [st, names] of marketNamesByState) slugByState.set(st, uniqueSlugs(names));
 
   const rows: Row[] = [];
-  for (const r of file.records) {
+  for (const r of records) {
     const [state, district, market, commodity, variety, grade, min, max, modal, date] = r;
     const c = cropFor(commodity, aliases);
     const mname = marketName(market);

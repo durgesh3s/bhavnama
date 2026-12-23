@@ -7,6 +7,9 @@ export interface CropAlias { slug: string; name: string }
 export function stripVariant(raw: string): string {
   return String(raw ?? '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
 }
+/** Non-food commodities (firewood, flowers, lac, fish and generic labels). Their rows are dropped before any page is built. */
+export const NON_FOOD = new Set(['wood', 'firewood', 'rose', 'tube rose', 'marigold', 'lak', 'leafy vegetable', 'buttery', 'fish', 'chicken', 'mutton', 'tobacco', 'mentha oil', 'mahua', 'jasmine', 'tube flower', 'marigold (loose)', 'copra cake', 'other green and fresh vegetables']);
+
 /** Lookup key for the commodity alias table: stripped, lowercase. */
 export const cropKey = (raw: string): string => stripVariant(raw).toLowerCase();
 

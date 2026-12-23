@@ -1,6 +1,6 @@
 # Mandi section: decisions (p2-mandi)
 
-Status 24 Dec 2026. Built and tested against a SYNTHETIC fixture (`fixture: true`). The real file from data.gov.in was not on main when this was written (the background download was still at "total records 17228" with no progress). Re-run `npm run data -- mandi` and `npx tsx scripts/data/mandi-aliases.ts`, then re-check the budget table below with real counts.
+Status 24 Dec 2026 (real data pass). Built on the real data.gov.in file (`src/data/mandi/latest.json`, fixture:false, 23 Dec 2026, about 18.5k records). `npm run build` on main: 0 errors, 10 warnings (2 are non-mandi; 8 are `flagged unverified` constants, including msp_table, which is UNVERIFIED on purpose, see docs/OPEN_ITEMS_mandi.md).
 
 ## Page types and URLs
 | Type | en URL | hi URL | Built when |
@@ -29,19 +29,37 @@ Status 24 Dec 2026. Built and tested against a SYNTHETIC fixture (`fixture: true
 12. **Trend Dataset JSON-LD** and per-page structured data are not added yet (out of scope for this pass).
 
 ## File budget (mandi en + hi, ceiling 10,000)
-Formula: files = all mandi entries (en 1 file, en+hi crop-state pair 2 files) + 1 sitemap file. Cut order when over (`src/sections/mandi/budget.ts`):
-1. Hindi-only market pages (none are built now).
+Formula: files = all mandi entries (each en or hi page is one HTML file) + 1 sitemap file. Cut order when over (`src/sections/mandi/budget.ts`):
+1. Hindi-only market pages (none are built).
 2. Crop x state pairs with the fewest reporting mandis (ascending).
-3. Market pages reported on fewer than 7 of the last 30 days. Applied only when 7+ days of history exist.
+3. Market pages reported on fewer than 7 of the last 30 days (applies once 7+ days of history exist; only one day exists now).
 Other pages are never cut.
 
-| Count | Value |
-|---|---|
-| Real data (24 Dec) | pending: the download on main has not finished |
-| Fixture build (synthetic, not real) | 577 entries, under the ceiling, no cut needed |
-| Real total | to fill in after the real download: run `getEntries()` and read `budgetReport` |
+Real counts (latest.json, 23 Dec 2026, last run of `getEntries()`):
 
-The real count must be recorded here before the owner's launch. If the real total is over 10,000, the cut order above applies automatically and the cut counts appear in `budgetReport`.
+| Page type | en | hi |
+|---|---|---|
+| mandi-hub | 1 | 1 |
+| mandi-state | 26 | 26 |
+| mandi-market | 1794 | not built |
+| mandi-crop | 197 | 111 |
+| mandi-crop-state | 653 | 645 |
+| mandi-msp | 1 | 1 |
+| calc-crop-value | 1 | 1 |
+| calc-crop-profit | 1 | 1 |
+| **Total entries** | **2674** | **786** |
+
+- Mandi entries: 3460, plus 1 sitemap file = **3461 files** (ceiling 10,000; budget `over: false`, **no cut needed**, cut counts all 0).
+- Site total: the lint reports 3970 files for the whole site (ceiling 15,000).
+- Cut candidates before the cut step: 2447 (1794 markets + 653 crop-state en pairs weighted 2 each in the budget). Rule 3 is not applied (under 7 days of history).
+
+Output size check (by reasoning from the code, since dist/ is not read here): the largest tables are capped (market 300 rows, state district/mandi list 400 rows, crop-state 200 rows), and the calculators embed about 124 crops x up to 36 states of prices (roughly 130 KB raw, well under 80 KB gzipped). Each page carries one table of at most a few hundred short rows, so every HTML page stays far below 80 KB gzipped.
+
+Real-data pass changes:
+- Ambiguous market names (same market name in 2+ states: pratapgarh, mansa, banda, gorakhpur, ...) carry the state in primary, title, H1 and secondary (e.g. "pratapgarh mandi bhav rajasthan"). Lint rules 1 and 2 are clear.
+- Non-food commodities (wood, firewood, roses, marigold, fish, lac, tobacco, mahua, etc.) are dropped before any page is built (`NON_FOOD` in normalise.ts).
+- 27 new crops and about 60 alias merges (for example Raddish to radish, Cucumbar(Kheera) to cucumber, Ridgeguard(Tori) to ridge-gourd, Banana - Green to banana, Rab/Liquid Jaggery to gur). Each new crop has a hand-written Hindi name.
+- Titles are capped at 70 characters with a fallback form; crop titles use the name without its parenthetical.
 
 ## Not done
 - Hindi market pages, as above.

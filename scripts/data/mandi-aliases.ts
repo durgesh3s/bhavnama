@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CROPS } from './mandi-crops';
-import { cropKey } from '../../src/sections/mandi/normalise';
+import { cropKey, NON_FOOD } from '../../src/sections/mandi/normalise';
 
 const ROOT = process.cwd();
 const aliases: Record<string, { slug: string; name: string }> = {};
@@ -27,7 +27,7 @@ if (fs.existsSync(latest)) {
   const counts = new Map<string, number>();
   for (const r of j.records as any[]) {
     const k = cropKey(r[3]);
-    if (!aliases[k]) counts.set(String(r[3]), (counts.get(String(r[3])) ?? 0) + 1);
+    if (!aliases[k] && !NON_FOOD.has(k)) counts.set(String(r[3]), (counts.get(String(r[3])) ?? 0) + 1);
   }
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 60);
   console.log('unmapped commodity names (top 60 by rows, fall back to own slug):');

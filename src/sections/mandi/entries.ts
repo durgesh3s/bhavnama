@@ -11,6 +11,12 @@ import { rs } from './copy';
 import { mspRows, mspFor, mspSeasonYears } from './msp';
 
 export const MANDI_CALCS = { value: 'crop-value-calculator', profit: 'crop-profit-calculator' } as const;
+/** Keep a name short enough for titles. */
+const titleName = (name: string, max: number) => (name.length <= max ? name : name.slice(0, max - 1).replace(/\s+\S*$/, '') + '…');
+/** Use the first candidate that fits in 70 characters; the last candidate is used as-is. */
+const fitTitle = (full: string, fallbacks: string[]) => { if (full.length <= 70) return full; for (const f of fallbacks) if (f.length <= 70) return f; return fallbacks[fallbacks.length - 1].slice(0, 70); };
+/** Crop name without the parenthetical variant names, for titles and primary queries. */
+const shortCrop = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, '').trim();
 const clip = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
 const crumbsFor = (lang: Lang, items: { name: string; url: string }[]) => [{ name: lang === 'hi' ? 'होम' : 'Home', url: lang === 'hi' ? '/hi/' : '/' }, ...items];
@@ -53,6 +59,10 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
       hi: { url: `/hi/mandi-bhav/${s.slug}/`, title: `${s.name_hi ?? s.name} मंडी भाव (${dHi})`, h1: `${s.name_hi ?? s.name} मंडी भाव`, description: clip(`${s.name_hi ?? s.name} के मंडी भाव, ${dHi}: ${f.markets} मंडियां, ${f.districts} ज़िले।`), primary: `${s.name_hi ?? s.name} मंडी भाव`, secondary: [], crumbs: [{ name: 'मंडी भाव', url: '/hi/mandi-bhav/' }, { name: s.name_hi ?? s.name, url: `/hi/mandi-bhav/${s.slug}/` }] } }));
   }
 
+  // Market names that exist in more than one state get the state in primary, title and H1 (lint rules 1 and 2).
+  const statesBySlug = new Map<string, Set<string>>();
+  for (const mk of m.markets.values()) { const x = statesBySlug.get(mk.slug) ?? new Set<string>(); x.add(mk.state); statesBySlug.set(mk.slug, x); }
+  const ambiguousSlugs = new Set([...statesBySlug.entries()].filter(([, v]) => v.size > 1).map(([k]) => k));
   // Markets (reported in the last 7 days): en only
   const candidates: BudgetCandidate[] = [];
     for (const mk of m.markets.values()) {
@@ -60,8 +70,14 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
     const sname = stateName(mk.state);
     const days = Math.max(1, snapDays(snaps, mk.state, mk.name));
     const url = `/mandi-bhav/${mk.state}/${mk.slug}/`;
+    const amb = ambiguousSlugs.has(mk.slug);
+    const nm = titleName(mk.name, 40);
+    const qual = amb ? ` ${sname.toLowerCase()}` : '';
+    const primary = `${nm.toLowerCase()} mandi bhav${qual}`;
+    const h1 = amb ? `${nm} Mandi Bhav ${sname} Today` : `${nm} Mandi Bhav Today`;
+    const title = fitTitle(amb ? `${nm} Mandi Bhav ${sname} Today (${dEn})` : `${nm} Mandi Bhav Today (${dEn})`, [amb ? `${nm} Mandi Bhav ${sname} Today` : `${nm} Mandi Bhav Today`]);
     const e = pair({ ...base, type: 'mandi-market', indexable: true, group: 'mandi-market', props: { key: mk.key },
-      en: { url, title: `${mk.name} Mandi Bhav Today (${dEn}) | ${sname}`, h1: `${mk.name} Mandi Bhav Today`, description: clip(`${mk.name} mandi bhav for ${dEn}: ${mk.rows.length} rows, ${sname}, ${mk.district} district. Per quintal and per kg.`), primary: `${mk.name.toLowerCase()} mandi bhav`, secondary: [`${mk.name.toLowerCase()} mandi rate`], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: sname, url: `/mandi-bhav/${mk.state}/` }, { name: mk.name, url }] },
+      en: { url, title, h1, description: clip(`${mk.name} mandi bhav for ${dEn}: ${mk.rows.length} rows, ${sname}, ${mk.district} district. Per quintal and per kg.`), primary, secondary: [`${nm.toLowerCase()} mandi rate${qual}`], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: sname, url: `/mandi-bhav/${mk.state}/` }, { name: mk.name, url }] },
       hi: null })[0];
     candidates.push({ url, kind: 'market', lang: 'en', mandis: 0, daysSeen: days });
     out.push(e);
@@ -72,7 +88,7 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
   for (const c of cropList) {
     const cf = cropFacts(m, c.slug);
     if (!cf) continue;
-    const en = { url: `/mandi-bhav/crop/${c.slug}/`, title: `${cf.name} Price Today (${dEn}): Mandi Rate per Quintal`, h1: `${cf.name} Price Today`, description: clip(`${cf.name} price today (${dEn}): modal ${rs(cf.median)}/qtl across ${cf.mandiCount} mandis. Per quintal and per kg, state-wise.`), primary: `${cf.name.toLowerCase()} price today`, secondary: [`${c.slug.replace(/-/g, ' ')} ka bhav`], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: 'Crops', url: '/mandi-bhav/' }, { name: cf.name, url: `/mandi-bhav/crop/${c.slug}/` }] };
+    const en = { url: `/mandi-bhav/crop/${c.slug}/`, title: fitTitle(`${shortCrop(cf.name)} Price Today (${dEn}): Mandi Rate per Quintal`, [`${shortCrop(cf.name)} Price Today (${dEn})`, `${shortCrop(cf.name)} Price Today`]), h1: `${shortCrop(cf.name)} Price Today`, description: clip(`${shortCrop(cf.name)} price today (${dEn}): modal ${rs(cf.median)}/qtl across ${cf.mandiCount} mandis. Per quintal and per kg, state-wise.`), primary: `${shortCrop(cf.name).toLowerCase()} price today`, secondary: [`${c.slug.replace(/-/g, ' ')} ka bhav`], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: 'Crops', url: '/mandi-bhav/' }, { name: cf.name, url: `/mandi-bhav/crop/${c.slug}/` }] };
     const hiName = cf.nameHi;
     const hi = hiName ? { url: `/hi/mandi-bhav/crop/${c.slug}/`, title: `${hiName} का भाव आज (${dHi}): मंडी रेट`, h1: `${hiName} का भाव आज`, description: clip(`${hiName} का आज का मंडी भाव (${dHi}): ${rs(cf.median)} प्रति क्विंटल, ${cf.mandiCount} मंडियों से।`), primary: `${hiName} का भाव`, secondary: [], crumbs: [{ name: 'मंडी भाव', url: '/hi/mandi-bhav/' }, { name: hiName, url: `/hi/mandi-bhav/crop/${c.slug}/` }] } : null;
     out.push(...pair({ ...base, type: 'mandi-crop', indexable: true, group: 'mandi-crop', props: { crop: c.slug }, en, hi }));
@@ -87,7 +103,7 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
       if (csf.mandis < 3) continue;
       const sname = stateName(st);
       const url = `/mandi-bhav/crop/${c.slug}/${st}/`;
-      const en = { url, title: `${cf.name} Price in ${sname} Today (${dEn})`, h1: `${cf.name} Price in ${sname}`, description: clip(`${cf.name} price in ${sname} for ${dEn}: modal ${rs(csf.median)}/qtl across ${csf.mandis} mandis.`), primary: `${cf.name.toLowerCase()} price in ${sname.toLowerCase()}`, secondary: [], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: cf.name, url: `/mandi-bhav/crop/${c.slug}/` }, { name: sname, url }] };
+      const en = { url, title: `${shortCrop(cf.name)} Price in ${sname} Today (${dEn})`, h1: `${shortCrop(cf.name)} Price in ${sname}`, description: clip(`${shortCrop(cf.name)} price in ${sname} for ${dEn}: modal ${rs(csf.median)}/qtl across ${csf.mandis} mandis.`), primary: `${shortCrop(cf.name).toLowerCase()} price in ${sname.toLowerCase()}`, secondary: [], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: cf.name, url: `/mandi-bhav/crop/${c.slug}/` }, { name: sname, url }] };
       const hiName = cf.nameHi;
       const shi = stateHi(st);
       const hi = hiName ? { url: `/hi/mandi-bhav/crop/${c.slug}/${st}/`, title: `${shi} में ${hiName} का भाव (${dHi})`, h1: `${shi} में ${hiName} का भाव`, description: clip(`${shi} में ${hiName} का भाव, ${dHi}: ${rs(csf.median)} प्रति क्विंटल, ${csf.mandis} मंडियां।`), primary: `${shi} में ${hiName} का भाव`, secondary: [], crumbs: [{ name: 'मंडी भाव', url: '/hi/mandi-bhav/' }, { name: hiName, url: `/hi/mandi-bhav/crop/${c.slug}/` }, { name: shi, url: `/hi/mandi-bhav/crop/${c.slug}/${st}/` }] } : null;
