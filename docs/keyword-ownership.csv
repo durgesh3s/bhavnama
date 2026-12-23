@@ -319,6 +319,98 @@ query,normalised,lang,owner_url,kind
 "ग्राम से तोला","ग्राम तोला",hi,/hi/tola-to-gram/,secondary
 "सॉवरेन से ग्राम","ग्राम सॉवरेन",hi,/hi/tola-to-gram/,secondary
 "ट्रॉय औंस से ग्राम","औंस ग्राम ट्रॉय",hi,/hi/tola-to-gram/,secondary
+"upcoming IPO","ipo upcoming",en,/ipo/,primary
+"ipo calendar","calendar ipo",en,/ipo/,secondary
+"current ipo","ipo",en,/ipo/,secondary
+"IPO कैलेंडर","ipo कैलेंडर",hi,/hi/ipo/,primary
+"आने वाले IPO","ipo आने वाले",hi,/hi/ipo/,secondary
+"आज के IPO","ipo",hi,/hi/ipo/,secondary
+"Sagar Defence Engineering IPO","defence engineering ipo sagar",en,/ipo/sagar-defence-engineering/,primary
+"Sagar Defence Engineering IPO date","date defence engineering ipo sagar",en,/ipo/sagar-defence-engineering/,secondary
+"Sagar Defence Engineering IPO allotment status","allotment defence engineering ipo sagar status",en,/ipo/sagar-defence-engineering/,secondary
+"Sagar Defence Engineering IPO","defence engineering ipo sagar",hi,/hi/ipo/sagar-defence-engineering/,primary
+"Sagar Defence Engineering IPO तारीख़","defence engineering ipo sagar तारीख़",hi,/hi/ipo/sagar-defence-engineering/,secondary
+"Sagar Defence Engineering IPO अलॉटमेंट","defence engineering ipo sagar अलॉटमेंट",hi,/hi/ipo/sagar-defence-engineering/,secondary
+"Krishna Buildspace IPO","buildspace ipo krishna",en,/ipo/krishna-buildspace/,primary
+"Krishna Buildspace IPO date","buildspace date ipo krishna",en,/ipo/krishna-buildspace/,secondary
+"Krishna Buildspace IPO allotment status","allotment buildspace ipo krishna status",en,/ipo/krishna-buildspace/,secondary
+"Krishna Buildspace IPO","buildspace ipo krishna",hi,/hi/ipo/krishna-buildspace/,primary
+"Krishna Buildspace IPO तारीख़","buildspace ipo krishna तारीख़",hi,/hi/ipo/krishna-buildspace/,secondary
+"Krishna Buildspace IPO अलॉटमेंट","buildspace ipo krishna अलॉटमेंट",hi,/hi/ipo/krishna-buildspace/,secondary
+"Supreet Chemicals IPO","chemicals ipo supreet",en,/ipo/supreet-chemicals/,primary
+"Supreet Chemicals IPO date","chemicals date ipo supreet",en,/ipo/supreet-chemicals/,secondary
+"Supreet Chemicals IPO allotment status","allotment chemicals ipo status supreet",en,/ipo/supreet-chemicals/,secondary
+"Supreet Chemicals IPO","chemicals ipo supreet",hi,/hi/ipo/supreet-chemicals/,primary
+"Supreet Chemicals IPO तारीख़","chemicals ipo supreet तारीख़",hi,/hi/ipo/supreet-chemicals/,secondary
+"Supreet Chemicals IPO अलॉटमेंट","chemicals ipo supreet अलॉटमेंट",hi,/hi/ipo/supreet-chemicals/,secondary
+"Ecofuel Systems India IPO","ecofuel india ipo systems",en,/ipo/ecofuel-systems-india/,primary
+"Ecofuel Systems India IPO date","date ecofuel india ipo systems",en,/ipo/ecofuel-systems-india/,secondary
+"Ecofuel Systems India IPO allotment status","allotment ecofuel india ipo status systems",en,/ipo/ecofuel-systems-india/,secondary
+"Ecofuel Systems India IPO","ecofuel india ipo systems",hi,/hi/ipo/ecofuel-systems-india/,primary
+"Ecofuel Systems India IPO तारीख़","ecofuel india ipo systems तारीख़",hi,/hi/ipo/ecofuel-systems-india/,secondary
+"Ecofuel Systems India IPO अलॉटमेंट","ecofuel india ipo systems अलॉटमेंट",hi,/hi/ipo/ecofuel-systems-india/,secondary
+"Neptune Holidays IPO","holiday ipo neptune",en,/ipo/neptune-holidays/,primary
+"Neptune Holidays IPO date","date holiday ipo neptune",en,/ipo/neptune-holidays/,secondary
+"Neptune Holidays IPO allotment status","allotment holiday ipo neptune status",en,/ipo/neptune-holidays/,secondary
+"Neptune Holidays IPO","holiday ipo neptune",hi,/hi/ipo/neptune-holidays/,primary
+"Neptune Holidays IPO तारीख़","holiday ipo neptune तारीख़",hi,/hi/ipo/neptune-holidays/,secondary
+"Neptune Holidays IPO अलॉटमेंट","holiday ipo neptune अलॉटमेंट",hi,/hi/ipo/neptune-holidays/,secondary
+"Maharaja Polyfab IPO","ipo maharaja polyfab",en,/ipo/maharaja-polyfab/,primary
+"Maharaja Polyfab IPO date","date ipo maharaja polyfab",en,/ipo/maharaja-polyfab/,secondary
+"Maharaja Polyfab IPO allotment status","allotment ipo maharaja polyfab status",en,/ipo/maharaja-polyfab/,secondary
+"Maharaja Polyfab IPO","ipo maharaja polyfab",hi,/hi/ipo/maharaja-polyfab/,primary
+"Maharaja Polyfab IPO तारीख़","ipo maharaja polyfab तारीख़",hi,/hi/ipo/maharaja-polyfab/,secondary
+"Maharaja Polyfab IPO अलॉटमेंट","ipo maharaja polyfab अलॉटमेंट",hi,/hi/ipo/maharaja-polyfab/,secondary
+"Transline Technologies IPO","ipo technologies transline",en,/ipo/transline-technologies/,primary
+"Transline Technologies IPO date","date ipo technologies transline",en,/ipo/transline-technologies/,secondary
+"Transline Technologies IPO allotment status","allotment ipo status technologies transline",en,/ipo/transline-technologies/,secondary
+"Transline Technologies IPO","ipo technologies transline",hi,/hi/ipo/transline-technologies/,primary
+"Transline Technologies IPO तारीख़","ipo technologies transline तारीख़",hi,/hi/ipo/transline-technologies/,secondary
+"Transline Technologies IPO अलॉटमेंट","ipo technologies transline अलॉटमेंट",hi,/hi/ipo/transline-technologies/,secondary
+"Carlsberg India IPO","carlsberg india ipo",en,/ipo/carlsberg-india/,primary
+"Carlsberg India IPO date","carlsberg date india ipo",en,/ipo/carlsberg-india/,secondary
+"Carlsberg India IPO allotment status","allotment carlsberg india ipo status",en,/ipo/carlsberg-india/,secondary
+"Carlsberg India IPO","carlsberg india ipo",hi,/hi/ipo/carlsberg-india/,primary
+"Carlsberg India IPO तारीख़","carlsberg india ipo तारीख़",hi,/hi/ipo/carlsberg-india/,secondary
+"Carlsberg India IPO अलॉटमेंट","carlsberg india ipo अलॉटमेंट",hi,/hi/ipo/carlsberg-india/,secondary
+"Atomberg Technologies IPO","atomberg ipo technologies",en,/ipo/atomberg-technologies/,primary
+"Atomberg Technologies IPO date","atomberg date ipo technologies",en,/ipo/atomberg-technologies/,secondary
+"Atomberg Technologies IPO allotment status","allotment atomberg ipo status technologies",en,/ipo/atomberg-technologies/,secondary
+"Atomberg Technologies IPO","atomberg ipo technologies",hi,/hi/ipo/atomberg-technologies/,primary
+"Atomberg Technologies IPO तारीख़","atomberg ipo technologies तारीख़",hi,/hi/ipo/atomberg-technologies/,secondary
+"Atomberg Technologies IPO अलॉटमेंट","atomberg ipo technologies अलॉटमेंट",hi,/hi/ipo/atomberg-technologies/,secondary
+"Encube Ethicals IPO","encube ethicals ipo",en,/ipo/encube-ethicals/,primary
+"Encube Ethicals IPO date","date encube ethicals ipo",en,/ipo/encube-ethicals/,secondary
+"Encube Ethicals IPO allotment status","allotment encube ethicals ipo status",en,/ipo/encube-ethicals/,secondary
+"Encube Ethicals IPO","encube ethicals ipo",hi,/hi/ipo/encube-ethicals/,primary
+"Encube Ethicals IPO तारीख़","encube ethicals ipo तारीख़",hi,/hi/ipo/encube-ethicals/,secondary
+"Encube Ethicals IPO अलॉटमेंट","encube ethicals ipo अलॉटमेंट",hi,/hi/ipo/encube-ethicals/,secondary
+"IPO allotment status","allotment ipo status",en,/ipo/allotment-status/,primary
+"check IPO allotment","allotment check ipo",en,/ipo/allotment-status/,secondary
+"registrar allotment links","allotment links registrar",en,/ipo/allotment-status/,secondary
+"IPO अलॉटमेंट स्टेटस","ipo अलॉटमेंट स्टेटस",hi,/hi/ipo/allotment-status/,primary
+"IPO अलॉटमेंट कैसे देखें","ipo अलॉटमेंट कैसे देखें",hi,/hi/ipo/allotment-status/,secondary
+"रजिस्ट्रार लिंक","रजिस्ट्रार लिंक",hi,/hi/ipo/allotment-status/,secondary
+"IPO GMP","gmp ipo",en,/ipo/why-no-gmp/,primary
+"SEBI IPO advisory","advisory ipo sebi",en,/ipo/why-no-gmp/,secondary
+"IPO GMP क्यों नहीं","gmp ipo क्यों नहीं",hi,/hi/ipo/why-no-gmp/,primary
+"SEBI IPO सलाह","ipo sebi सलाह",hi,/hi/ipo/why-no-gmp/,secondary
+"IPO lot size calculator","calculator ipo lot size",en,/ipo-lot-calculator/,primary
+"SEBI IPO investor category limits","category investor ipo limits sebi",en,/ipo-lot-calculator/,secondary
+"IPO लॉट कैलकुलेटर","calculator ipo लॉट",hi,/hi/ipo-lot-calculator/,primary
+"IPO श्रेणी की सीमा","ipo श्रेणी सीमा",hi,/hi/ipo-lot-calculator/,secondary
+"IPO listing gain calculator","calculator gain ipo listing",en,/ipo-listing-gain-calculator/,primary
+"Listing gain","gain listing",en,/ipo-listing-gain-calculator/,secondary
+"IPO लिस्टिंग गेन कैलकुलेटर","calculator ipo गेन लिस्टिंग",hi,/hi/ipo-listing-gain-calculator/,primary
+"लिस्टिंग गेन","गेन लिस्टिंग",hi,/hi/ipo-listing-gain-calculator/,secondary
+"IPO allotment chance calculator","allotment calculator chance ipo",en,/ipo-allotment-chance-calculator/,primary
+"Allotment chance","allotment chance",en,/ipo-allotment-chance-calculator/,secondary
+"IPO अलॉटमेंट चांस कैलकुलेटर","calculator ipo अलॉटमेंट चांस",hi,/hi/ipo-allotment-chance-calculator/,primary
+"अलॉटमेंट की संभावना","अलॉटमेंट संभावना",hi,/hi/ipo-allotment-chance-calculator/,secondary
+"share capital gains tax calculator","calculator capital gains share tax",en,/share-capital-gains-tax-calculator/,primary
+"Share capital gains tax","capital gains share tax",en,/share-capital-gains-tax-calculator/,secondary
+"शेयर कैपिटल गेन टैक्स कैलकुलेटर","calculator कैपिटल गेन टैक्स शेयर",hi,/hi/share-capital-gains-tax-calculator/,primary
+"शेयर पर टैक्स","टैक्स शेयर",hi,/hi/share-capital-gains-tax-calculator/,secondary
 "bank holidays 2027","2027 bank holiday",en,/bank-holidays/,primary
 "bank holiday list","bank holiday list",en,/bank-holidays/,secondary
 "bank holidays india 2027","2027 bank holiday india",en,/bank-holidays/,secondary

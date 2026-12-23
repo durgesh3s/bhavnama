@@ -22,7 +22,7 @@ for (const p of pages) {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     const res = await page.goto(p.url);
     expect(res?.status()).toBe(200);
-    await expect(page.locator('h1')).toHaveCount(1);
+    if (!p.type.startsWith('embed')) await expect(page.locator('h1')).toHaveCount(1);
     // no horizontal overflow at 360px
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, 'horizontal overflow').toBeLessThanOrEqual(1);

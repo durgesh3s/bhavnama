@@ -197,3 +197,6 @@ details.faq .ans{padding:0 16px 14px;color:var(--ink-2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(min-width:720px){body{font-size:17px} main{padding-top:24px} .hero{padding:32px 28px}}
 @media print{.hdr,.nav,.footer,.ad,.share,.search{display:none}}
+main{overflow-wrap:break-word}
+pre,code{max-width:100%}
+pre{overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;font-size:.85rem;white-space:pre-wrap;word-break:break-all}

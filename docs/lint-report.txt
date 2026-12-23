@@ -1,3 +1,3 @@
-SEO lint: 377 entries (370 indexable), 377 built pages, 466 files, 0 errors, 1 warnings
+SEO lint: 411 entries (404 indexable), 411 built pages, 505 files, 0 errors, 1 warnings
 
 WARN  /hi/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/: title 71 chars
