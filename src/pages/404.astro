@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import type { PageEntry } from '../seo/types';
+import { U } from '../lib/links';
+import { SITE_NAME } from '../config';
+// Not in the registry: 404 is a utility page with noindex, so it is not in any sitemap.
+const entry: PageEntry = {
+  url: '/404/', lang: 'en', type: 'util-404', section: 'util', primary: 'page not found', secondary: [], intent: 'error',
+  title: `Page not found | ${SITE_NAME}`, h1: 'Page not found', description: 'This page is not available. Go to today\'s prices and dates.',
+  indexable: false, lastmod: new Date().toISOString(), sitemap: 'util', crumbs: [{ name: 'Home', url: '/' }, { name: 'Page not found', url: '/404/' }], props: {},
+};
+const hubs: [string, string][] = [['Petrol price', U.fuelHub('petrol')], ['Diesel price', U.fuelHub('diesel')], ['Gold rate', U.gold], ['Silver rate', U.silver], ['IPO calendar', U.ipoHub], ['Mandi bhav', U.mandiHub], ['Bank holidays', U.bankHub], ['Calculators', '/calculators/'], ['Sitemap', '/sitemap/']];
+---
+<Base entry={entry}>
+  <div class="page-head"><h1>Page not found</h1><p class="lede">The link may be old, or the page may have moved. Pick a section below to find today's prices and dates.</p></div>
+  <ul class="hubs" style="list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))">
+    {hubs.map(([label, href]) => <li><a class="related" href={href} style="display:block;min-height:48px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);font-weight:600">{label}</a></li>)}
+  </ul>
+</Base>

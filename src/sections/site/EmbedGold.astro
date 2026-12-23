@@ -1,0 +1,20 @@
+---
+import EmbedShell from './EmbedShell.astro';
+import type { PageEntry } from '../../seo/types';
+import { gold } from '../../lib/data';
+import { safe } from './safe';
+import { inr, fmtDate } from '../../lib/format';
+import { absUrl, SITE_NAME } from '../../config';
+import { U } from '../../lib/links';
+const { entry } = Astro.props as { entry: PageEntry };
+const g = safe('gold', () => gold());
+const k22 = g ? Math.round(g.gold24_per_g * 0.916 * 10) : null;
+const k24 = g ? Math.round(g.gold24_per_g * 10) : null;
+---
+<EmbedShell title={entry.title}>
+  <div class="k">Gold rate · per 10 g <span class="tag">Indicative rate</span></div>
+  <div class="row"><span>24K</span><span class="num">{k24 != null ? inr(k24) : '—'}</span></div>
+  <div class="row"><span>22K</span><span class="num">{k22 != null ? inr(k22) : '—'}</span></div>
+  <p class="s">{g ? `As of ${fmtDate(g.date)}. Before GST.` : 'Not available'}</p>
+  <a class="b" href={absUrl(U.gold)} target="_blank" rel="noopener">Data: {SITE_NAME}</a>
+</EmbedShell>

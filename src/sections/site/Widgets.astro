@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import type { PageEntry, Lang } from '../../seo/types';
+import { absUrl, SITE_NAME } from '../../config';
+import { fuel } from '../../lib/data';
+import { safe } from './safe';
+const { entry } = Astro.props as { entry: PageEntry };
+const lang: Lang = entry.lang;
+const hi = lang === 'hi';
+const cities = (entry.props.cities as string[] | undefined) ?? [];
+const names = new Map((safe('fuel', () => fuel().cities) ?? []).map((c) => [c.slug, c.name ?? c.slug]));
+const goldUrl = absUrl('/embed/gold-rate/');
+const goldCode = `<iframe src="${goldUrl}" width="300" height="200" style="border:0;max-width:100%" title="Indicative gold rate, ${SITE_NAME}" loading="lazy"></iframe>`;
+const cityCode = (c: string) => `<iframe src="${absUrl(`/embed/petrol-price/${c}/`)}" width="300" height="190" style="border:0;max-width:100%" title="Petrol price, ${names.get(c) ?? c}, ${SITE_NAME}" loading="lazy"></iframe>`;
+---
+<Base entry={entry}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
+
+  <section aria-labelledby="gw">
+    <h2 id="gw">{hi ? 'सोना भाव विजेट (संकेतात्मक)' : 'Gold rate widget (indicative)'}</h2>
+    <p>{hi ? 'नीचे का विजेट 24K और 22K सोने का संकेतात्मक भाव 10 ग्राम के हिसाब से दिखाता है, और उसके साथ हमारे स्रोत का लिंक।' : 'The widget below shows the indicative 24K and 22K gold rate per 10 grams, with a link back to our data source.'}</p>
+    <iframe src={goldUrl} width="300" height="200" style="border:0;max-width:100%" title={`Indicative gold rate, ${SITE_NAME}`} loading="lazy"></iframe>
+    <p class="bar"><button type="button" class="btn sec sm" data-copy={goldCode} data-done={hi ? 'कॉपी हो गया' : 'Copied'}>{hi ? 'कोड कॉपी करें' : 'Copy code'}</button></p>
+    <pre class="code"><code>{goldCode}</code></pre>
+  </section>
+
+  {cities.length > 0 && (
+    <section aria-labelledby="pw">
+      <h2 id="pw">{hi ? 'शहर का पेट्रोल भाव विजेट' : 'City petrol price widgets'}</h2>
+      <p>{hi ? 'हर शहर के लिए अलग विजेट है। कोड कॉपी करें और अपनी साइट पर वही शहर चुनें।' : 'Each city has its own widget. Copy the code and paste it where you want the city to appear.'}</p>
+      {cities.map((c) => (
+        <div class="wgt">
+          <h3>{names.get(c) ?? c}</h3>
+          <iframe src={absUrl(`/embed/petrol-price/${c}/`)} width="300" height="190" style="border:0;max-width:100%" title={`Petrol price, ${names.get(c) ?? c}, ${SITE_NAME}`} loading="lazy"></iframe>
+          <p class="bar"><button type="button" class="btn sec sm" data-copy={cityCode(c)} data-done={hi ? 'कॉपी हो गया' : 'Copied'}>{hi ? 'कोड कॉपी करें' : 'Copy code'}</button></p>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section class="prose">
+    <h2>{hi ? 'विजेट के बारे में' : 'About the widgets'}</h2>
+    {hi ? <>
+      <p>विजेट आपकी अपनी वेबसाइट या ब्लॉग पर लगाने के लिए बने हैं। हर विजेट के नीचे {SITE_NAME} का डेटा बैकलिंक दिखता है, जो हमारे स्रोत पेज पर जाता है। बैकलिंक हटाना या आंकड़े बदलना मना है।</p>
+      <p>विजेट एक छोटा iframe है। वह अपना सारा कोड अलग से लाता है, इसलिए आपकी साइट की बाकी सामग्री पर उसका असर नहीं पड़ता। विजेट पर दिखने वाला भाव वही है जो हमारे पेज पर है, और हर बदलाव के साथ अपने आप अपडेट होता है।</p>
+      <p>सोने का विजेट संकेतात्मक भाव दिखाता है, जो अंतरराष्ट्रीय स्पॉट भाव और आयात शुल्क से निकाला जाता है। यह किसी ज्वेलर का भाव नहीं है। पेट्रोल का विजेट चुने हुए शहर का भाव दिखाता है, और जहां आंकड़ा उपलब्ध नहीं, वहां डैश दिखता है।</p>
+      <p>विजेट खोज इंजन में सूचीबद्ध नहीं होते, क्योंकि वे मुख्य पेजों की प्रतिलिपि हैं। उन्हें आप अपनी साइट के लिए इस्तेमाल कर सकते हैं, बशर्ते आप उनके स्रोत को साफ़ दिखाएं।</p>
+      <p>अगर विजेट पर डैश दिखे, तो उस दिन का आंकड़ा हमारे डेटा में नहीं है। विजेट उसकी जगह पुराना नंबर नहीं दिखाएगा। आंकड़ा दर्ज होते ही विजेट उसे अपने आप ले लेता है, आपकी तरफ़ से कोई बदलाव नहीं चाहिए।</p>
+    </> : <>
+      <p>The widgets are made for your own website or blog. Each one carries a Data backlink to {SITE_NAME}, which points to our data source page. Please keep the backlink visible and do not change the figures.</p>
+      <p>A widget is a small iframe. It loads its own content, so it does not change the rest of your page. The figure on a widget is the same figure as on our pages, and it updates when our data updates.</p>
+      <p>The gold widget shows an indicative rate, calculated from the international spot price and the import duty. It is not a jeweller's rate. The petrol widget shows the price for the city you choose, and shows a dash where we have no value.</p>
+      <p>Widgets are not listed in search results, because they are copies of pages that are already on the site. You can use them on your own site as long as the source stays clearly credited.</p>
+      <p>If a widget shows a dash, the figure is not in our data for that day. The widget will not show an old number in its place. Once the figure is recorded, the widget picks it up without any change on your side.</p>
+    </>}
+  </section>
+</Base>
