@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import RateTable from '../../components/RateTable.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import type { PageEntry } from '../../seo/types';
+import { inr, fmtDate } from '../../lib/format';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const p = entry.props as any;
+const lang = entry.lang;
+const hi = lang === 'hi';
+const L = (en: string, h: string) => (hi ? h : en);
+const s = p.summary;
+const cols = [{ key: 'd', label: L('Date', 'तारीख') }, { key: 'v', label: L('24K per gram', '24K प्रति ग्राम'), right: true, num: true }];
+const rows = (p.rows ?? []).map((r: any) => ({ d: fmtDate(r.date, lang), v: inr(r.value, 2) }));
+const linksBack = [{ text: L('Current rate', 'आज का भाव'), href: hi ? `/hi/${p.metal}-rate/` : `/${p.metal}-rate/` }];
+const prose = p.metal === 'gold' ? (hi ? 'सोना' : 'gold') : (hi ? 'चांदी' : 'silver');
+---
+<Base entry={entry} faqs={p.faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{p.lede}</p>
+  </div>
+  <section class="answer" aria-label={entry.h1}>
+    <div class="lbl">{L('Monthly summary', 'महीने का सार')} · {L('Indicative rate', 'संकेतात्मक भाव')}</div>
+    <div class="extra">
+      <div><b class="num">{inr(s.high, 2)}</b><span>{L('High', 'उच्चतम')}</span></div>
+      <div><b class="num">{inr(s.low, 2)}</b><span>{L('Low', 'न्यूनतम')}</span></div>
+      <div><b class="num">{inr(s.avg, 2)}</b><span>{L('Average', 'औसत')}</span></div>
+      <div><b class="num">{s.days}</b><span>{L('Days recorded', 'दर्ज दिन')}</span></div>
+    </div>
+    <p class="small">{p.sum} {p.trend}</p>
+  </section>
+  <AdSlot slot={1} />
+  <RateTable caption={L(`Daily indicative ${prose} rate, ${p.label}`, `${p.label} का रोज़ का संकेतात्मक ${prose} भाव`)} cols={cols} rows={rows} rowHeader="d" scroll />
+  <AdSlot slot={2} />
+  <div class="prose">
+    <h2>{L('About these figures', 'इन आंकड़ों के बारे में')}</h2>
+    <p>{p.body}</p>
+    <p>{p.trend}</p>
+    <p>{p.more}</p>
+    <p>{p.howto}</p>
+  </div>
+  <RelatedLinks links={linksBack} lang={lang} />
+  <FAQ items={p.faqs} lang={lang} />
+  <Disclaimer lang={lang} />
+  <SourceNote source={L('gold-api.com spot price, ECB rate via Frankfurter, CBIC duty', 'gold-api.com स्पॉट भाव, Frankfurter के ज़रिए ECB दर, CBIC शुल्क')} anchor="gold" lang={lang} />
+  <AdSlot slot={3} />
+</Base>

@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import RateTable from '../../components/RateTable.astro';
+import Sparkline from '../../components/Sparkline.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import ShareBar from '../../components/ShareBar.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import type { PageEntry } from '../../seo/types';
+import { inr, fmtDate } from '../../lib/format';
+import { absUrl } from '../../config';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const p = entry.props as any;
+const lang = entry.lang;
+const hi = lang === 'hi';
+const metal = p.metal as 'gold' | 'silver';
+const L = (en: string, h: string) => (hi ? h : en);
+const dateTxt = p.date ? fmtDate(p.date, lang) : '';
+const cols = metal === 'gold'
+  ? [{ key: 'w', label: L('Weight', 'वज़न') }, { key: 'k24', label: '24K', right: true, num: true }, { key: 'k22', label: '22K', right: true, num: true }, { key: 'k18', label: '18K', right: true, num: true }, { key: 'k14', label: '14K', right: true, num: true }]
+  : [{ key: 'w', label: L('Weight', 'वज़न') }, { key: 'v', label: L('Indicative rate', 'संकेतात्मक भाव'), right: true, num: true }];
+const rows = metal === 'gold'
+  ? (p.grid ?? []).map((r: any) => ({ w: L(r.en, r.hi), k24: inr(r.values[0], 0), k22: inr(r.values[1], 0), k18: inr(r.values[2], 0), k14: inr(r.values[3], 0) }))
+  : (p.grid ?? []).map((r: any) => ({ w: L(r.en, r.hi), v: inr(r.value, 0) }));
+const tenCols = [{ key: 'd', label: L('Date', 'तारीख') }, { key: 'v', label: metal === 'gold' ? L('24K per gram', '24K प्रति ग्राम') : L('Per gram', 'प्रति ग्राम'), right: true, num: true }, { key: 'c', label: L('Change', 'बदलाव'), right: true }];
+const tenRows = (p.ten ?? []).map((r: any) => ({ d: fmtDate(r.date, lang), v: inr(r.value, 2), c: r.change.dir === 'na' ? '—' : r.change.dir === 'flat' ? L('No change', 'कोई बदलाव नहीं') : `${r.change.dir === 'up' ? '▲' : '▼'} ${inr(Math.abs(r.change.abs), 2)} (${Math.abs(r.change.pct ?? 0).toFixed(2)}%)` }));
+const ch = p.change;
+const changeTxt = ch && ch.dir !== 'na' ? undefined : L('No previous day yet', 'पिछले दिन का भाव अभी नहीं');
+const gstLine = metal === 'gold'
+  ? L(`GST at ${p.gstPct}% is extra: ${inr(p.gstPerG, 2)} per gram, or ${inr(p.gstPerG * 10, 0)} on 10 grams of 24K.`, `GST ${p.gstPct}% अलग से: ${inr(p.gstPerG, 2)} प्रति ग्राम, या 10 ग्राम 24K पर ${inr(p.gstPerG * 10, 0)}।`)
+  : L(`GST at ${p.gstPct}% is extra: ${inr(p.gstPerG, 2)} per gram, or ${inr(p.gstPerG * 1000, 0)} per kilogram.`, `GST ${p.gstPct}% अलग से: ${inr(p.gstPerG, 2)} प्रति ग्राम, या ${inr(p.gstPerG * 1000, 0)} प्रति किलो।`);
+const altHref = entry.alternate ?? '/';
+const calcHtml = (p.calcLinks ?? []).map((l: any) => ({ text: l.text, href: l.href }));
+const tenSpark = p.spark ?? [];
+const sparkLabel = metal === 'gold' ? L('24K indicative rate per gram, last 30 days', '24K संकेतात्मक भाव प्रति ग्राम, पिछले 30 दिन') : L('Indicative silver rate per gram, last 30 days', 'संकेतात्मक चांदी भाव प्रति ग्राम, पिछले 30 दिन');
+---
+<Base entry={entry} faqs={p.faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{p.lede ?? entry.description}</p>
+  </div>
+  <AnswerBox
+    label={`${L('Indicative rate', 'संकेतात्मक भाव')} · ${metal === 'gold' ? L('24K gold', '24K सोना') : L('Silver', 'चांदी')}`}
+    value={p.missing ? null : inr(p.value, 2)}
+    unit={p.missing ? '' : L('per gram', 'प्रति ग्राम')}
+    date={dateTxt ? `${L('As of', 'तारीख')} ${dateTxt}` : undefined}
+    change={ch && ch.dir !== 'na' ? ch : null}
+    changeDec={2}
+    note={changeTxt}
+    tag={L('Indicative', 'संकेतात्मक')}
+    tagKind="mut"
+    extra={p.missing ? [] : [
+      { k: L('per 10 g', '10 ग्राम'), v: inr(p.value * 10, 0) },
+      { k: L('per tola', 'प्रति तोला'), v: inr(p.value * 11.6638, 0) },
+      { k: L('GST extra', 'GST अलग से'), v: `${p.gstPct}%` },
+    ]}
+    lang={lang}
+  />
+  <AdSlot slot={1} />
+  {p.missing && <p>{L('The indicative rate is not available right now. This page will show it again once the data is updated.', 'संकेतात्मक भाव अभी उपलब्ध नहीं है। डेटा अपडेट होते ही यह यहां दिखेगा।')}</p>}
+  {!p.missing && (
+    <>
+      <p><a href={hi ? '/hi/data-sources/#gold' : '/data-sources/#gold'}>{L('How this indicative rate is worked out', 'यह संकेतात्मक भाव कैसे निकलता है')}</a> · <a href={altHref}>{hi ? 'English' : 'हिन्दी'}</a></p>
+      <h2>{L(metal === 'gold' ? 'Gold rate table by weight and karat' : 'Silver rate table by weight', metal === 'gold' ? 'वज़न और कैरेट के हिसाब से सोने का भाव' : 'वज़न के हिसाब से चांदी का भाव')}</h2>
+      <p class="small muted">{L('Indicative figures before GST. Shown for 24K, 22K, 18K and 14K.', 'संकेतात्मक आंकड़े GST से पहले के हैं। 24K, 22K, 18K और 14K के लिए।')}</p>
+      <RateTable caption={L(metal === 'gold' ? 'Indicative gold rate by weight and karat' : 'Indicative silver rate by weight', metal === 'gold' ? 'वज़न और कैरेट के अनुसार संकेतात्मक सोने का भाव' : 'वज़न के अनुसार संकेतात्मक चांदी का भाव')} cols={cols} rows={rows} rowHeader="w" />
+      <p class="small">{gstLine}</p>
+      <h2>{L('Trend', 'रुझान')}</h2>
+      {tenSpark.length >= 2 ? <Sparkline values={tenSpark} label={sparkLabel} /> : <p class="small muted">{L('The chart appears once we have two or more days of readings.', 'चार्ट तब दिखेगा जब दो या ज़्यादा दिनों के भाव दर्ज हों।')}</p>}
+      {tenRows.length >= 2 ? (
+        <>
+          <h2>{L('Last 10 days', 'पिछले 10 दिन')}</h2>
+          <RateTable caption={L('Indicative rate, last 10 days', 'पिछले 10 दिन का संकेतात्मक भाव')} cols={tenCols} rows={tenRows} rowHeader="d" />
+        </>
+      ) : <p class="small muted">{L('The 10-day table appears after two days of readings.', '10 दिन की तालिका दो दिन का भाव दर्ज होने के बाद दिखेगी।')}</p>}
+      <AdSlot slot={2} />
+      <div class="prose">
+        <h2>{p.methodTitle}</h2>
+        {(p.sentences ?? []).map((s: string) => <p>{s}</p>)}
+        {(p.sections ?? []).map((s: { t: string; b: string }) => <><h2>{s.t}</h2><p>{s.b}</p></>)}
+      </div>
+      <RelatedLinks title={p.calcTitle} links={calcHtml} lang={lang} />
+      <FAQ items={p.faqs} lang={lang} />
+    </>
+  )}
+  <ShareBar text={`${entry.h1} · ${p.value != null ? inr(p.value, 0) : ''}`} url={absUrl(entry.url)} lang={lang} />
+  <Disclaimer lang={lang} />
+  <SourceNote updated={p.updatedAt} source={L('gold-api.com spot price, ECB rate via Frankfurter, CBIC duty and GST', 'gold-api.com स्पॉट भाव, Frankfurter के ज़रिए ECB दर, CBIC शुल्क और GST')} anchor="gold" lang={lang} extra={L('Local jewellers\' and dealers\' rates differ from this indicative rate.', 'स्थानीय ज्वेलरों और विक्रेताओं के भाव इस संकेतात्मक भाव से अलग हो सकते हैं।')} />
+  <AdSlot slot={3} />
+</Base>
