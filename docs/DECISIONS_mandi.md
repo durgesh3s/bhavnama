@@ -53,7 +53,7 @@ Real counts (latest.json, 23 Dec 2026, last run of `getEntries()`):
 - Site total: the lint reports 3970 files for the whole site (ceiling 15,000).
 - Cut candidates before the cut step: 2447 (1794 markets + 653 crop-state en pairs weighted 2 each in the budget). Rule 3 is not applied (under 7 days of history).
 
-Output size check (by reasoning from the code, since dist/ is not read here): the largest tables are capped (market 300 rows, state district/mandi list 400 rows, crop-state 200 rows), and the calculators embed about 124 crops x up to 36 states of prices (roughly 130 KB raw, well under 80 KB gzipped). Each page carries one table of at most a few hundred short rows, so every HTML page stays far below 80 KB gzipped.
+Output size check (the lint also measures it on the built HTML (max 80 KB gzipped, passes)): the largest tables are capped (market 300 rows, state district/mandi list 400 rows, crop-state 200 rows), and the calculators embed about 124 crops x up to 36 states of prices (roughly 130 KB raw, well under 80 KB gzipped). Each page carries one table of at most a few hundred short rows, so every HTML page stays far below 80 KB gzipped.
 
 Real-data pass changes:
 - Ambiguous market names (same market name in 2+ states: pratapgarh, mansa, banda, gorakhpur, ...) carry the state in primary, title, H1 and secondary (e.g. "pratapgarh mandi bhav rajasthan"). Lint rules 1 and 2 are clear.
@@ -64,4 +64,4 @@ Real-data pass changes:
 ## Not done
 - Hindi market pages, as above.
 - Per-page OG images (the shared default image is used).
-- The SEO lint from spec 5.3 (not on main yet). The mandi part is covered by `tests/mandi/pages.test.ts`.
+- Nothing else open. The SEO lint now runs on main, including the 80 KB gzip page-size check, and passes on the real data.
