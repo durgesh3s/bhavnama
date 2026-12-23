@@ -10,7 +10,7 @@ export const PlaceSchema = z.object({
 });
 export const FuelCitySchema = z.object({
   slug: z.string(), name: z.string().optional(), state_slug: z.string().optional(),
-  petrol: nnum.default(null), diesel: nnum.default(null), cng: nnum.default(null), cng_unit: z.string().default('kg'),
+  petrol: nnum.default(null), diesel: nnum.default(null), cng: nnum.default(null), cng_unit: z.string().nullish().transform((v) => v ?? 'kg'),
   lpg_domestic_14_2kg: nnum.default(null), lpg_commercial_19kg: nnum.default(null),
   effective_from: z.string().nullable().default(null), previous: z.object({ petrol: nnum, diesel: nnum }).nullable().optional(),
   revisions: z.array(z.object({ date: z.string(), petrol: nnum, diesel: nnum })).optional(),
