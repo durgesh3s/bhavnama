@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import ProvisionalBanner from '../../../components/ProvisionalBanner.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import { model, l, dayLabel } from '../model';
+import { marketProse, marketFaqs } from '../prose';
+import { lp } from '../../../lib/i18n';
+import { absUrl } from '../../../config';
+import { fmtDate } from '../../../lib/format';
+import { weekdayOf } from '../logic';
+import type { PageEntry } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const m = model();
+const faqs = marketFaqs(lang);
+const paras = marketProse(lang);
+const today = m.today;
+const wd = weekdayOf(today);
+const exchanges = m.exchanges.map((ex) => {
+  const hol = ex.holidays.find((h) => h.date === today);
+  const weekend = wd === 0 || wd === 6;
+  const value = weekend
+    ? l(lang, 'Closed (weekend)', 'बंद (सप्ताहांत)')
+    : hol ? l(lang, `Closed: ${hol.name}`, `बंद: ${hol.name_hi ?? hol.name}`) : l(lang, 'Open for trading', 'ट्रेडिंग खुली है');
+  return { ...ex, value, rows: ex.holidays.slice().sort((a, b) => (a.date < b.date ? -1 : 1)) };
+});
+---
+<Base entry={entry} faqs={faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{l(lang, 'NSE and BSE trading holidays, with today\'s answer for each exchange.', 'NSE और BSE की ट्रेडिंग छुट्टियां, हर एक्सचेंज के लिए आज का जवाब।')}</p>
+  </div>
+  {m.market_provisional && <ProvisionalBanner lang={lang} text={l(lang, 'Provisional: no 2027 circular from NSE or BSE was found when checked. Dates may change.', 'अनंतिम: जांच के समय NSE या BSE का 2027 का सर्कुलर नहीं मिला। तारीखें बदल सकती हैं।')} />}
+  <section class="answer" aria-label={l(lang, 'Market open today', 'आज बाजार खुला है?')}>
+    <div class="lbl">{l(lang, 'Market open today?', 'आज बाजार खुला है?')}</div>
+    <div class="meta"><span>{fmtDate(today, lang)}, {dayLabel(today, lang).split(', ')[1]}</span></div>
+    <div class="extra">
+      {exchanges.map((ex) => <div><b>{ex.name}</b><span>{ex.value}</span></div>)}
+    </div>
+  </section>
+  <AdSlot slot={1} />
+  {exchanges.map((ex) => (
+    <>
+      <h2>{ex.name} {l(lang, 'trading holidays 2027', '2027 ट्रेडिंग छुट्टियां')}</h2>
+      <div class="tbl-wrap">
+      <table>
+        <caption>{l(lang, `${ex.name} holidays in our list`, `${ex.name} की सूचीबद्ध छुट्टियां`)}</caption>
+        <thead><tr><th scope="col">{l(lang, 'Date', 'तारीख')}</th><th scope="col">{l(lang, 'Day', 'दिन')}</th><th scope="col">{l(lang, 'Holiday', 'छुट्टी')}</th></tr></thead>
+        <tbody>
+          {ex.rows.map((r) => <tr><td class="num">{fmtDate(r.date, lang)}</td><td>{dayLabel(r.date, lang).split(', ')[1]}</td><td>{lang === 'hi' ? r.name_hi ?? r.name : r.name}</td></tr>)}
+        </tbody>
+      </table>
+      </div>
+      <p class="note">{l(lang, 'Muhurat trading', 'मुहूर्त ट्रेडिंग')}: {ex.muhurat ? ex.muhurat.date : l(lang, 'not announced in the sources we checked.', 'जांचे गए स्रोतों में घोषित नहीं।')} · <a href={ex.source_url} rel="noopener nofollow">{l(lang, 'Source', 'स्रोत')}</a></p>
+    </>
+  ))}
+  <div class="prose">
+    {paras.map((p) => <p>{p}</p>)}
+  </div>
+  <AdSlot slot={2} />
+  <FAQ items={faqs} lang={lang} />
+  <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'Bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
+    { text: l(lang, 'Is bank open today?', 'आज बैंक खुला है?'), href: lp(lang, '/is-bank-open-today/') },
+  ]} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote lang={lang} updated={`${m.market_checked_on}T09:15:00+05:30`} source={l(lang, 'NSE and BSE 2027 holiday lists (calendarlabs)', 'NSE और BSE 2027 छुट्टी सूची (calendarlabs)')} sourceHref={m.exchanges[0]?.source_url} anchor="stock-market-holidays" />
+</Base>

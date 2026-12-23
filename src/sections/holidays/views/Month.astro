@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import ProvisionalBanner from '../../../components/ProvisionalBanner.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import HolidayTable from '../components/HolidayTable.astro';
+import { model, monthClosures, l, MONTH_SLUGS, monthName } from '../model';
+import { monthProse, monthFaqs } from '../prose';
+import { lp } from '../../../lib/i18n';
+import { absUrl } from '../../../config';
+import { MONTHS_EN, MONTHS_HI, fmtDate } from '../../../lib/format';
+import { weeklyDatesInMonth } from '../logic';
+import type { PageEntry } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const mo = (entry.props as { month: number }).month;
+const m = model();
+const idx = mo - 1;
+const rows = monthClosures(mo, null);
+const weekly = weeklyDatesInMonth(2027, mo);
+const faqs = monthFaqs(mo, lang);
+const paras = monthProse(mo, lang);
+const prev = mo === 1 ? 12 : mo - 1;
+const next = mo === 12 ? 1 : mo + 1;
+const big = [['maharashtra', 'Maharashtra', 'महाराष्ट्र'], ['delhi', 'Delhi', 'दिल्ली'], ['uttar-pradesh', 'Uttar Pradesh', 'उत्तर प्रदेश'], ['karnataka', 'Karnataka', 'कर्नाटक'], ['tamil-nadu', 'Tamil Nadu', 'तमिलनाडु'], ['west-bengal', 'West Bengal', 'पश्चिम बंगाल']];
+---
+<Base entry={entry} faqs={faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{l(lang, `${MONTHS_EN[idx]} 2027 has ${weekly.length} weekly closures plus the listed dates below. Check regional dates with your branch.`, `${MONTHS_HI[idx]} 2027 में ${weekly.length} साप्ताहिक बंदी और नीचे की सूचीबद्ध तारीखें हैं। क्षेत्रीय तारीखें शाखा से पूछें।`)}</p>
+  </div>
+  {m.provisional && <ProvisionalBanner lang={lang} />}
+  <AdSlot slot={1} />
+  <h2>{l(lang, `${monthName(mo, lang)} 2027: listed holidays by date`, `${monthName(mo, lang)} 2027: तारीख के हिसाब से सूचीबद्ध छुट्टियां`)}</h2>
+  <HolidayTable rows={rows} caption={l(lang, `Listed national and regional dates, ${MONTHS_EN[idx]} 2027`, `सूचीबद्ध राष्ट्रीय और क्षेत्रीय तारीखें, ${MONTHS_HI[idx]} 2027`)} lang={lang} showWeekly={false} />
+  <div class="prose">
+    {paras.map((p) => <p>{p}</p>)}
+  </div>
+  <AdSlot slot={2} />
+  <h2>{l(lang, 'Nearby months', 'आस-पास के महीने')}</h2>
+  <ul class="related">
+    <li><a href={lp(lang, `/bank-holidays/${MONTH_SLUGS[prev - 1]}/`)}>{lang === 'hi' ? `${MONTHS_HI[prev - 1]} 2027 बैंक छुट्टियां` : `Bank holidays ${MONTHS_EN[prev - 1]} 2027`}</a></li>
+    <li><a href={lp(lang, `/bank-holidays/${MONTH_SLUGS[next - 1]}/`)}>{lang === 'hi' ? `${MONTHS_HI[next - 1]} 2027 बैंक छुट्टियां` : `Bank holidays ${MONTHS_EN[next - 1]} 2027`}</a></li>
+  </ul>
+  <h2>{l(lang, 'State pages for this month', 'इस महीने के लिए राज्य पेज')}</h2>
+  <ul class="related">
+    {big.map(([slug, en, hi]) => <li><a href={lp(lang, `/bank-holidays/${slug}/`)}>{lang === 'hi' ? `${hi} बैंक छुट्टियां 2027` : `Bank holidays 2027 ${en}`}</a></li>)}
+  </ul>
+  <FAQ items={faqs} lang={lang} />
+  <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'All bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
+    { text: l(lang, 'Is bank open today?', 'आज बैंक खुला है?'), href: lp(lang, '/is-bank-open-today/') },
+    { text: l(lang, 'Bank working days calculator', 'बैंक कार्य दिवस कैलकुलेटर'), href: lp(lang, '/working-days-calculator/') },
+  ]} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote lang={lang} updated={`${m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix and 2027 lists', 'RBI होलिडे मैट्रिक्स और 2027 सूची')} sourceHref={m.bank_source} anchor="bank-holidays" />
+</Base>

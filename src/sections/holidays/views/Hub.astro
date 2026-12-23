@@ -1,0 +1,70 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import ProvisionalBanner from '../../../components/ProvisionalBanner.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import ClientData from '../components/ClientData.astro';
+import TodayBox from '../components/TodayBox.astro';
+import MonthTabs from '../components/MonthTabs.astro';
+import { model, monthClosures, l, MONTH_SLUGS, MONTH_SLUGS as slugs } from '../model';
+import { hubProse, hubFaqs } from '../prose';
+import { allStates } from '../data';
+import { lp } from '../../../lib/i18n';
+import { absUrl } from '../../../config';
+import { fmtDate, MONTHS_EN, MONTHS_HI } from '../../../lib/format';
+import { longWeekends } from '../logic';
+import type { PageEntry } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const m = model();
+const months = MONTH_SLUGS.map((slug, i) => ({
+  label: lang === 'hi' ? MONTHS_HI[i] : MONTHS_EN[i].slice(0, 3),
+  caption: l(lang, `${MONTHS_EN[i]} 2027: listed national and regional dates`, `${MONTHS_HI[i]} 2027: सूचीबद्ध राष्ट्रीय और क्षेत्रीय तारीखें`),
+  rows: monthClosures(i + 1, null),
+}));
+const paras = hubProse(lang);
+const faqs = hubFaqs(lang);
+const lw = longWeekends(m.holidays, '2027-01-01', '2027-12-31');
+void slugs;
+---
+<Base entry={entry} faqs={faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{l(lang, 'Banks close on Sundays and the 2nd and 4th Saturday. Listed national holidays close every bank. Pick a month or a state below.', 'बैंक रविवार और दूसरे-चौथे शनिवार को बंद रहते हैं। सूचीबद्ध राष्ट्रीय छुट्टियां हर बैंक में बंद होती हैं। नीचे महीना या राज्य चुनें।')}</p>
+  </div>
+  {m.provisional && <ProvisionalBanner lang={lang} />}
+  <TodayBox lang={lang} stateSlug={null} stateName={null} />
+  <ClientData lang={lang} />
+  <script>import '../client.ts';</script>
+  <AdSlot slot={1} />
+  <h2>{l(lang, '2027 holidays by month (all India)', '2027 की छुट्टियां महीने के हिसाब से (पूरा भारत)')}</h2>
+  <MonthTabs id="hub-months" lang={lang} months={months} showWeekly={false} />
+  <div class="prose">
+    {paras.map((p) => <p>{p}</p>)}
+  </div>
+  <h2>{l(lang, 'Long weekends for banks in 2027', '2027 में बैंकों के लंबे सप्ताहांत')}</h2>
+  <ul>
+    {lw.map((x) => <li>{fmtDate(x.start, lang)} – {fmtDate(x.end, lang)} ({x.days} {l(lang, 'days', 'दिन')}){x.names.length > 0 && <> : {x.names.join(', ')}</>}</li>)}
+  </ul>
+  <h2>{l(lang, 'Month pages', 'महीने के पेज')}</h2>
+  <ul class="related">
+    {MONTH_SLUGS.map((slug, i) => <li><a href={lp(lang, `/bank-holidays/${slug}/`)}>{lang === 'hi' ? `${MONTHS_HI[i]} 2027 बैंक छुट्टियां` : `Bank holidays ${MONTHS_EN[i]} 2027`}</a></li>)}
+  </ul>
+  <h2>{l(lang, 'State pages', 'राज्य के पेज')}</h2>
+  <ul class="related">
+    {allStates().map((s) => <li><a href={lp(lang, `/bank-holidays/${s.slug}/`)}>{lang === 'hi' ? s.name_hi : s.name}</a></li>)}
+  </ul>
+  <FAQ items={faqs} lang={lang} />
+  <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'Is bank open today?', 'आज बैंक खुला है?'), href: lp(lang, '/is-bank-open-today/') },
+    { text: l(lang, 'Stock market holidays 2027', 'शेयर बाजार छुट्टियां 2027'), href: lp(lang, '/stock-market-holidays/') },
+    { text: l(lang, 'Bank working days calculator', 'बैंक कार्य दिवस कैलकुलेटर'), href: lp(lang, '/working-days-calculator/') },
+  ]} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote lang={lang} updated={`${m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix and goodreturns / calendarlabs 2027 lists', 'RBI होलिडे मैट्रिक्स और goodreturns / calendarlabs की 2027 सूची')} sourceHref={m.bank_source} anchor="bank-holidays" />
+</Base>

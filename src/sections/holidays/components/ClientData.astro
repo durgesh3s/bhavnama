@@ -1,0 +1,41 @@
+---
+/** Embeds the holiday list and the message strings for the browser recompute (client.ts). */
+import type { Lang } from '../../../seo/types';
+import { model, l, MONTH_SLUGS } from '../model';
+import { MONTHS_EN, MONTHS_HI } from '../../../lib/format';
+import { WEEKDAY_EN, WEEKDAY_HI } from '../logic';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const m = model();
+const msgs = {
+  values: {
+    'open': l(lang, 'Open', 'खुला'),
+    'closed-weekly': l(lang, 'Closed (weekly rule)', 'बंद (साप्ताहिक नियम)'),
+    'closed-national': l(lang, 'Closed (national holiday)', 'बंद (राष्ट्रीय छुट्टी)'),
+    'closed-state': l(lang, 'Closed (state holiday)', 'बंद (राज्य की छुट्टी)'),
+    'check-branch': l(lang, 'Check with your branch', 'अपनी शाखा से पूछें'),
+    'unknown': l(lang, 'Not in our list', 'हमारी सूची में नहीं'),
+  },
+  reasons: {
+    'open': l(lang, 'No listed holiday applies, and it is not a Sunday or a 2nd or 4th Saturday.', 'कोई सूचीबद्ध छुट्टी लागू नहीं है, और यह रविवार या दूसरा/चौथा शनिवार नहीं है।'),
+    'closed-weekly': l(lang, '{name} is a weekly closure for banks.', '{name} बैंकों की साप्ताहिक छुट्टी है।'),
+    'closed-national': l(lang, '{name} is a national bank holiday.', '{name} बैंकों की राष्ट्रीय छुट्टी है।'),
+    'closed-state': l(lang, '{name} is listed for this state.', '{name} इस राज्य के लिए सूचीबद्ध है।'),
+    'check-branch': l(lang, '{name} is a regional date that our source does not map to a state yet. Check with your branch.', '{name} एक क्षेत्रीय तारीख है जिसे हमारा स्रोत अभी किसी राज्य से नहीं जोड़ता। शाखा से पूछें।'),
+    'unknown': l(lang, 'This date is outside the list we have.', 'यह तारीख हमारी सूची के बाहर है।'),
+  },
+  next: l(lang, 'Next listed holiday: {name} on {date}.', 'आगे की सूचीबद्ध छुट्टी: {name}, {date}।'),
+  none: l(lang, 'No listed holiday after today in our list.', 'आज के बाद हमारी सूची में कोई छुट्टी नहीं है।'),
+  months: lang === 'hi' ? MONTHS_HI : MONTHS_EN,
+  weekdays: lang === 'hi' ? WEEKDAY_HI : WEEKDAY_EN,
+  date: l(lang, '{d} {month} {y}', '{d} {month} {y}'),
+};
+const payload = {
+  lang,
+  today: m.today,
+  holidays: m.holidays.map((h) => ({ date: h.date, name: h.name, name_hi: h.name_hi, kind: h.kind, states: h.states })),
+  msgs,
+};
+void MONTH_SLUGS;
+---
+<script id="hol-data" type="application/json" set:html={JSON.stringify(payload)}></script>

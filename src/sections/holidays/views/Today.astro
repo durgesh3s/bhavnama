@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import ProvisionalBanner from '../../../components/ProvisionalBanner.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import ClientData from '../components/ClientData.astro';
+import TodayBox from '../components/TodayBox.astro';
+import { model, l, todayStatus, statusWord } from '../model';
+import { todayProse, todayFaqs } from '../prose';
+import { allStates } from '../data';
+import { lp } from '../../../lib/i18n';
+import { absUrl } from '../../../config';
+import type { PageEntry } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const m = model();
+const faqs = todayFaqs(lang);
+const paras = todayProse(lang);
+const rows = allStates().map((s) => ({ ...s, st: todayStatus(s.slug) }));
+---
+<Base entry={entry} faqs={faqs}>
+  <div class="page-head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{l(lang, 'Pick a state to see its answer. Sundays and the 2nd and 4th Saturday are closed everywhere.', 'राज्य चुनें और जवाब देखें। रविवार और दूसरा/चौथा शनिवार हर जगह बंद रहते हैं।')}</p>
+  </div>
+  {m.provisional && <ProvisionalBanner lang={lang} />}
+  <TodayBox lang={lang} stateSlug={null} stateName={null} pick />
+  <ClientData lang={lang} />
+  <script>import '../client.ts';</script>
+  <p><label for="hol-pick"><strong>{l(lang, 'Choose a state', 'राज्य चुनें')}</strong></label><br />
+  <select id="hol-pick" style="min-height:44px;font:inherit;padding:6px 10px;margin-top:6px;max-width:100%">
+    <option value="">{l(lang, 'All India (national rules)', 'पूरा भारत (राष्ट्रीय नियम)')}</option>
+    {allStates().map((s) => <option value={s.slug}>{lang === 'hi' ? s.name_hi : s.name}</option>)}
+  </select></p>
+  <AdSlot slot={1} />
+  <h2>{l(lang, 'Today for every state and union territory', 'आज सभी राज्यों और केंद्र शासित प्रदेशों के लिए')}</h2>
+  <div class="tbl-wrap">
+  <table>
+    <caption>{l(lang, 'Bank status today, by state', 'आज बैंक की स्थिति, राज्य के हिसाब से')}</caption>
+    <thead><tr><th scope="col">{l(lang, 'State or UT', 'राज्य या केंद्र शासित प्रदेश')}</th><th scope="col">{l(lang, 'Status', 'स्थिति')}</th><th scope="col">{l(lang, 'Reason', 'कारण')}</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr data-hol-row data-state={r.slug}>
+          <td><a href={lp(lang, `/bank-holidays/${r.slug}/`)}>{lang === 'hi' ? r.name_hi : r.name}</a></td>
+          <td data-hol-status>{statusWord(r.st, lang)}</td>
+          <td data-hol-reason>{r.st.code === 'open' ? '' : (lang === 'hi' ? r.st.name_hi : r.st.name)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    {paras.map((p) => <p>{p}</p>)}
+  </div>
+  <FAQ items={faqs} lang={lang} />
+  <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'Bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
+    { text: l(lang, 'Stock market holidays 2027', 'शेयर बाजार छुट्टियां 2027'), href: lp(lang, '/stock-market-holidays/') },
+    { text: l(lang, 'Bank working days calculator', 'बैंक कार्य दिवस कैलकुलेटर'), href: lp(lang, '/working-days-calculator/') },
+  ]} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote lang={lang} updated={`${m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix and 2027 lists', 'RBI होलिडे मैट्रिक्स और 2027 सूची')} sourceHref={m.bank_source} anchor="bank-holidays" />
+</Base>

@@ -2,8 +2,18 @@
   "checked_on": "2026-12-24",
   "provisional": true,
   "source_url": "https://rbi.org.in/Scripts/HolidayMatrixDisplay.aspx",
-  "source_notes": "PROVISIONAL. RBI's holiday matrix (rbi.org.in HolidayMatrixDisplay.aspx) showed only December 2026 when checked; no official RBI 2027 Negotiable Instruments Act list was found. Dates are from goodreturns.in 2027 bank holiday page (which says it is not clearly RBI-sourced) and cross-checked against calendarlabs/swastika for dates that agree. Muharram (Jun 16) conflicts with goodreturns (Jun 15); Jun 16 used because two other sources agree. states: [] means state mapping NOT sourced (not 'all'); goodreturns gives no per-state mapping. Only national entries (Republic Day, Gandhi Jayanti) use ['all']. Excluded: Jan 1, Maha Shivaratri (Sat 6 Mar), Independence Day and Guru Nanak (Sundays), Christmas (4th Saturday), Dussehra (2nd Saturday), Diwali Balipratipada (Sat 30 Oct, unsourced), Ugadi/Vasant Panchami/Makar Sankranti/Buddha Purnima etc. (single-source, no state mapping). Second/fourth Saturdays and Sundays not included per contract.",
+  "source_notes": "PROVISIONAL. RBI holiday matrix (rbi.org.in) was checked on 24 Dec 2026: it shows December 2026 entries (Christmas 25 Dec 2026 is listed) and the year selector offers 2027, but no 2027 entries are shown. goodreturns.in 2027 page (not RBI-sourced) gives the 2027 dates; calendarlabs NSE/BSE 2027 pages agree on the dates they share. States are NOT mapped for any regional holiday (states: [] means mapping unknown, not all states). Only national entries use [\"all\"]. Second and fourth Saturdays and Sundays are computed in code, not stored here. Muharram: 16 Jun 2027 used (NSE and BSE calendarlabs pages); goodreturns says 15 Jun.",
   "holidays": [
+    {
+      "date": "2026-12-25",
+      "name": "Christmas",
+      "name_hi": "क्रिसमस",
+      "type": "national",
+      "states": [
+        "all"
+      ],
+      "source_url": "https://rbi.org.in/Scripts/HolidayMatrixDisplay.aspx"
+    },
     {
       "date": "2027-01-26",
       "name": "Republic Day",
@@ -96,5 +106,6 @@
       "states": [],
       "source_url": "https://www.goodreturns.in/bank-holidays-in-india-2027.html"
     }
-  ]
+  ],
+  "covers": "2026-12 (rest of year, for today answers) and 2027"
 }

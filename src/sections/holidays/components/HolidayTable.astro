@@ -1,0 +1,37 @@
+---
+/** One table of closures. Rows are already computed; the caption names the period. */
+import type { Lang } from '../../../seo/types';
+import type { Closure } from '../logic';
+import { dayLabel, l } from '../model';
+import { fmtDate } from '../../../lib/format';
+interface Props { rows: Closure[]; caption: string; lang: Lang; stateMode?: boolean; showWeekly?: boolean }
+const { rows, caption, lang, stateMode = false, showWeekly = true } = Astro.props;
+const shown = showWeekly ? rows : rows.filter((r) => r.kind !== 'weekly');
+const kindLabel = (r: Closure) => {
+  if (r.kind === 'weekly') return l(lang, 'Closed (weekly rule)', 'बंद (साप्ताहिक नियम)');
+  if (r.kind === 'national') return l(lang, 'Closed, national holiday', 'बंद, राष्ट्रीय छुट्टी');
+  if (r.unmapped) return l(lang, 'Check with your branch', 'अपनी शाखा से पूछें');
+  return l(lang, 'Closed, state holiday', 'बंद, राज्य की छुट्टी');
+};
+---
+<div class="tbl-wrap">
+<table>
+  <caption>{caption}</caption>
+  <thead><tr><th scope="col">{l(lang, 'Date', 'तारीख')}</th><th scope="col">{l(lang, 'Day', 'दिन')}</th><th scope="col">{l(lang, 'Holiday or closure', 'छुट्टी या बंदी')}</th><th scope="col">{l(lang, 'Status', 'स्थिति')}</th></tr></thead>
+  <tbody>
+    {shown.length === 0 && <tr><td colspan="4">{l(lang, 'No closures in this period.', 'इस अवधि में कोई बंदी नहीं।')}</td></tr>}
+    {shown.map((r) => (
+      <tr>
+        <td class="num">{fmtDate(r.date, lang)}</td>
+        <td>{dayLabel(r.date, lang).split(', ')[1]}</td>
+        <td>{lang === 'hi' ? r.name_hi : r.name}</td>
+        <td>{kindLabel(r)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<style>
+  .tbl-wrap{overflow-x:auto;margin:8px 0 4px}
+  caption{text-align:left;font-weight:600;padding:6px 0;color:var(--ink-2)}
+</style>

@@ -1,0 +1,18 @@
+---
+/** Same-URL month tabs. All panels are in the HTML; the shared script in site.ts toggles them. */
+import type { Lang } from '../../../seo/types';
+import HolidayTable from './HolidayTable.astro';
+import type { Closure } from '../logic';
+interface Props { id: string; lang: Lang; months: { label: string; caption: string; rows: Closure[] }[]; initial?: number; showWeekly?: boolean }
+const { id, months, initial = 0, lang, showWeekly = true } = Astro.props;
+---
+<div data-tabs={id}>
+  <div class="tabs" role="tablist" aria-label={id}>
+    {months.map((m, i) => <button role="tab" type="button" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === initial ? 'true' : 'false'} tabindex={i === initial ? 0 : -1}>{m.label}</button>)}
+  </div>
+  {months.map((m, i) => (
+    <div role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== initial} style="margin-top:12px">
+      <HolidayTable rows={m.rows} caption={m.caption} lang={lang} showWeekly={showWeekly} />
+    </div>
+  ))}
+</div>
