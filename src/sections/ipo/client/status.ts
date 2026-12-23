@@ -15,7 +15,7 @@ function statusOf(d: { open?: string; close?: string; listing?: string; listedPr
   if (d.close && d.close < today) return 'closed';
   return 'unknown';
 }
-const tabOf = (s: string): Tab => (s === 'open' ? 'open' : s === 'upcoming' || s === 'unknown' ? 'upcoming' : s === 'listed' ? 'listed' : 'awaiting');
+const tabOf = (s: string): Tab => (s === 'open' ? 'open' : s === 'upcoming' ? 'upcoming' : s === 'listed' ? 'listed' : 'awaiting');
 const readLabels = (el: HTMLElement): Record<string, string> => { try { return JSON.parse(el.dataset.labels || '{}'); } catch { return {}; } };
 
 const today = istToday();

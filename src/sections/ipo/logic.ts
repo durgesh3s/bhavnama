@@ -31,9 +31,9 @@ export function statusOf(ipo: IpoDates, today: string): Status {
 export type Tab = 'open' | 'upcoming' | 'awaiting' | 'listed';
 export function tabOf(s: Status): Tab {
   if (s === 'open') return 'open';
-  if (s === 'upcoming' || s === 'unknown') return 'upcoming';
+  if (s === 'upcoming') return 'upcoming';
   if (s === 'listed') return 'listed';
-  return 'awaiting'; // closed or listing-today
+  return 'awaiting'; // closed, listing-today, or dates incomplete (never claim open or upcoming without dates)
 }
 
 /** Add n working days (Mon-Fri, skipping the given holidays). n = 0 returns iso itself. */
@@ -128,7 +128,7 @@ export function allotmentChance(subscription: number, applications: number): All
 /** Listed-equity capital gains (STT paid). Rates and exemption come from constants (passed in). */
 export interface CgtRates { stcgPct: number; ltcgPct: number; exemption: number; holdingDays: number }
 export interface CgtResult { gain: number; days: number; term: 'short' | 'long'; taxable: number; rate: number; tax: number; exemptionUsed: number; loss: boolean }
-export function capitalGains(buy: number, sell: number, buyDate: string, sellDate: string, rates: CgtRates, expenses = 0): CgtResult | null {
+export function capitalGains(buy: number, sell: number, buyDate: string, sellDate: string, rates: CgtRates, expenses = 0, exemptionAlreadyUsed = 0): CgtResult | null {
   if (!posNum(buy) || !finite(sell) || sell < 0 || !isIso(buyDate) || !isIso(sellDate) || !finite(expenses) || expenses < 0) return null;
   const days = diffDays(buyDate, sellDate);
   if (days < 0) return null;
@@ -136,8 +136,9 @@ export function capitalGains(buy: number, sell: number, buyDate: string, sellDat
   const loss = gain < 0;
   if (days > rates.holdingDays) {
     const base = Math.max(0, gain);
-    const exemptionUsed = Math.min(base, rates.exemption);
-    const taxable = Math.max(0, base - rates.exemption);
+    const avail = Math.max(0, rates.exemption - (finite(exemptionAlreadyUsed) && exemptionAlreadyUsed > 0 ? exemptionAlreadyUsed : 0));
+    const exemptionUsed = Math.min(base, avail);
+    const taxable = Math.max(0, base - avail);
     const tax = taxable * (rates.ltcgPct / 100);
     return { gain, days, term: 'long', taxable, rate: rates.ltcgPct, tax, exemptionUsed, loss };
   }

@@ -191,7 +191,9 @@ export function workingDays(holidays: Holiday[], from: string, to: string, state
   const total = daysBetween(from, to) + 1;
   const cl = closuresBetween(holidays, from, to, stateSlug);
   const listed = cl.filter((c) => c.kind !== 'weekly').length;
-  const closed = cl.length;
+  // Count distinct dates. Regional holidays close a day only for a state they are mapped to; unmapped ones are never counted as closed (we cannot say the bank is shut).
+  const closedDates = new Set(cl.filter((c) => c.kind !== 'regional' || (stateSlug !== null && !c.unmapped)).map((c) => c.date));
+  const closed = closedDates.size;
   return { total, closed, working: total - closed, listed };
 }
 

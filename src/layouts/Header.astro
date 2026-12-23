@@ -2,6 +2,7 @@
 import type { PageEntry } from '../seo/types';
 import { t, lp } from '../lib/i18n';
 import { SITE_NAME, SITE_NAME_HI } from '../config';
+import { hasPage } from '../seo/registry';
 interface Props { entry: PageEntry }
 const { entry } = Astro.props; const lang = entry.lang;
 const name = lang === 'hi' ? SITE_NAME_HI : SITE_NAME;
@@ -23,4 +24,4 @@ const hiHref = lang === 'hi' ? entry.url : entry.alternate ?? '/hi/';
 </div>
 <div class="search" id="search" hidden><div class="wrap"><label class="sr" for="q">{t(lang, 'search')}</label><input id="q" type="search" placeholder={t(lang, 'searchPh')} autocomplete="off" data-search-input data-lang={lang} /><ul data-search-results hidden></ul></div></div>
 </header>
-<nav class="nav" aria-label="Sections"><ul>{nav.map(([k, href, sec]) => <li><a href={lp(lang, href)} aria-current={entry.section === sec ? 'true' : undefined}>{t(lang, k)}</a></li>)}</ul></nav>
+<nav class="nav" aria-label="Sections"><ul>{nav.filter(([, href]) => hasPage(lp(lang, href))).map(([k, href, sec]) => <li><a href={lp(lang, href)} aria-current={entry.section === sec ? 'true' : undefined}>{t(lang, k)}</a></li>)}</ul></nav>

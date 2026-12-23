@@ -11,7 +11,8 @@ import { inr, fmtDate, fmtWeekday, fmtDateTimeIST, change, todayIST } from '../.
 import { gold, fuel, ipoFile, bankHolidays, mandi } from '../../lib/data';
 import { lp } from '../../lib/i18n';
 import { absUrl } from '../../config';
-import { getAllEntries } from '../../seo/registry';
+import { getAllEntries, hasPage } from '../../seo/registry';
+import { SITE_MODE } from '../../config';
 import { safe } from './safe';
 import { bankStatus, ipoBuckets, nextClosure } from './logic';
 
@@ -41,7 +42,7 @@ const next = bh && bank?.open ? nextClosure(today, bh.holidays as any[]) : null;
 
 // Mandi highlight: only when the adapter has written today's file.
 let mandiRows: { commodity: string; market: string; state: string; modal: number }[] = [];
-if (m) {
+if (m && (!m.fixture || SITE_MODE === 'preview') && hasPage(lp(lang, '/mandi-bhav/'))) {
   const c = m.columns.map((x) => x.toLowerCase());
   const iC = c.findIndex((x) => x.includes('commodity'));
   const iM = c.findIndex((x) => x.includes('market'));
@@ -176,7 +177,7 @@ const dateLong = fmtDate(today, lang, false);
       </a>
       {mandiRows.length > 0 && (
         <div class="tile wide">
-          <span class="k">{T.mandi}</span>
+          <span class="k">{T.mandi}{m?.fixture ? (hi ? ' (नमूना डेटा)' : ' (sample data)') : ''}</span>
           <ul class="mini">{mandiRows.map((r) => <li><strong>{r.commodity}</strong> · {r.market}, {r.state} <small class="num">{inr(r.modal)}/qtl</small></li>)}</ul>
           <a class="more" href={link(U.mandiHub)}>{T.mandiAll} →</a>
         </div>
@@ -190,7 +191,7 @@ const dateLong = fmtDate(today, lang, false);
 
   <section aria-labelledby="hubs-h">
     <h2 id="hubs-h">{T.hubs}</h2>
-    <ul class="hubs">{hubs.map(([label, href]) => <li><a class="hub" href={link(href)}>{label}</a></li>)}</ul>
+    <ul class="hubs">{hubs.filter(([, href]) => hasPage(lp(lang, href))).map(([label, href]) => <li><a class="hub" href={link(href)}>{label}</a></li>)}</ul>
   </section>
 
   <AdSlot slot={2} />

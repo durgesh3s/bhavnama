@@ -9,7 +9,9 @@ const entry: PageEntry = {
   title: `Page not found | ${SITE_NAME}`, h1: 'Page not found', description: 'This page is not available. Go to today\'s prices and dates.',
   indexable: false, lastmod: new Date().toISOString(), sitemap: 'util', crumbs: [{ name: 'Home', url: '/' }, { name: 'Page not found', url: '/404/' }], props: {},
 };
-const hubs: [string, string][] = [['Petrol price', U.fuelHub('petrol')], ['Diesel price', U.fuelHub('diesel')], ['Gold rate', U.gold], ['Silver rate', U.silver], ['IPO calendar', U.ipoHub], ['Mandi bhav', U.mandiHub], ['Bank holidays', U.bankHub], ['Calculators', '/calculators/'], ['Sitemap', '/sitemap/']];
+import { hasPage } from '../seo/registry';
+const allHubs: [string, string][] = [['Petrol price', U.fuelHub('petrol')], ['Diesel price', U.fuelHub('diesel')], ['Gold rate', U.gold], ['Silver rate', U.silver], ['IPO calendar', U.ipoHub], ['Mandi bhav', U.mandiHub], ['Bank holidays', U.bankHub], ['Calculators', '/calculators/'], ['Sitemap', '/sitemap/']];
+const hubs = allHubs.filter(([, h]) => hasPage(h));
 ---
 <Base entry={entry}>
   <div class="page-head"><h1>Page not found</h1><p class="lede">The link may be old, or the page may have moved. Pick a section below to find today's prices and dates.</p></div>

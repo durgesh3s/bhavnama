@@ -19,3 +19,6 @@ export function lookup(url: string): PageEntry | undefined { if (!idx.size) for 
 export function keywordMap() {
   return getAllEntries().map((e) => ({ url: e.url, lang: e.lang, primary: e.primary, secondary: e.secondary, intent: e.intent, alternate: e.alternate, indexable: e.indexable, type: e.type }));
 }
+
+/** True when a page will be built (use for nav/footer/home links so production never links to dropped fixture pages). */
+export const hasPage = (url: string): boolean => !!lookup(url);

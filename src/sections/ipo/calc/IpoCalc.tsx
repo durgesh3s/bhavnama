@@ -41,7 +41,7 @@ function LotCalc({ lang, ipos, caps }: Props) {
         {!caps ? <p class="err">{L(lang, 'Limits not available.', 'सीमाएं उपलब्ध नहीं हैं।')}</p> : !lv ? <p class="muted">{L(lang, 'Enter a lot size and a price above zero.', 'लॉट साइज़ और भाव शून्य से ज़्यादा डालें।')}</p> : (
           <>
             <Total label={L(lang, 'Amount for one lot', 'एक लॉट की रकम')} value={inr(lv)} />
-            <div style="margin-top:12px" role="table" aria-label={L(lang, 'Lots and amounts by category', 'श्रेणी के अनुसार लॉट और रकम')}>
+            <div style="margin-top:12px" role="group" aria-label={L(lang, 'Lots and amounts by category', 'श्रेणी के अनुसार लॉट और रकम')}>
               {rows.map((r, i) => (
                 <Row k={labels[i]} v={!r.possible ? L(lang, 'not possible at this price', 'इस भाव पर संभव नहीं') : r.key === 'bnii' ? `${r.minLots} ${L(lang, 'lots or more', 'लॉट या ज़्यादा')} · ${inr(r.minAmount)} ${L(lang, 'or more', 'या ज़्यादा')}` : `${r.minLots}–${r.maxLots} ${L(lang, 'lots', 'लॉट')} · ${inr(r.minAmount)}–${inr(r.maxAmount)}`} />
               ))}
@@ -114,7 +114,8 @@ function CgtCalc({ lang, rates }: { lang: 'en' | 'hi'; rates: CgtRates | null })
   const [bd, setBd] = useState('2026-01-10');
   const [sd, setSd] = useState('2026-03-10');
   const [exp, setExp] = useState('0');
-  const r = rates ? capitalGains(parseNum(buy), parseNum(sell), bd, sd, rates, parseNum(exp) || 0) : null;
+  const [used, setUsed] = useState('0');
+  const r = rates ? capitalGains(parseNum(buy), parseNum(sell), bd, sd, rates, parseNum(exp) || 0, parseNum(used) || 0) : null;
   return (
     <div>
       <Fields>
@@ -123,6 +124,7 @@ function CgtCalc({ lang, rates }: { lang: 'en' | 'hi'; rates: CgtRates | null })
         <div class="field"><label for="cgt-bd">{L(lang, 'Buy date', 'खरीद की तारीख़')}</label><input id="cgt-bd" type="date" value={bd} onInput={(e) => setBd((e.target as HTMLInputElement).value)} /></div>
         <div class="field"><label for="cgt-sd">{L(lang, 'Sell date', 'बिक्री की तारीख़')}</label><input id="cgt-sd" type="date" value={sd} onInput={(e) => setSd((e.target as HTMLInputElement).value)} /></div>
         <NumField label={L(lang, 'Expenses (optional)', 'खर्च (वैकल्पिक)')} suffix="₹" value={exp} onInput={setExp} />
+        <NumField label={L(lang, 'Exemption already used this year (optional)', 'इस साल पहले इस्तेमाल हुई छूट (वैकल्पिक)')} suffix="₹" value={used} onInput={setUsed} hint={L(lang, 'The long-term exemption is one limit per financial year across all sales', 'लंबी अवधि की छूट पूरे वित्त वर्ष की सभी बिक्री के लिए एक ही सीमा है')} />
       </Fields>
       <Result>
         {!r ? <p class="muted">{L(lang, 'Check the amounts (above zero) and that the sell date is not before the buy date.', 'रकम (शून्य से ज़्यादा) और तारीख़ें जांचें। बिक्री की तारीख़ खरीद से पहले नहीं हो सकती।')}</p> : (

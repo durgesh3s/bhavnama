@@ -89,6 +89,11 @@ const indexable = entries.filter((e) => e.indexable);
   }
 }
 
+// Production: every content section must have real pages (fixture-only sections are dropped)
+if (SITE_MODE === 'production' && !process.env.ALLOW_EMPTY_SECTIONS) {
+  for (const sec of ['fuel', 'gold', 'ipo', 'mandi', 'holidays']) if (!indexable.some((e) => e.section === sec)) err('section', `production build has no pages for section "${sec}" (real data missing). Set ALLOW_EMPTY_SECTIONS=1 to ship without it.`);
+}
+
 // ---------- built pages
 const files = walk(DIST);
 if (files.length > MAX_FILES) err('9', `dist has ${files.length} files, over the ${MAX_FILES} budget`);
@@ -246,6 +251,7 @@ for (const [url, file] of builtUrls) {
     const age = (now - new Date(c.checked_on).getTime()) / 86400000;
     if (age > 120) err('constants', `constant ${k} was checked ${Math.round(age)} days ago (max 120)`);
     if (SITE_MODE === 'production' && c.value == null) warn(`constant ${k} has no value`);
+    if (/UNVERIFIED|NEEDS OWNER/i.test(c.note ?? '')) { if (SITE_MODE === 'production' && !process.env.ALLOW_UNVERIFIED) err('constants', `constant ${k} is flagged unverified: verify against the official page, then clear the note (or set ALLOW_UNVERIFIED=1 knowingly)`); else warn(`constant ${k} is flagged unverified`); }
     if (!/^https?:\/\//.test(c.source_url)) err('constants', `constant ${k} lacks source_url`);
   }
 }

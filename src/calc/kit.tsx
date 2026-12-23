@@ -50,9 +50,9 @@ export function Seg<T extends string>(props: { label: string; value: T; options:
 export function Fields(props: { children: ComponentChildren }) { return <div class="fields">{props.children}</div>; }
 /** Result region: announced politely on every change. */
 export function Result(props: { children: ComponentChildren; error?: string }) {
-  return <div class="result" aria-live="polite" aria-atomic="true">{props.error ? <p class="err">{props.error}</p> : props.children}</div>;
+  return <div class="result">{props.error ? <p class="err">{props.error}</p> : props.children}</div>;
 }
 export function Row(props: { k: string; v: string; strong?: boolean }) {
   return <div class="row"><span>{props.k}</span><b class="num" style={props.strong ? 'font-size:1.1em' : ''}>{props.v}</b></div>;
 }
-export function Total(props: { label: string; value: string }) { return <div><div class="muted small">{props.label}</div><div class="total num">{props.value}</div></div>; }
+export function Total(props: { label: string; value: string }) { return <div><div class="muted small">{props.label}</div><div class="total num" aria-live="polite">{props.value}</div></div>; }

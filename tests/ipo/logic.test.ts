@@ -16,7 +16,7 @@ describe('statusOf', () => {
   it('unknown with no dates', () => expect(L.statusOf({}, today)).toBe('unknown'));
   it('tab mapping', () => {
     expect(L.tabOf('listing-today')).toBe('awaiting');
-    expect(L.tabOf('unknown')).toBe('upcoming');
+    expect(L.tabOf('unknown')).toBe('awaiting');
     expect(L.tabOf('listed')).toBe('listed');
   });
 });
