@@ -1,0 +1,28 @@
+# Builder guide (Phase 2)
+
+Read first: `../AAJ_KA_BHAV_FRONTEND_PROMPT.md` sections 5 (one query one page), 7 (page types), 8 (content rules), 9 (calculators), 10 (design), 11 (technical SEO), 12 (ads). Then `docs/DATA_CONTRACT.md`. This file says how the code is organised.
+
+## Architecture
+- One catch-all route `src/pages/[...path].astro` builds every page from `src/seo/registry.ts` (all `PageEntry` objects). One entry = one URL = one row of the keyword map.
+- Your section owns `src/sections/<section>/`:
+  - `entries.ts`: `getEntries(): PageEntry[]` (pure TS, runs in plain node under tsx; no `.astro` imports, no `import.meta.env`). Build title, h1, description, crumbs, alternate, primary/secondary queries here, from data. Put only small serialisable data in `props`.
+  - `views.ts`: `{ [entry.type]: AstroComponent }`. Each view receives `{ entry }`, renders `<Base entry={entry} faqs={...}>`, and takes title/h1 from the entry (`entry.h1`). Calculator pages use `src/layouts/CalcPage.astro`.
+  - Components, calculators (Preact `.tsx` under `src/sections/<section>/calc/`), helpers.
+- Data comes only through `src/lib/data.ts` (zod-validated). Add new loaders for your own data files in your own `src/sections/<section>/data.ts`, never edit `src/lib/data.ts` or `schemas.ts` (ask via SHARED_CHANGES.md).
+- Language: every page type has an `en` entry and (unless stated) a `hi` entry under `/hi/...`, linked with `alternate` both ways. Hindi is real Hindi for Hindi readers (everyday words: sona, chandi, bhav, mandi in Devanagari), not word for word. Numbers always Latin digits with Indian grouping (`src/lib/format.ts`). Dates via `fmtDate(iso, lang)`.
+- Entry `type` naming: `<section>-<pagetype>`; calculators `calc-<id>` with `section: 'calc'`, `sitemap: 'calculators'` (the calculator hub lists all `calc-*` entries). Other pages `section: '<section>'`, `sitemap: '<section>'`.
+- Keyword rules (prompt section 5): one primary query per entry, never reused in the same language. `primary` must appear (case-insensitive) in `title` and `h1` (Hindi form on Hindi pages). Link rule: if a link's anchor text equals another page's primary query, it must point to that page. Cross-intent = links only (e.g. Lucknow petrol page links to "Diesel price in Lucknow" with exactly the diesel page's primary text), never a competing section. Hubs name no child.
+- Titles: ~60 chars max, include primary + date/value for daily pages. Descriptions: <=155 chars with today's value.
+- Page content order (section 8): breadcrumbs (Base does it), H1, AnswerBox, main table, trend (only if >=2 data points; otherwise one line saying the trend builds as days are recorded), related calculator, explanation written from the data (vary sentence patterns with `pick()` from `src/lib/text.ts` and by what the data says: up/down/unchanged/highest/lowest), FAQs 3-6 answered from this page's data, related links (6-10 siblings, parent, other fuels etc.), SourceNote. Add `<AdSlot slot={1}/>` after the answer box, `slot={2}` mid-content, `slot={3}` before the end. No ads on calculators' inputs.
+- Every indexable page needs >=250 words of unique prose in `<main>` outside tables (explanations, FAQs, notes), and pages of the same type must not be >80% similar by 5-word shingles. Programmatic pages must therefore carry sentences that vary with data. Missing main value => `indexable:false` entry (noindex, not in sitemap) or no entry at all.
+- Preview vs production: data objects that are synthetic carry `fixture:true`; entries built from them get `fixture:true` (dropped when `SITE_MODE=production`).
+- Never invent a number. Missing => "—" plus "not available".
+- Gold/silver: always label "Indicative rate". No GMP/grey-market text anywhere except the one why-no-gmp page.
+- Finance pages (gold, IPO, tax calculators): include `<Disclaimer lang/>`.
+- Shared components, layouts, CSS, `src/lib/{format,i18n,links,text,schemas,data,gold}.ts`, `src/calc/kit.tsx`, `src/seo/*`, `src/sections/index.ts`, `src/sections/views.ts` are FROZEN. If you need a shared change, append a request to `SHARED_CHANGES.md` (on your branch) and work around it locally (create section-local components). Small CSS you need goes in a `<style>` block inside your own components (scoped).
+- Calculators: Preact islands using `src/calc/kit.tsx`, hydrated with `client:visible`, server-rendered initial state. Inputs `inputmode=decimal`; results live; prefilled values labelled; all values editable; guard NaN/zero/huge/negative; pure calculation logic in a separate `*.logic.ts` with Vitest tests (`tests/<section>/*.test.ts`) for zero, empty, very large, wrong unit. Pass data to islands as props (today's rate etc.).
+- Tests: Vitest for logic and entries (unique URLs, primary in title, alternate reciprocity). Run `npx vitest run tests/<section>`.
+- Build: `npm run build` must pass on your branch (includes `scripts/seo-lint.ts` once it lands on main; merge main into your branch when told). Run `npx astro build` yourself often. Do not run Lighthouse: the orchestrator does.
+- Git: work and commit only on your branch inside your worktree. Never push. Never touch other sections' folders, `package.json` (ask via SHARED_CHANGES.md; you may `npm i -D` nothing), or files outside your ownership list.
+- Constants: you may edit only the constant files your task names. Each constant needs `value`, `source_url`, `checked_on`. If you cannot verify from an official page, keep best available source, set `note` starting with `UNVERIFIED:` and list it in `docs/OPEN_ITEMS_<section>.md`.
+- Final report to the orchestrator: max 10 lines: page counts by type (en/hi), calculators done, tests, anything not done and why.
