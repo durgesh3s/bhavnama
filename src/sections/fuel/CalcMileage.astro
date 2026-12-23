@@ -1,0 +1,16 @@
+---
+import CalcPage from '../../layouts/CalcPage.astro';
+import Mileage from './calc/Mileage.tsx';
+import type { PageEntry } from '../../seo/types';
+import { calcModel } from './calc/content';
+import { calcCityList } from './model';
+import { cityBySlug } from './data';
+
+const { entry } = Astro.props as { entry: PageEntry };
+const lang = entry.lang;
+const m = calcModel('mileage', lang);
+const cities = calcCityList(lang);
+---
+<CalcPage entry={{ ...entry, h1: m.h1, title: m.title, description: m.description, primary: m.primary }} intro={m.intro} example={m.example} method={m.method} faqs={m.faqs} sources={m.sources} related={m.related} updated={m.updated}>
+  <Mileage client:visible lang={lang} cities={cities} defaultCity={cityBySlug('lucknow') ? 'lucknow' : cities[0].slug} />
+</CalcPage>

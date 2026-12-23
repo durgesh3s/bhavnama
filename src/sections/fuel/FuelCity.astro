@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import RateTable from '../../components/RateTable.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import type { PageEntry } from '../../seo/types';
+import type { FuelKey } from './data';
+import { cityBySlug } from './data';
+import { cityModel } from './model';
+import { lp } from '../../lib/i18n';
+import { FUEL } from './meta';
+
+const { entry } = Astro.props as { entry: PageEntry };
+const f = entry.props.fuel as FuelKey;
+const city = cityBySlug(entry.props.city as string);
+if (!city) throw new Error(`fuel-city: unknown city ${entry.props.city}`);
+const lang = entry.lang;
+const en = lang === 'en';
+const m = cityModel(city, f, lang);
+const H = en
+  ? { main: 'Compared with nearby cities', state: 'Other cities in the state', other: 'Other fuels in this city', calc: 'Trip cost', trend: 'Price trend', src: 'Source' }
+  : { main: 'आसपास के शहरों से तुलना', state: 'राज्य के बाकी शहर', other: 'इस शहर के दूसरे ईंधन', calc: 'यात्रा खर्च', trend: 'भाव का रुझान', src: 'स्रोत' };
+const cols = [
+  { key: 'place', label: m.compare.head[0] },
+  { key: 'km', label: m.compare.head[1], right: true, num: true },
+  { key: 'price', label: m.compare.head[2], right: true, num: true },
+  { key: 'diff', label: m.compare.head[3], right: true },
+];
+const rows = m.compare.rows.map((r) => ({ place: r.href ? { text: r.name, href: r.href } : r.name, km: r.km, price: r.price, diff: r.diff }));
+const stateCols = [
+  { key: 'place', label: en ? 'City' : 'शहर' },
+  { key: 'price', label: `${FUEL[f].en} (₹)`, right: true, num: true },
+  { key: 'diff', label: m.compare.head[3], right: true },
+];
+const stateRows = m.stateRows.map((r) => ({ place: { text: r.name, href: r.href }, price: r.price, diff: r.diff }));
+const calcLinks = [{ text: m.calcLink.text, href: m.calcLink.href }, { text: m.hubLink.text, href: m.hubLink.href }];
+const related = [...m.related, ...calcLinks];
+---
+<Base entry={entry} faqs={m.faqs}>
+  <div class="page-head"><h1>{m.h1}</h1></div>
+  <AnswerBox label={m.label} value={`₹${m.value}`} unit={m.unit} date={m.date ?? m.dateMissing} goodWhen="down" note={m.note ?? undefined} lang={lang} />
+  <AdSlot slot={1} />
+  <h2>{H.main}</h2>
+  <RateTable caption={`${m.label}: ${H.main}`} cols={cols} rows={rows} rowHeader="place" scroll />
+  <p class="tbl-note">{m.trendLine}</p>
+  <h2>{H.state}</h2>
+  {stateRows.length > 0
+    ? <RateTable caption={H.state} cols={stateCols} rows={stateRows} rowHeader="place" scroll />
+    : <p>{m.stateEmpty}</p>}
+  <p class="tbl-note">{m.revisionLine}</p>
+  <p class="calc-cta"><a href={m.calcLink.href}>{m.calcLink.text}</a></p>
+  {m.others.length > 0 && <RelatedLinks links={m.others} title={H.other} lang={lang} />}
+  <AdSlot slot={2} />
+  <div class="prose">
+    {m.paras.map((p) => <p>{p.join(' ')}</p>)}
+  </div>
+  <FAQ items={m.faqs} lang={lang} />
+  <RelatedLinks links={related} lang={lang} />
+  <SourceNote updated={m.updated} source={m.sourceNote} sourceHref={m.sourceUrl} lang={lang} />
+  <AdSlot slot={3} />
+</Base>
