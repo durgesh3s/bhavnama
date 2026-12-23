@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import RateTable from '../../components/RateTable.astro';
+import Sparkline from '../../components/Sparkline.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { contentFor } from './content';
+import { L } from './copy';
+import type { PageEntry } from '../../seo/types';
+import { fmtDate } from '../../lib/format';
+
+const { entry } = Astro.props as { entry: PageEntry };
+const c = contentFor(entry);
+if (!c) throw new Error('No mandi data for ' + entry.url);
+const lang = entry.lang;
+const ind = L[lang].indicative;
+const linkRows = c.linkList;
+---
+<Base entry={entry} faqs={c.faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <AnswerBox label={c.answer.label} value={c.answer.value} unit={c.answer.unit} date={c.answer.date} change={c.answer.change ?? null} note={c.answer.note} extra={c.answer.extra} lang={lang} changeDec={0} />
+  <AdSlot slot={1} />
+  {c.tables.map((t, i) => (
+    <>
+      <RateTable caption={t.caption} cols={t.cols} rows={t.rows as any} rowHeader={t.cols[0].key} scroll />
+      {i === 0 && <AdSlot slot={2} />}
+    </>
+  ))}
+  {linkRows && linkRows.links.length > 0 && (
+    <section><h2>{linkRows.caption}</h2>
+      <ul class="related">{linkRows.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>
+    </section>
+  )}
+  {c.trend && (
+    c.trend.points ? (
+      <section><h2>{c.trend.label}</h2><Sparkline values={c.trend.points.map((p) => p.value)} label={c.trend.label} /></section>
+    ) : (
+      <p class="note">{c.trend.line}</p>
+    )
+  )}
+  <div class="prose">
+    {c.prose.filter(Boolean).map((p) => <p>{p}</p>)}
+    <p class="note">{ind}</p>
+  </div>
+  <FAQ items={c.faqs} lang={lang} />
+  <RelatedLinks links={c.related} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote updated={c.updated} source={c.source.name} sourceHref={c.source.href} anchor="mandi" lang={lang} />
+</Base>

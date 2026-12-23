@@ -1,10 +1,17 @@
 {
   "key": "msp_table",
-  "label": "MSP for Rabi 2027-28 with previous season (2026-27)",
-  "value": null,
+  "label": "MSP for Rabi 2027-28 with previous season (2026-27), INR per quintal",
+  "value": [
+    { "crop": "Wheat", "crop_hi": "गेहूं", "msp_per_quintal": 2610, "previous_msp_per_quintal": 2585, "season": "2027-28 Rabi" },
+    { "crop": "Barley", "crop_hi": "जौ", "msp_per_quintal": 2286, "previous_msp_per_quintal": 2150, "season": "2027-28 Rabi" },
+    { "crop": "Gram", "crop_hi": "चना", "msp_per_quintal": 5958, "previous_msp_per_quintal": 5875, "season": "2027-28 Rabi" },
+    { "crop": "Lentil (Masoor)", "crop_hi": "मसूर", "msp_per_quintal": 7390, "previous_msp_per_quintal": 7000, "season": "2027-28 Rabi" },
+    { "crop": "Rapeseed and Mustard", "crop_hi": "सरसों", "msp_per_quintal": 6613, "previous_msp_per_quintal": 6200, "season": "2027-28 Rabi" },
+    { "crop": "Safflower", "crop_hi": "कुसुम", "msp_per_quintal": 7215, "previous_msp_per_quintal": 6540, "season": "2027-28 Rabi" }
+  ],
   "unit": "INR per quintal",
-  "source_url": "https://www.pib.gov.in/PressReleasepage.aspx?PRID=2316941&reg=48&lang=1",
-  "source_name": "PIB press release PRID 2316941 (not readable)",
+  "source_url": "https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/",
+  "source_name": "All India Radio (newsonair) report of the Cabinet decision, 30 Sep 2026; figures match the PIB release PRID 2316941 as reported by secondary outlets",
   "checked_on": "2026-12-24",
-  "note": "PIB page could not be fetched (401/403). Figures reported in search excerpts but NOT verified from PIB, so value left null. Reported (unverified) 2027-28 / 2026-27 pairs: wheat 2610/2585; barley 2286/2150; gram 5958/5875; lentil (masur) 7390/7000 (one source says +390); rapeseed-mustard 6613/6200; safflower 7215 (+675). Verify on PIB before filling the table."
+  "note": "UNVERIFIED: PIB and CACP pages were not readable from this build environment (401/403). Figures taken from secondary reports that agree with each other. Verify against PIB PRID 2316941 before relying on them. Crop names: 'Lentil (Masoor)' and 'Rapeseed and Mustard' per the PIB list as reported."
 }

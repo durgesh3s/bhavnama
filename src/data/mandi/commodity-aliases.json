@@ -1,0 +1,818 @@
+{
+ "aam": {
+  "slug": "mango",
+  "name": "Mango"
+ },
+ "adrak": {
+  "slug": "ginger",
+  "name": "Ginger"
+ },
+ "ajwain": {
+  "slug": "ajwain",
+  "name": "Ajwain"
+ },
+ "aloo": {
+  "slug": "potato",
+  "name": "Potato"
+ },
+ "alsi": {
+  "slug": "linseed",
+  "name": "Linseed (Alsi)"
+ },
+ "amrood": {
+  "slug": "guava",
+  "name": "Guava"
+ },
+ "ananas": {
+  "slug": "pineapple",
+  "name": "Pineapple"
+ },
+ "anar": {
+  "slug": "pomegranate",
+  "name": "Pomegranate"
+ },
+ "angoor": {
+  "slug": "grapes",
+  "name": "Grapes"
+ },
+ "apple": {
+  "slug": "apple",
+  "name": "Apple"
+ },
+ "arandi": {
+  "slug": "castor",
+  "name": "Castor Seed"
+ },
+ "arhar dal": {
+  "slug": "arhar-dal",
+  "name": "Arhar Dal (Tur Dal)"
+ },
+ "arhar": {
+  "slug": "arhar",
+  "name": "Arhar (Tur)"
+ },
+ "atta": {
+  "slug": "wheat-flour",
+  "name": "Atta (Wheat Flour)"
+ },
+ "baingan": {
+  "slug": "brinjal",
+  "name": "Brinjal"
+ },
+ "bajra": {
+  "slug": "bajra",
+  "name": "Bajra (Pearl Millet)"
+ },
+ "banana": {
+  "slug": "banana",
+  "name": "Banana"
+ },
+ "barley": {
+  "slug": "barley",
+  "name": "Barley"
+ },
+ "beans": {
+  "slug": "french-beans",
+  "name": "French Beans"
+ },
+ "beetroot": {
+  "slug": "beetroot",
+  "name": "Beetroot"
+ },
+ "bengal gram": {
+  "slug": "gram",
+  "name": "Gram (Chana)"
+ },
+ "besan": {
+  "slug": "besan",
+  "name": "Besan"
+ },
+ "bhindi": {
+  "slug": "okra",
+  "name": "Okra (Bhindi)"
+ },
+ "bitter gourd": {
+  "slug": "bitter-gourd",
+  "name": "Bitter Gourd (Karela)"
+ },
+ "black gram": {
+  "slug": "urad",
+  "name": "Urad"
+ },
+ "black pepper": {
+  "slug": "black-pepper",
+  "name": "Black Pepper"
+ },
+ "black til": {
+  "slug": "sesame-black",
+  "name": "Black Til"
+ },
+ "bottle gourd": {
+  "slug": "bottle-gourd",
+  "name": "Bottle Gourd (Lauki)"
+ },
+ "brinjal": {
+  "slug": "brinjal",
+  "name": "Brinjal"
+ },
+ "cabbage": {
+  "slug": "cabbage",
+  "name": "Cabbage"
+ },
+ "capsicum": {
+  "slug": "capsicum",
+  "name": "Capsicum"
+ },
+ "cardamom": {
+  "slug": "cardamom",
+  "name": "Cardamom"
+ },
+ "carrot": {
+  "slug": "carrot",
+  "name": "Carrot"
+ },
+ "cassava": {
+  "slug": "tapioca",
+  "name": "Tapioca (Cassava)"
+ },
+ "castor seed": {
+  "slug": "castor",
+  "name": "Castor Seed"
+ },
+ "castor": {
+  "slug": "castor",
+  "name": "Castor Seed"
+ },
+ "cauliflower": {
+  "slug": "cauliflower",
+  "name": "Cauliflower"
+ },
+ "chana dal": {
+  "slug": "bengal-gram-dal",
+  "name": "Chana Dal"
+ },
+ "chana": {
+  "slug": "gram",
+  "name": "Gram (Chana)"
+ },
+ "chawal": {
+  "slug": "rice",
+  "name": "Rice"
+ },
+ "chiku": {
+  "slug": "sapota",
+  "name": "Sapota (Chiku)"
+ },
+ "chilli": {
+  "slug": "dry-chilli",
+  "name": "Dry Chilli"
+ },
+ "chokar": {
+  "slug": "wheat-bran",
+  "name": "Wheat Bran (Chokar)"
+ },
+ "chukandar": {
+  "slug": "beetroot",
+  "name": "Beetroot"
+ },
+ "cluster beans": {
+  "slug": "cluster-beans",
+  "name": "Cluster Beans (Guar)"
+ },
+ "coconut": {
+  "slug": "coconut",
+  "name": "Coconut"
+ },
+ "coffee": {
+  "slug": "coffee",
+  "name": "Coffee"
+ },
+ "coriander": {
+  "slug": "coriander",
+  "name": "Coriander (Dhania)"
+ },
+ "cotton kapas": {
+  "slug": "cotton",
+  "name": "Cotton"
+ },
+ "cotton": {
+  "slug": "cotton",
+  "name": "Cotton"
+ },
+ "cowpea": {
+  "slug": "cowpea",
+  "name": "Cowpea (Lobia)"
+ },
+ "cucumber": {
+  "slug": "cucumber",
+  "name": "Cucumber"
+ },
+ "cumin seed": {
+  "slug": "cumin",
+  "name": "Cumin (Jeera)"
+ },
+ "cumin": {
+  "slug": "cumin",
+  "name": "Cumin (Jeera)"
+ },
+ "dhan": {
+  "slug": "paddy",
+  "name": "Paddy (Dhan)"
+ },
+ "dhania": {
+  "slug": "coriander",
+  "name": "Coriander (Dhania)"
+ },
+ "drumstick": {
+  "slug": "drumstick",
+  "name": "Drumstick"
+ },
+ "dry chilli": {
+  "slug": "dry-chilli",
+  "name": "Dry Chilli"
+ },
+ "dry peas": {
+  "slug": "peas",
+  "name": "Peas (Dry)"
+ },
+ "eggplant": {
+  "slug": "brinjal",
+  "name": "Brinjal"
+ },
+ "elaichi": {
+  "slug": "cardamom",
+  "name": "Cardamom"
+ },
+ "fennel": {
+  "slug": "fennel",
+  "name": "Fennel (Saunf)"
+ },
+ "fenugreek": {
+  "slug": "fenugreek",
+  "name": "Fenugreek (Methi)"
+ },
+ "finger millet": {
+  "slug": "ragi",
+  "name": "Ragi (Finger Millet)"
+ },
+ "french beans": {
+  "slug": "french-beans",
+  "name": "French Beans"
+ },
+ "gajar": {
+  "slug": "carrot",
+  "name": "Carrot"
+ },
+ "ganna": {
+  "slug": "sugarcane",
+  "name": "Sugarcane"
+ },
+ "garlic": {
+  "slug": "garlic",
+  "name": "Garlic"
+ },
+ "ghee": {
+  "slug": "ghee",
+  "name": "Ghee"
+ },
+ "ghia tori": {
+  "slug": "sponge-gourd",
+  "name": "Sponge Gourd (Turai)"
+ },
+ "ghiya": {
+  "slug": "bottle-gourd",
+  "name": "Bottle Gourd (Lauki)"
+ },
+ "ginger": {
+  "slug": "ginger",
+  "name": "Ginger"
+ },
+ "gobhi": {
+  "slug": "cauliflower",
+  "name": "Cauliflower"
+ },
+ "gram dal": {
+  "slug": "bengal-gram-dal",
+  "name": "Chana Dal"
+ },
+ "gram": {
+  "slug": "gram",
+  "name": "Gram (Chana)"
+ },
+ "grapes": {
+  "slug": "grapes",
+  "name": "Grapes"
+ },
+ "green chilli": {
+  "slug": "green-chilli",
+  "name": "Green Chilli"
+ },
+ "green gram": {
+  "slug": "moong",
+  "name": "Moong"
+ },
+ "green peas": {
+  "slug": "green-peas",
+  "name": "Green Peas"
+ },
+ "groundnut pods": {
+  "slug": "groundnut",
+  "name": "Groundnut"
+ },
+ "groundnut": {
+  "slug": "groundnut",
+  "name": "Groundnut"
+ },
+ "guar seed": {
+  "slug": "cluster-beans",
+  "name": "Cluster Beans (Guar)"
+ },
+ "guar": {
+  "slug": "cluster-beans",
+  "name": "Cluster Beans (Guar)"
+ },
+ "guava": {
+  "slug": "guava",
+  "name": "Guava"
+ },
+ "gur": {
+  "slug": "gur",
+  "name": "Gur (Jaggery)"
+ },
+ "haldi": {
+  "slug": "turmeric",
+  "name": "Turmeric"
+ },
+ "hari mirch": {
+  "slug": "green-chilli",
+  "name": "Green Chilli"
+ },
+ "horse gram": {
+  "slug": "horse-gram",
+  "name": "Horse Gram (Kulthi)"
+ },
+ "jackfruit": {
+  "slug": "jackfruit",
+  "name": "Jackfruit"
+ },
+ "jaggery": {
+  "slug": "gur",
+  "name": "Gur (Jaggery)"
+ },
+ "jau": {
+  "slug": "barley",
+  "name": "Barley"
+ },
+ "jeera": {
+  "slug": "cumin",
+  "name": "Cumin (Jeera)"
+ },
+ "jowar": {
+  "slug": "jowar",
+  "name": "Jowar (Sorghum)"
+ },
+ "jute": {
+  "slug": "jute",
+  "name": "Jute"
+ },
+ "kaddu": {
+  "slug": "pumpkin",
+  "name": "Pumpkin (Kaddu)"
+ },
+ "kali mirch": {
+  "slug": "black-pepper",
+  "name": "Black Pepper"
+ },
+ "kapas": {
+  "slug": "cotton",
+  "name": "Cotton"
+ },
+ "kardi": {
+  "slug": "safflower",
+  "name": "Safflower (Kusum)"
+ },
+ "karela": {
+  "slug": "bitter-gourd",
+  "name": "Bitter Gourd (Karela)"
+ },
+ "kathal": {
+  "slug": "jackfruit",
+  "name": "Jackfruit"
+ },
+ "kela": {
+  "slug": "banana",
+  "name": "Banana"
+ },
+ "kharbooja": {
+  "slug": "muskmelon",
+  "name": "Muskmelon"
+ },
+ "kheera": {
+  "slug": "cucumber",
+  "name": "Cucumber"
+ },
+ "kinnow": {
+  "slug": "kinnow",
+  "name": "Kinnow"
+ },
+ "kulthi": {
+  "slug": "horse-gram",
+  "name": "Horse Gram (Kulthi)"
+ },
+ "kusum": {
+  "slug": "safflower",
+  "name": "Safflower (Kusum)"
+ },
+ "ladies finger": {
+  "slug": "okra",
+  "name": "Okra (Bhindi)"
+ },
+ "lady finger": {
+  "slug": "okra",
+  "name": "Okra (Bhindi)"
+ },
+ "lahsun": {
+  "slug": "garlic",
+  "name": "Garlic"
+ },
+ "lauki": {
+  "slug": "bottle-gourd",
+  "name": "Bottle Gourd (Lauki)"
+ },
+ "lemon": {
+  "slug": "lemon",
+  "name": "Lemon"
+ },
+ "lentil": {
+  "slug": "masur",
+  "name": "Masur (Lentil)"
+ },
+ "lettuce": {
+  "slug": "lettuce",
+  "name": "Lettuce"
+ },
+ "lime": {
+  "slug": "lemon",
+  "name": "Lemon"
+ },
+ "linseed": {
+  "slug": "linseed",
+  "name": "Linseed (Alsi)"
+ },
+ "lobia": {
+  "slug": "cowpea",
+  "name": "Cowpea (Lobia)"
+ },
+ "maize": {
+  "slug": "maize",
+  "name": "Maize"
+ },
+ "makka": {
+  "slug": "maize",
+  "name": "Maize"
+ },
+ "mango": {
+  "slug": "mango",
+  "name": "Mango"
+ },
+ "masoor": {
+  "slug": "masur",
+  "name": "Masur (Lentil)"
+ },
+ "masur dal": {
+  "slug": "masur",
+  "name": "Masur (Lentil)"
+ },
+ "masur": {
+  "slug": "masur",
+  "name": "Masur (Lentil)"
+ },
+ "matar": {
+  "slug": "peas",
+  "name": "Peas (Dry)"
+ },
+ "methi seeds": {
+  "slug": "fenugreek",
+  "name": "Fenugreek (Methi)"
+ },
+ "methi": {
+  "slug": "fenugreek",
+  "name": "Fenugreek (Methi)"
+ },
+ "mint": {
+  "slug": "mint",
+  "name": "Mint (Pudina)"
+ },
+ "mooli": {
+  "slug": "radish",
+  "name": "Radish"
+ },
+ "moong dal": {
+  "slug": "moong",
+  "name": "Moong"
+ },
+ "moong": {
+  "slug": "moong",
+  "name": "Moong"
+ },
+ "moongfali": {
+  "slug": "groundnut",
+  "name": "Groundnut"
+ },
+ "muskmelon": {
+  "slug": "muskmelon",
+  "name": "Muskmelon"
+ },
+ "mustard oil": {
+  "slug": "mustard-oil",
+  "name": "Mustard Oil"
+ },
+ "mustard": {
+  "slug": "mustard",
+  "name": "Mustard (Rapeseed)"
+ },
+ "nariyal": {
+  "slug": "coconut",
+  "name": "Coconut"
+ },
+ "nenua": {
+  "slug": "sponge-gourd",
+  "name": "Sponge Gourd (Turai)"
+ },
+ "niger seed": {
+  "slug": "niger-seed",
+  "name": "Niger Seed (Ramtil)"
+ },
+ "nimbu": {
+  "slug": "lemon",
+  "name": "Lemon"
+ },
+ "okra": {
+  "slug": "okra",
+  "name": "Okra (Bhindi)"
+ },
+ "onion": {
+  "slug": "onion",
+  "name": "Onion"
+ },
+ "orange": {
+  "slug": "orange",
+  "name": "Orange"
+ },
+ "paddy": {
+  "slug": "paddy",
+  "name": "Paddy (Dhan)"
+ },
+ "palak": {
+  "slug": "spinach",
+  "name": "Spinach"
+ },
+ "papaya": {
+  "slug": "papaya",
+  "name": "Papaya"
+ },
+ "papita": {
+  "slug": "papaya",
+  "name": "Papaya"
+ },
+ "patta gobhi": {
+  "slug": "cabbage",
+  "name": "Cabbage"
+ },
+ "pearl millet": {
+  "slug": "bajra",
+  "name": "Bajra (Pearl Millet)"
+ },
+ "peas": {
+  "slug": "green-peas",
+  "name": "Green Peas"
+ },
+ "phool gobhi": {
+  "slug": "cauliflower",
+  "name": "Cauliflower"
+ },
+ "pineapple": {
+  "slug": "pineapple",
+  "name": "Pineapple"
+ },
+ "poha": {
+  "slug": "poha",
+  "name": "Poha"
+ },
+ "pomegranate": {
+  "slug": "pomegranate",
+  "name": "Pomegranate"
+ },
+ "potato": {
+  "slug": "potato",
+  "name": "Potato"
+ },
+ "pudina": {
+  "slug": "mint",
+  "name": "Mint (Pudina)"
+ },
+ "pumpkin": {
+  "slug": "pumpkin",
+  "name": "Pumpkin (Kaddu)"
+ },
+ "pyaz": {
+  "slug": "onion",
+  "name": "Onion"
+ },
+ "radish": {
+  "slug": "radish",
+  "name": "Radish"
+ },
+ "ragi": {
+  "slug": "ragi",
+  "name": "Ragi (Finger Millet)"
+ },
+ "ramtil": {
+  "slug": "niger-seed",
+  "name": "Niger Seed (Ramtil)"
+ },
+ "rapeseed & mustard": {
+  "slug": "mustard",
+  "name": "Mustard (Rapeseed)"
+ },
+ "rapeseed and mustard": {
+  "slug": "mustard",
+  "name": "Mustard (Rapeseed)"
+ },
+ "rapeseed": {
+  "slug": "mustard",
+  "name": "Mustard (Rapeseed)"
+ },
+ "raw banana": {
+  "slug": "raw-banana",
+  "name": "Raw Banana"
+ },
+ "red chilli": {
+  "slug": "dry-chilli",
+  "name": "Dry Chilli"
+ },
+ "red gram": {
+  "slug": "arhar",
+  "name": "Arhar (Tur)"
+ },
+ "red pumpkin": {
+  "slug": "pumpkin",
+  "name": "Pumpkin (Kaddu)"
+ },
+ "rice": {
+  "slug": "rice",
+  "name": "Rice"
+ },
+ "ridge gourd": {
+  "slug": "ridge-gourd",
+  "name": "Ridge Gourd (Turai)"
+ },
+ "rubber": {
+  "slug": "rubber",
+  "name": "Rubber"
+ },
+ "safflower": {
+  "slug": "safflower",
+  "name": "Safflower (Kusum)"
+ },
+ "sahjan": {
+  "slug": "drumstick",
+  "name": "Drumstick"
+ },
+ "santra": {
+  "slug": "orange",
+  "name": "Orange"
+ },
+ "sapota": {
+  "slug": "sapota",
+  "name": "Sapota (Chiku)"
+ },
+ "sarson": {
+  "slug": "mustard",
+  "name": "Mustard (Rapeseed)"
+ },
+ "saunf": {
+  "slug": "fennel",
+  "name": "Fennel (Saunf)"
+ },
+ "seb": {
+  "slug": "apple",
+  "name": "Apple"
+ },
+ "sesame": {
+  "slug": "sesamum",
+  "name": "Sesamum (Til)"
+ },
+ "sesamum": {
+  "slug": "sesamum",
+  "name": "Sesamum (Til)"
+ },
+ "shakarkand": {
+  "slug": "sweet-potato",
+  "name": "Sweet Potato"
+ },
+ "shimla mirch": {
+  "slug": "capsicum",
+  "name": "Capsicum"
+ },
+ "sorghum": {
+  "slug": "jowar",
+  "name": "Jowar (Sorghum)"
+ },
+ "soyabean": {
+  "slug": "soyabean",
+  "name": "Soyabean"
+ },
+ "soybean": {
+  "slug": "soyabean",
+  "name": "Soyabean"
+ },
+ "spinach": {
+  "slug": "spinach",
+  "name": "Spinach"
+ },
+ "sponge gourd": {
+  "slug": "sponge-gourd",
+  "name": "Sponge Gourd (Turai)"
+ },
+ "sugar": {
+  "slug": "sugar",
+  "name": "Sugar"
+ },
+ "sugarcane": {
+  "slug": "sugarcane",
+  "name": "Sugarcane"
+ },
+ "sunflower seed": {
+  "slug": "sunflower",
+  "name": "Sunflower"
+ },
+ "sunflower": {
+  "slug": "sunflower",
+  "name": "Sunflower"
+ },
+ "sweet potato": {
+  "slug": "sweet-potato",
+  "name": "Sweet Potato"
+ },
+ "tapioca": {
+  "slug": "tapioca",
+  "name": "Tapioca (Cassava)"
+ },
+ "tarbooz": {
+  "slug": "watermelon",
+  "name": "Watermelon"
+ },
+ "tea": {
+  "slug": "tea",
+  "name": "Tea"
+ },
+ "til": {
+  "slug": "sesamum",
+  "name": "Sesamum (Til)"
+ },
+ "tomato": {
+  "slug": "tomato",
+  "name": "Tomato"
+ },
+ "tori": {
+  "slug": "ridge-gourd",
+  "name": "Ridge Gourd (Turai)"
+ },
+ "tur dal": {
+  "slug": "arhar-dal",
+  "name": "Arhar Dal (Tur Dal)"
+ },
+ "tur": {
+  "slug": "arhar",
+  "name": "Arhar (Tur)"
+ },
+ "turai": {
+  "slug": "ridge-gourd",
+  "name": "Ridge Gourd (Turai)"
+ },
+ "turmeric": {
+  "slug": "turmeric",
+  "name": "Turmeric"
+ },
+ "urad": {
+  "slug": "urad",
+  "name": "Urad"
+ },
+ "watermelon": {
+  "slug": "watermelon",
+  "name": "Watermelon"
+ },
+ "wheat bran": {
+  "slug": "wheat-bran",
+  "name": "Wheat Bran (Chokar)"
+ },
+ "wheat flour": {
+  "slug": "wheat-flour",
+  "name": "Atta (Wheat Flour)"
+ },
+ "wheat": {
+  "slug": "wheat",
+  "name": "Wheat"
+ }
+}

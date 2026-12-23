@@ -1,0 +1,44 @@
+---
+import CalcPage from '../../layouts/CalcPage.astro';
+import CropValue from './calc/CropValue';
+import CropProfit from './calc/CropProfit';
+import { calcData } from './calc-data';
+import { calcProse } from './prose';
+import { fmtDate } from '../../lib/format';
+import type { PageEntry } from '../../seo/types';
+
+const { entry } = Astro.props as { entry: PageEntry };
+const kind: 'value' | 'profit' = entry.type === 'calc-crop-value' ? 'value' : 'profit';
+const d = calcData();
+if (!d) throw new Error('No mandi data for calculators');
+const lang = entry.lang;
+const date = fmtDate(d.date, lang);
+const hi = lang === 'hi';
+const intro = kind === 'value'
+  ? (hi ? 'मात्रा और मंडी का भाव डालें, फसल की कुल कीमत तुरंत दिखेगी।' : 'Enter the quantity and a mandi price to see the crop value at once.')
+  : (hi ? 'प्रति एकड़ उपज, भाव और खर्च डालें। मुनाफा तुरंत दिखेगा।' : 'Enter yield, price and costs per acre to see the profit at once.');
+const crops = d.crops;
+const faqs = hi ? [
+  { q: kind === 'value' ? 'फसल की कीमत कैसे निकलती है?' : 'प्रति एकड़ मुनाफा कैसे निकलता है?', a: kind === 'value' ? 'मात्रा को क्विंटल में बदलकर उसे मंडी के प्रति क्विंटल भाव से गुणा किया जाता है।' : 'उपज गुणा भाव से कुल आमदनी निकलती है, उसमें से प्रति एकड़ खर्च घटाया जाता है।' },
+  { q: 'क्या भाव पहले से भरे हैं?', a: `हां, ${date} के मंडी के भाव पहले से भरे हैं। आप उन्हें बदल सकते हैं।` },
+  { q: 'राज्य न चुनूं तो क्या होगा?', a: 'तब पूरे भारत में उस फसल की आज की मंडियों का औसत भाव लिया जाता है।' },
+  { q: 'क्या यह पक्का हिसाब है?', a: 'नहीं। यह अनुमान है। असली बिक्री में गुणवत्ता, नमी और मंडी का शुल्क भी लगता है।' },
+] : [
+  { q: kind === 'value' ? 'How is the crop value worked out?' : 'How is profit per acre worked out?', a: kind === 'value' ? 'The quantity is converted to quintals, then multiplied by the mandi price per quintal.' : 'Yield multiplied by price gives revenue per acre. Total costs per acre are subtracted from it.' },
+  { q: 'Are the prices already filled in?', a: `Yes. The mandi prices for ${date} are filled in when you pick a crop, and you can change them.` },
+  { q: 'What if I do not pick a state?', a: "The calculator then uses the average of today's mandi modal prices for that crop across India." },
+  { q: 'Is this an exact figure?', a: 'No. It is an estimate. Actual sales also depend on quality, moisture and mandi charges.' },
+];
+const example = kind === 'value'
+  ? (hi ? '<p>उदाहरण: 10 क्विंटल फसल और सबसे आम भाव ₹2,400 प्रति क्विंटल हो, तो कुल कीमत ₹24,000 होगी।</p>' : '<p>Example: 10 quintals at a modal price of ₹2,400 per quintal comes to ₹24,000.</p>')
+  : (hi ? '<p>उदाहरण: 2 एकड़ में 20 क्विंटल प्रति एकड़ उपज, ₹2,400 प्रति क्विंटल भाव और ₹8,000 प्रति एकड़ खर्च से प्रति एकड़ मुनाफा ₹40,000 होगा।</p>' : '<p>Example: 20 quintals per acre at ₹2,400 a quintal gives ₹48,000 revenue. With ₹8,000 costs per acre, profit is ₹40,000 per acre.</p>');
+const method = calcProse(lang, entry.url, kind, date).map((p) => `<p>${p}</p>`).join('');
+const related = kind === 'value'
+  ? [{ text: hi ? 'आज का मंडी भाव' : 'Mandi bhav today', href: hi ? '/hi/mandi-bhav/' : '/mandi-bhav/' }, { text: hi ? 'फसल मुनाफा कैलकुलेटर' : 'Crop profit calculator', href: hi ? '/hi/crop-profit-calculator/' : '/crop-profit-calculator/' }]
+  : [{ text: hi ? 'फसल मूल्य कैलकुलेटर' : 'Crop value calculator', href: hi ? '/hi/crop-value-calculator/' : '/crop-value-calculator/' }, { text: hi ? 'आज का मंडी भाव' : 'Mandi bhav today', href: hi ? '/hi/mandi-bhav/' : '/mandi-bhav/' }];
+---
+<CalcPage entry={entry} intro={intro} example={example} method={method} faqs={faqs} sources={[{ name: 'data.gov.in (Agmarknet mandi prices)', href: 'https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi' }]} related={related} updated={d.date}>
+  {kind === 'value'
+    ? <CropValue client:visible lang={lang} crops={crops} states={d.states} date={date} />
+    : <CropProfit client:visible lang={lang} crops={crops} states={d.states} date={date} />}
+</CalcPage>

@@ -2,9 +2,9 @@
   "key": "msp_season",
   "label": "Latest announced MSP season (Rabi)",
   "value": "2027-28 Rabi",
-  "unit": null,
+  "unit": "season",
   "source_url": "https://www.pib.gov.in/PressReleasepage.aspx?PRID=2316941&reg=48&lang=1",
   "source_name": "PIB: Cabinet approves MSP for Rabi crops, marketing season 2027-28",
   "checked_on": "2026-12-24",
-  "note": "Season title from PIB search index (PRID 2316941). Cabinet approval 30 Sep 2026. The PIB page returned 401/403 to direct fetch, so the title is from the search index only. Kharif 2027-28 is not yet announced."
+  "note": "Season title from PIB search index (PRID 2316941). Cabinet approval 30 Sep 2026. The PIB page returned 401/403 to direct fetch, so the title is from the search index only. Kharif 2027-28 is not yet announced. Season label confirmed by the PIB-mirrored release (TNAU copy of the PIB Rabi 2027-28 note); PIB page itself not readable here."
 }
