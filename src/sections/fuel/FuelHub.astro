@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import RateTable from '../../components/RateTable.astro';
+import FilterInput from '../../components/FilterInput.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import type { PageEntry } from '../../seo/types';
+import type { FuelKey } from './data';
+import { FUEL_KEYS } from './data';
+import { hubModel } from './model';
+import { FUEL, CALC } from './meta';
+import { lp } from '../../lib/i18n';
+
+const { entry } = Astro.props as { entry: PageEntry };
+const f = entry.props.fuel as FuelKey;
+const lang = entry.lang;
+const en = lang === 'en';
+const m = hubModel(f, lang);
+const H = en
+  ? { cities: 'Price in every city', filter: 'Filter by city or state', states: 'State averages', statesNote: 'Simple average of the cities with a figure in each state.', calc: 'Calculator', more: 'Other fuels' }
+  : { cities: 'हर शहर का भाव', filter: 'शहर या राज्य से फ़िल्टर करें', states: 'राज्यवार औसत', statesNote: 'हर राज्य में जिन शहरों का भाव है, उनका सादा औसत।', calc: 'कैलकुलेटर', more: 'दूसरे ईंधन' };
+const related = [
+  ...FUEL_KEYS.filter((x: FuelKey) => x !== f).map((x: FuelKey) => ({ text: FUEL[x][en ? 'hubEn' : 'hubHi'], href: lp(lang, `/${x}-price/`) })),
+  { text: en ? CALC.fuelCost.en : CALC.fuelCost.hi, href: lp(lang, `/${CALC.fuelCost.slug}/`) },
+];
+const fuelName = en ? FUEL[f].en : FUEL[f].hi;
+const colsEn = m.cols;
+---
+<Base entry={entry} faqs={m.faqs}>
+  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <AnswerBox label={m.answer.label} value={`₹${m.answer.value}`} unit={m.answer.unit} date={m.checked} goodWhen="down" note={m.answer.note} lang={lang} />
+  <AdSlot slot={1} />
+  <h2>{H.cities}</h2>
+  <FilterInput target="#fuel-cities" label={H.filter} lang={lang} />
+  <RateTable id="fuel-cities" caption={`${fuelName}: ${H.cities}`} cols={colsEn} rows={m.rows} rowHeader="city" scroll />
+  <h2>{H.states}</h2>
+  <p class="muted small">{H.statesNote}</p>
+  <RateTable caption={H.states} cols={m.stateCols} rows={m.stateRows} rowHeader="state" scroll />
+  <p class="tbl-note">{m.revisionLine}</p>
+  <AdSlot slot={2} />
+  <div class="prose">
+    {m.paras.map((p) => <p>{p.join(' ')}</p>)}
+  </div>
+  <FAQ items={m.faqs} lang={lang} />
+  <RelatedLinks links={related} title={H.more} lang={lang} />
+  <SourceNote updated={m.updated} source={en ? 'public city rate listings, one per city' : 'शहरवार सार्वजनिक भाव सूचियां'} lang={lang} extra={en ? `Checked ${m.checked}.` : `${m.checked} को जांचा गया।`} />
+  <AdSlot slot={3} />
+</Base>
