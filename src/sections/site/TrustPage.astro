@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import type { PageEntry, Lang } from '../../seo/types';
+import { TRUST, fill, type TrustSlug } from './content';
+import { OPERATOR } from '../../config';
+import { fmtDateTimeIST } from '../../lib/format';
+const { entry } = Astro.props as { entry: PageEntry };
+const lang: Lang = entry.lang;
+const slug = entry.props.slug as TrustSlug;
+const doc = TRUST[slug][lang];
+const hi = lang === 'hi';
+---
+<Base entry={entry}>
+  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <article class="prose trust">
+    {doc.sections.map((s) => (
+      <section id={s.id}>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p>{fill(p, lang)}</p>)}
+        {s.ul && <ul>{s.ul.map((li) => <li>{fill(li, lang)}</li>)}</ul>}
+      </section>
+    ))}
+    {slug === 'contact' && (
+      <p class="bar"><a class="btn" href={`mailto:${OPERATOR.email}`}>{hi ? 'ईमेल भेजें' : 'Email us'}</a><span class="muted small">{OPERATOR.email}</span></p>
+    )}
+  </article>
+  <p class="note">{hi ? 'अंतिम अपडेट' : 'Last updated'}: <time datetime={doc.updated}>{fmtDateTimeIST(doc.updated, lang)}</time></p>
+</Base>

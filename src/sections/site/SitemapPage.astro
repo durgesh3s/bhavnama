@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import type { PageEntry, Lang } from '../../seo/types';
+import { getAllEntries } from '../../seo/registry';
+const { entry } = Astro.props as { entry: PageEntry };
+const lang: Lang = entry.lang;
+const hi = lang === 'hi';
+const LABEL: Record<string, { en: string; hi: string }> = {
+  site: { en: 'Home', hi: 'होम' }, trust: { en: 'About and policies', hi: 'परिचय और नीतियां' }, calculators: { en: 'Calculators', hi: 'कैलकुलेटर' },
+  util: { en: 'Tools', hi: 'उपकरण' }, fuel: { en: 'Fuel prices', hi: 'ईंधन भाव' }, gold: { en: 'Gold and silver', hi: 'सोना और चांदी' },
+  ipo: { en: 'IPO', hi: 'आईपीओ' }, mandi: { en: 'Mandi bhav', hi: 'मंडी भाव' }, holidays: { en: 'Holidays', hi: 'छुट्टियां' },
+};
+// Hubs are the pages one click below home. Child pages are reached from their hub, so every page stays within three clicks.
+const depth = (u: string) => u.replace(/^\/hi/, '').split('/').filter(Boolean).length;
+const all = getAllEntries().filter((e) => e.lang === lang && e.indexable && e.url !== entry.url && (depth(e.url) <= 1 || e.type.startsWith('trust-') || e.type.startsWith('calc-')));
+const groups = [...new Set(all.map((e) => e.sitemap))];
+const order = ['site', 'fuel', 'gold', 'ipo', 'mandi', 'holidays', 'calculators', 'trust', 'util'];
+const rank = (g: string) => (order.indexOf(g) < 0 ? 99 : order.indexOf(g));
+groups.sort((a, b) => rank(a) - rank(b));
+const label = (g: string) => (LABEL[g] ? (hi ? LABEL[g].hi : LABEL[g].en) : g);
+---
+<Base entry={entry}>
+  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
+  {groups.map((g) => (
+    <section aria-labelledby={`s-${g}`}>
+      <h2 id={`s-${g}`}>{label(g)}</h2>
+      <ul class="related">{all.filter((e) => e.sitemap === g).map((e) => <li><a href={e.url}>{e.h1}</a></li>)}</ul>
+    </section>
+  ))}
+  <section class="prose">
+    <h2>{hi ? 'इस पेज का उपयोग कैसे करें' : 'How to use this page'}</h2>
+    {hi ? <>
+      <p>यह पेज साइट की सभी मुख्य सूचियां एक जगह दिखाता है: हर सेक्शन का मुख्य पेज, कैलकुलेटर की सूची और परिचय व नीति वाले पेज। अगर आपको कोई भाव या तारीख नहीं मिल रही, तो पहले उसका हब चुनें। हब में उसके सभी शहर, इश्यू, मंडी या छुट्टी की सूची मिलेगी।</p>
+      <p>हर सेक्शन के भीतर का पेज ही उसका सही पता है। एक ही नाम के दो पेज नहीं हैं, इसलिए आप जो खोज रहे हैं, उसका एक ही पेज मिलेगा। अगर किसी लिंक से कोई पेज खुले नहीं, तो हमें संपर्क पेज से बताएं।</p>
+      <p>यह सूची मशीन के लिए भी है। खोज इंजन के लिए XML साइटमैप साइट के मूल पते पर मौजूद है, और वही सभी पेज सूचीबद्ध करता है जिन्हें खोज में दिखाना है।</p>
+      <p>साइट के हर सेक्शन का अपना समूह है: ईंधन, सोना और चांदी, आईपीओ, मंडी, छुट्टियां, कैलकुलेटर, परिचय और नीतियां। हर समूह का मुख्य पेज सबसे ऊपर है, और उसके नीचे उसके विस्तृत पेज। इस तरह कोई भी पेज मुख्य पन्ने से तीन क्लिक के भीतर मिल जाता है।</p>
+      <p>अगर आप कोई नई जानकारी सुझाना चाहते हैं, जैसे कोई शहर, मंडी या इश्यू जो सूची में नहीं है, तो संपर्क पेज पर लिखें। हम उसे तब देखते हैं जब उसका डेटा तैयार हो।</p>
+    </> : <>
+      <p>This page lists the main hubs of the site in one place: the front page of each section, the calculators and the policy pages. If you cannot find a price, date or holiday list, start with its hub. Each hub lists every city, issue, market or holiday list it covers.</p>
+      <p>Each detail page belongs to one hub, and each query has one page on the site, so the page you need is easy to find. If a link here does not open, tell us through the contact page and we will fix it.</p>
+      <p>Search engines use a separate XML sitemap at the root of the site. This page is for people. It lists the pages intended for search results, and it does not list pages that are noindex, such as the widget embeds.</p>
+      <p>Each section has its own group: fuel, gold and silver, IPO, mandi, holidays, calculators, the about and policy pages, and the tools. Each group starts with its main hub, and the detail pages sit below it. A reader can therefore reach any page within three clicks of the home page.</p>
+      <p>If you want a city, market or issue added to the coverage, use the contact page. We look at it when its data is ready, and we do not add a page before there is a real value to show on it.</p>
+    </>}
+  </section>
+</Base>

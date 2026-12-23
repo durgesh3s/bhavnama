@@ -1,0 +1,20 @@
+---
+import EmbedShell from './EmbedShell.astro';
+import type { PageEntry } from '../../seo/types';
+import { fuel } from '../../lib/data';
+import { safe } from './safe';
+import { inr, fmtDate } from '../../lib/format';
+import { absUrl, SITE_NAME } from '../../config';
+import { U } from '../../lib/links';
+const { entry } = Astro.props as { entry: PageEntry };
+const city = entry.props.city as string;
+const row = safe('fuel', () => fuel().cities.find((c) => c.slug === city)) ?? null;
+const name = row?.name ?? city;
+---
+<EmbedShell title={entry.title}>
+  <div class="k">Petrol price · {name}</div>
+  <div class="v num">{row?.petrol != null ? inr(row.petrol, 2) : '—'}<span class="s"> /litre</span></div>
+  <div class="row"><span>Diesel</span><span class="num">{row?.diesel != null ? inr(row.diesel, 2) : '—'}</span></div>
+  <p class="s">{row?.effective_from ? `Revised ${fmtDate(row.effective_from)}` : 'Revision date not recorded'}</p>
+  <a class="b" href={absUrl(U.fuelCity('petrol', city))} target="_blank" rel="noopener">Data: {SITE_NAME}</a>
+</EmbedShell>

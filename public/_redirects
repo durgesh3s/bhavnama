@@ -1,0 +1,2 @@
+# Renamed slugs go here as "/old-path/ /new-path/ 301". Never let a URL that has shipped return 404.
+# No redirects yet: this is the first build.

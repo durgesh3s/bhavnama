@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import type { PageEntry, Lang } from '../../seo/types';
+import { TRUST, fill } from './content';
+import { constants, gold } from '../../lib/data';
+import { safe } from './safe';
+import { inr, fmtDateTimeIST, num } from '../../lib/format';
+const { entry } = Astro.props as { entry: PageEntry };
+const lang: Lang = entry.lang;
+const hi = lang === 'hi';
+const doc = TRUST['data-sources'][lang];
+const consts = safe('constants', () => Object.values(constants()).sort((a, b) => a.key.localeCompare(b.key))) ?? [];
+const g = safe('gold', () => gold());
+const show = (v: unknown) => (v == null ? (hi ? 'उपलब्ध नहीं' : 'not available') : Array.isArray(v) ? (hi ? `${v.length} पंक्तियां` : `${v.length} rows`) : typeof v === 'object' ? JSON.stringify(v) : String(v));
+const duty = (k: string) => (consts.find((c) => c.key === k)?.value ?? null) as number | null;
+const L = hi
+  ? { inputs: 'आज के इनपुट (संकेतात्मक)', xau: 'सोने का स्पॉट भाव (USD/औंस)', xag: 'चांदी का स्पॉट भाव (USD/औंस)', fx: 'डॉलर-रुपये की दर', fxDate: 'दर की तारीख', dG: 'सोने पर आयात शुल्क', dS: 'चांदी पर आयात शुल्क', gst: 'GST (अलग पंक्ति)', g24: '24K प्रति ग्राम (GST से पहले)', g10: '24K प्रति 10 ग्राम (GST से पहले)', none: 'आज के इनपुट उपलब्ध नहीं', cTitle: 'Constants: नियम और तारीखें', cKey: 'नाम', cVal: 'मान', cSrc: 'स्रोत', cDate: 'जांच की तारीख', cNote: 'टिप्पणी', src: 'स्रोत लिंक', unv: 'UNVERIFIED' }
+  : { inputs: "Today's inputs (indicative)", xau: 'Gold spot price (USD per oz)', xag: 'Silver spot price (USD per oz)', fx: 'Dollar to rupee rate', fxDate: 'Rate date', dG: 'Import duty on gold', dS: 'Import duty on silver', gst: 'GST (shown separately)', g24: '24K per gram (before GST)', g10: '24K per 10 g (before GST)', none: "Today's inputs are not available", cTitle: 'Constants: rules and dates checked', cKey: 'Name', cVal: 'Value', cSrc: 'Source', cDate: 'Checked on', cNote: 'Note', src: 'Source link', unv: 'UNVERIFIED' };
+---
+<Base entry={entry}>
+  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <article class="prose trust">
+    {doc.sections.map((s) => (
+      <section id={s.id}>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p>{fill(p, lang)}</p>)}
+        {s.id === 'gold' && (
+          g ? (
+            <div class="tbl-wrap"><table>
+              <caption>{L.inputs}</caption>
+              <tbody>
+                <tr><th scope="row">{L.xau}</th><td class="r num">{num(g.xau_usd, 2)}</td></tr>
+                <tr><th scope="row">{L.xag}</th><td class="r num">{num(g.xag_usd, 2)}</td></tr>
+                <tr><th scope="row">{L.fx}</th><td class="r num">{num(g.usd_inr, 2)}</td></tr>
+                <tr><th scope="row">{L.fxDate}</th><td class="r num">{g.usd_inr_date}</td></tr>
+                <tr><th scope="row">{L.dG}</th><td class="r num">{g.duty_gold_pct}%</td></tr>
+                <tr><th scope="row">{L.dS}</th><td class="r num">{g.duty_silver_pct}%</td></tr>
+                <tr><th scope="row">{L.gst}</th><td class="r num">{g.gst_pct}%</td></tr>
+                <tr><th scope="row">{L.g24}</th><td class="r num">{inr(g.gold24_per_g, 2)}</td></tr>
+                <tr><th scope="row">{L.g10}</th><td class="r num">{inr(Math.round(g.gold24_per_g * 10))}</td></tr>
+              </tbody>
+            </table></div>
+          ) : <p class="muted">{L.none}</p>
+        )}
+        {s.id === 'constants' && (
+          <div class="tbl-wrap tbl-scroll"><table>
+            <caption>{L.cTitle}</caption>
+            <thead><tr><th scope="col">{L.cKey}</th><th scope="col">{L.cVal}</th><th scope="col">{L.cSrc}</th><th scope="col">{L.cDate}</th><th scope="col">{L.cNote}</th></tr></thead>
+            <tbody>
+              {consts.map((c) => (
+                <tr>
+                  <th scope="row">{c.label}<br /><span class="muted small">{c.key}</span></th>
+                  <td class="n">{show(c.value)}{c.unit && c.value != null && typeof c.value !== 'object' ? ` ${c.unit}` : ''}</td>
+                  <td><a href={c.source_url} rel="noopener nofollow">{L.src}</a>{c.source_name ? <><br /><span class="small muted">{c.source_name}</span></> : null}</td>
+                  <td class="n">{c.checked_on}</td>
+                  <td>{c.note ? <span class={c.note.startsWith('UNVERIFIED') || c.note.includes('NEEDS') ? 'tag no' : 'small'}>{c.note}</span> : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        )}
+        {s.ul && <ul>{s.ul.map((li) => <li>{fill(li, lang)}</li>)}</ul>}
+      </section>
+    ))}
+  </article>
+  <p class="note">{hi ? 'अंतिम अपडेट' : 'Last updated'}: <time datetime={doc.updated}>{fmtDateTimeIST(doc.updated, lang)}</time></p>
+</Base>
