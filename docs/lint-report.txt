@@ -1,7 +1,7 @@
-SEO lint: 988 entries (981 indexable), 988 built pages, 1085 files, 0 errors, 9 warnings
+SEO lint: 3871 entries (3864 indexable), 3871 built pages, 3968 files, 0 errors, 9 warnings
 
-WARN  /mandi-bhav/crop/bitter-gourd/: title 71 chars
 WARN  /hi/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/: title 71 chars
+WARN  /hi/petrol-vs-cng-vs-ev-calculator/: FAQ schema question not visible: वसूली में डैश या "वसूली नहीं" क्यों आता है?
 WARN  constant gold_import_duty_pct is flagged unverified
 WARN  constant msp_table is flagged unverified
 WARN  constant sebi_bhni_min_inr is flagged unverified

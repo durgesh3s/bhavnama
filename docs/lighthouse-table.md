@@ -1,6 +1,6 @@
 | Type | URL | Perf | A11y | BP | SEO | LCP s | CLS | TBT ms |
 |---|---|---|---|---|---|---|---|---|
-| home | / | 100 | 96 | 100 | 100 | 0.90 | 0.000 | 0 |
+| home | / | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
 | trust-about | /about/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | trust-contact | /contact/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | trust-privacy-policy | /privacy-policy/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
@@ -12,33 +12,33 @@
 | util-calculators | /calculators/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | util-sitemap | /sitemap/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | util-widgets | /widgets/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
-| embed-gold | /embed/gold-rate/ | 100 | 85 | 96 | 54 | 0.90 | 0.000 | 0 |
-| embed-petrol | /embed/petrol-price/delhi/ | 100 | 95 | 96 | 54 | 0.91 | 0.000 | 0 |
-| embed-petrol | /embed/petrol-price/mumbai/ | 100 | 95 | 96 | 54 | 0.90 | 0.000 | 0 |
-| embed-petrol | /embed/petrol-price/lucknow/ | 100 | 95 | 96 | 54 | 0.90 | 0.000 | 0 |
+| embed-gold | /embed/gold-rate/ | 100 | 100 | 100 | 54 | 0.90 | 0.000 | 0 |
+| embed-petrol | /embed/petrol-price/delhi/ | 100 | 100 | 100 | 54 | 0.90 | 0.000 | 0 |
+| embed-petrol | /embed/petrol-price/mumbai/ | 100 | 100 | 100 | 54 | 0.90 | 0.000 | 0 |
+| embed-petrol | /embed/petrol-price/lucknow/ | 100 | 100 | 100 | 54 | 0.90 | 0.000 | 0 |
 | fuel-hub | /petrol-price/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
-| fuel-city | /petrol-price/agartala/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
+| fuel-city | /petrol-price/agartala/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | fuel-city | /petrol-price/agra/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | fuel-city | /petrol-price/ahmedabad/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | fuel-hub | /diesel-price/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | fuel-hub | /cng-price/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-fuel-cost | /fuel-cost-calculator/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
-| calc-petrol-vs-cng-vs-ev | /petrol-vs-cng-vs-ev-calculator/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
+| calc-petrol-vs-cng-vs-ev | /petrol-vs-cng-vs-ev-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-mileage | /mileage-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | gold-rate | /gold-rate/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | silver-rate | /silver-rate/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
-| calc-gold-price | /gold-price-calculator/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
+| calc-gold-price | /gold-price-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-gold-loan | /gold-loan-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
-| calc-old-gold | /old-gold-calculator/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
-| calc-silver-price | /silver-price-calculator/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
-| calc-tola-to-gram | /tola-to-gram/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
-| ipo-hub | /ipo/ | 100 | 100 | 100 | 100 | 0.91 | 0.021 | 0 |
-| ipo-company | /ipo/sagar-defence-engineering/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
-| ipo-company | /ipo/krishna-buildspace/ | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
+| calc-old-gold | /old-gold-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| calc-silver-price | /silver-price-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| calc-tola-to-gram | /tola-to-gram/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| ipo-hub | /ipo/ | 100 | 100 | 100 | 100 | 0.90 | 0.019 | 0 |
+| ipo-company | /ipo/sagar-defence-engineering/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| ipo-company | /ipo/krishna-buildspace/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | ipo-company | /ipo/supreet-chemicals/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | ipo-allotment | /ipo/allotment-status/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | ipo-why | /ipo/why-no-gmp/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
-| calc-ipo-lot | /ipo-lot-calculator/ | 100 | 95 | 100 | 100 | 0.91 | 0.000 | 0 |
+| calc-ipo-lot | /ipo-lot-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-ipo-listing-gain | /ipo-listing-gain-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-ipo-allotment-chance | /ipo-allotment-chance-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-share-cgt | /share-capital-gains-tax-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
@@ -69,4 +69,4 @@
 | holidays-market | /stock-market-holidays/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 | calc-working-days | /working-days-calculator/ | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
 
-Below target: /, /embed/gold-rate/, /embed/petrol-price/delhi/, /embed/petrol-price/mumbai/, /embed/petrol-price/lucknow/, /ipo-lot-calculator/
+Below target: none

@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { loadEnv } from './env';
 loadEnv();
 import { getAllEntries } from '../src/seo/registry';
@@ -122,6 +123,8 @@ const inbound = new Map<string, number>();
 for (const [url, file] of builtUrls) {
   const entry = byUrl.get(url); if (!entry) continue;
   const html = fs.readFileSync(file, 'utf8');
+  const gz = zlib.gzipSync(html).length;
+  if (gz > 80 * 1024) err('size', `${url}: HTML is ${(gz / 1024).toFixed(0)} KB gzipped (max 80 KB)`);
   // canonical + robots
   const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) ?? [])[1];
   if (entry.indexable && canon !== SITE_URL + url) err('5', `${url}: canonical is ${canon}, expected ${SITE_URL + url}`);
@@ -143,6 +146,14 @@ for (const [url, file] of builtUrls) {
   const main = mainHtml(html);
   const mainText = textOf(main);
   if (!GMP_OK.has(url) && GMP.test(textOf(html.replace(/<script[\s\S]*?<\/script>/g, '')))) err('GMP', `${url}: contains GMP / grey market wording`);
+  // JSON-LD must parse and match visible content basics
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const o = JSON.parse(m[1]);
+      if (o['@type'] === 'BreadcrumbList' && !(o.itemListElement?.length)) err('ld', `${url}: empty BreadcrumbList`);
+      if (o['@type'] === 'FAQPage') for (const q of o.mainEntity ?? []) if (!html.includes(String(q.name).slice(0, 25).replace(/&/g, '&amp;'))) warn(`${url}: FAQ schema question not visible: ${q.name}`);
+    } catch { err('ld', `${url}: invalid JSON-LD`); }
+  }
   // anchors
   const anchors: { text: string; href: string }[] = [];
   const links: string[] = [];
@@ -242,6 +253,13 @@ for (const [url, file] of builtUrls) {
   }
   if (sm.length) for (const e of indexable) if (!inSitemap.has(e.url)) err('sitemap', `indexable URL missing from sitemaps: ${e.url}`);
   if (!sm.length) warn('no sitemap files found in dist (site builder output pending)');
+}
+
+// Asset budgets: CSS <= 20 KB gz, our JS <= 30 KB gz per file
+for (const f of files.filter((x) => /\/_astro\//.test(x))) {
+  const gzs = zlib.gzipSync(fs.readFileSync(f)).length;
+  if (f.endsWith('.css') && gzs > 20 * 1024) err('size', `${path.basename(f)}: CSS ${(gzs / 1024).toFixed(1)} KB gz (max 20)`);
+  if (f.endsWith('.js') && gzs > 30 * 1024) warn(`${path.basename(f)}: JS ${(gzs / 1024).toFixed(1)} KB gz (budget 30, framework chunks excepted)`);
 }
 
 // Constants freshness (120 days)
