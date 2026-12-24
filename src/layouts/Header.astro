@@ -83,10 +83,10 @@ if (ip) strip.push([L('IPOs open', 'खुले आईपीओ'), String(ipoBu
     </form>
     <div class="sbody">
       <ul class="sres" data-search-results hidden></ul>
-      <div class="spop" data-search-popular><p class="sh">{L('Popular', 'लोकप्रिय')}</p><ul>{popular.map(([h, l]) => <li><a href={lp(lang, h)}>{l}</a></li>)}</ul></div>
+      <div class="spop" data-search-popular><p class="sh">{L('Popular searches', 'लोकप्रिय खोज')}</p><ul>{popular.map(([h, l]) => <li><a href={lp(lang, h)}><span class="tx"><b>{l}</b></span><span class="go" aria-hidden="true">→</span></a></li>)}</ul></div>
       <p class="sempty" data-search-empty hidden>{L('Nothing matches that. Try a city, crop, IPO name or calculator.', 'कुछ नहीं मिला। शहर, फसल, आईपीओ का नाम या कैलकुलेटर आज़माएं।')}</p>
     </div>
-    <p class="sfoot"><kbd>↑</kbd><kbd>↓</kbd> {L('to move', 'चुनने के लिए')} <kbd>Enter</kbd> {L('to open', 'खोलने के लिए')}</p>
+    <p class="sfoot"><span><kbd>↑</kbd><kbd>↓</kbd> {L('to move', 'चुनने के लिए')}</span><span><kbd>Enter</kbd> {L('to open', 'खोलने के लिए')}</span><span><kbd>Esc</kbd> {L('to close', 'बंद करने के लिए')}</span></p>
   </dialog>
   <nav class="drawer" id="drawer" aria-label={L('Menu', 'मेन्यू')} hidden>
     <div class="wrap">{groups.map((g) => (

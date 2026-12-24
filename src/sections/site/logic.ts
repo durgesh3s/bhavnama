@@ -80,5 +80,5 @@ export function calcGroup(type: string, explicit?: unknown): CalcGroup {
 
 /** Groups of search rows: lower number = kept first when the index is over budget. */
 export const SEARCH_KIND_PRIORITY: Record<string, number> = {
-  hub: 0, calc: 1, 'ipo-company': 2, state: 3, 'fuel-city': 4, crop: 5, 'crop-state': 6, mandi: 7, other: 8,
+  hub: 0, trust: 0, calc: 1, 'ipo-company': 2, state: 3, 'fuel-city': 4, crop: 5, 'crop-state': 6, mandi: 7, other: 8,
 };

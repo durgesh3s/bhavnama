@@ -36,8 +36,19 @@ const empty = document.querySelector<HTMLElement>('[data-search-empty]');
 type Item = [string, string, string, string]; // title, url, kind, lang
 let index: Item[] | null = null;
 const load = async () => { if (!index) { try { index = await (await fetch('/search-index.json')).json(); } catch { index = []; } } };
-const KIND: Record<string, [string, string]> = { hub: ['Page', 'पेज'], calc: ['Calculator', 'कैलकुलेटर'], trust: ['About', 'जानकारी'], 'ipo-company': ['IPO', 'आईपीओ'], state: ['State', 'राज्य'], crop: ['Crop', 'फसल'], 'crop-state': ['Crop', 'फसल'], mandi: ['Mandi', 'मंडी'], 'fuel-city': ['Fuel price', 'ईंधन भाव'], other: ['Page', 'पेज'] };
-const kindLabel = (k: string, lang?: string) => (KIND[k] ?? KIND.other)[lang === 'hi' ? 1 : 0];
+const KIND: Record<string, [string, string, string]> = {
+  hub: ['Pages', 'पेज', 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16'],
+  calc: ['Calculators', 'कैलकुलेटर', 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M12 12h2M8 16h2M12 16h2'],
+  trust: ['About the site', 'साइट के बारे में', 'M12 8v5M12 16.5h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
+  'ipo-company': ['IPO', 'आईपीओ', 'M4 19V9M10 19V5M16 19v-7M22 19H2M4 6l6-3 6 5 4-3'],
+  state: ['Holidays by state', 'राज्य की छुट्टियां', 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M9 3v4M15 3v4'],
+  crop: ['Crops', 'फसलें', 'M12 21V9M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2-1-2-4 0-6 2 2 2 5 0 6z'],
+  'crop-state': ['Crops', 'फसलें', 'M12 21V9M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2-1-2-4 0-6 2 2 2 5 0 6z'],
+  mandi: ['Mandi', 'मंडी', 'M12 21V9M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2-1-2-4 0-6 2 2 2 5 0 6z'],
+  'fuel-city': ['Fuel prices', 'ईंधन भाव', 'M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-2.5-2.5M7 8h5'],
+};
+KIND.other = KIND.hub;
+const kindOf = (k: string, lang?: string) => { const e = KIND[k] ?? KIND.other; return { label: e[lang === 'hi' ? 1 : 0], icon: e[2] }; };
 const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
 const openSearch = () => { if (!dlg || dlg.open) return; dlg.showModal(); input?.focus(); input?.select(); load(); };
 $$('[data-search-open], [data-search-toggle-alt]').forEach((b) => b.addEventListener('click', openSearch));
@@ -46,24 +57,35 @@ document.addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement; const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
   if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openSearch(); }
 });
+// The input keeps focus; arrow keys move a highlighted row and Enter opens it.
+let active = -1;
+const rows = () => $$<HTMLAnchorElement>('[data-search-results] a, [data-search-popular] a', dlg ?? document).filter((a) => a.offsetParent !== null);
+const setActive = (i: number) => {
+  const r = rows(); r.forEach((a) => a.removeAttribute('aria-selected')); if (!r.length) { active = -1; return; }
+  active = (i + r.length) % r.length; r[active].setAttribute('aria-selected', 'true'); r[active].scrollIntoView({ block: 'nearest' });
+};
 const render = async () => {
   if (!input || !list || !pop || !empty) return;
   await load(); const q = input.value.trim().toLowerCase(); const lang = input.dataset.lang;
-  if (q.length < 2) { list.hidden = true; empty.hidden = true; pop.hidden = false; return; }
+  if (q.length < 2) { list.hidden = true; empty.hidden = true; pop.hidden = false; setActive(-1); return; }
   const terms = q.split(/\s+/);
-  const hits = (index ?? []).filter((it) => it[3] === lang && terms.every((w) => it[0].toLowerCase().includes(w))).slice(0, 12);
+  const hits = (index ?? []).filter((it) => it[3] === lang && terms.every((w) => it[0].toLowerCase().includes(w))).slice(0, 14);
   pop.hidden = true; list.hidden = hits.length === 0; empty.hidden = hits.length > 0;
-  list.innerHTML = hits.map((h) => `<li><a href="${esc(h[1])}"><span class="st">${esc(h[0])}</span><span class="sk">${esc(kindLabel(h[2], lang))}</span></a></li>`).join('');
+  const groups = new Map<string, Item[]>(); hits.forEach((h) => { const k = kindOf(h[2], lang).label; groups.set(k, [...(groups.get(k) ?? []), h]); });
+  list.innerHTML = [...groups.entries()].map(([label, items]) => `<li class="sg"><p class="sh">${esc(label)}</p><ul>${items.map((h) => {
+    const [main, ...rest] = h[0].split(/:\s+/); const sub = rest.join(': ') || h[1];
+    return `<li><a href="${esc(h[1])}"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${kindOf(h[2], lang).icon}"/></svg></span><span class="tx"><b>${esc(main)}</b><small>${esc(sub)}</small></span><span class="go" aria-hidden="true">↵</span></a></li>`;
+  }).join('')}</ul></li>`).join('');
+  setActive(hits.length ? 0 : -1);
 };
 input?.addEventListener('input', render);
-dlg?.addEventListener('close', () => { if (input) input.value = ''; if (list) list.hidden = true; if (empty) empty.hidden = true; if (pop) pop.hidden = false; });
+dlg?.addEventListener('mouseover', (e) => { const a = (e.target as HTMLElement).closest('a'); if (!a) return; const i = rows().indexOf(a as HTMLAnchorElement); if (i >= 0) setActive(i); });
+dlg?.addEventListener('close', () => { if (input) input.value = ''; if (list) list.hidden = true; if (empty) empty.hidden = true; if (pop) pop.hidden = false; active = -1; rows().forEach((a) => a.removeAttribute('aria-selected')); });
 dlg?.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { e.preventDefault(); dlg.close(); return; }
-  const links = $$<HTMLAnchorElement>('a', dlg).filter((a) => a.offsetParent !== null); if (!links.length) return;
-  const cur = links.indexOf(document.activeElement as HTMLAnchorElement);
-  if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(links.length - 1, cur + 1)].focus(); }
-  if (e.key === 'ArrowUp') { e.preventDefault(); if (cur <= 0) input?.focus(); else links[cur - 1].focus(); }
-  if (e.key === 'Enter' && document.activeElement === input) { const f = $$<HTMLAnchorElement>('[data-search-results] a, [data-search-popular] a')[0]; if (f && !list?.hidden) { e.preventDefault(); f.click(); } }
+  if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+  if (e.key === 'Enter') { const r = rows(); const t = r[active] ?? r[0]; if (t) { e.preventDefault(); t.click(); } }
 });
 
 // Colour theme: explicit choice is stored; with no choice the system setting applies

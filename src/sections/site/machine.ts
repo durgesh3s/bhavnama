@@ -46,9 +46,9 @@ export function sitemapIndexXml(): string {
 export type SearchRow = [string, string, string, string];
 /** Kind label for a search row. Hubs are one path segment deep; everything else uses its type family. */
 export function searchKind(e: PageEntry): string {
-  if (depth(e.url) <= 1 && e.type !== 'home') return 'hub';
   if (e.type.startsWith('calc-')) return 'calc';
   if (e.type.startsWith('trust-')) return 'trust';
+  if (depth(e.url) <= 1 && e.type !== 'home') return 'hub';
   if (/ipo-company|ipo-detail/.test(e.type)) return 'ipo-company';
   if (/state/.test(e.type)) return 'state';
   if (/crop-state/.test(e.type)) return 'crop-state';
