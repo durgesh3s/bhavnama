@@ -6,5 +6,5 @@
   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
   "source_name": "SEBI (ICDR) Regulations, non-institutional sub-categories (secondary reading)",
   "checked_on": "2026-12-24",
-  "note": "UNVERIFIED: sNII runs up to Rs 10 lakh (inclusive). Consistent across secondary sources; official clause not parsed here."
+  "note": "Cross-checked 24 Dec 2026: sNII is bids above Rs 2 lakh up to Rs 10 lakh in a mainboard IPO (Chittorgarh). ICDR clause not machine-readable here."
 }

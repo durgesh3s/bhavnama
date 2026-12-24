@@ -1,9 +1,3 @@
-SEO lint: 3871 entries (3864 indexable), 3871 built pages, 4000 files, 0 errors, 7 warnings
+SEO lint: 3871 entries (3864 indexable), 3871 built pages, 4000 files, 0 errors, 1 warnings
 
-WARN  constant gold_import_duty_pct is flagged unverified
-WARN  constant msp_table is flagged unverified
-WARN  constant sebi_bhni_min_inr is flagged unverified
-WARN  constant sebi_retail_max_inr is flagged unverified
-WARN  constant sebi_shni_max_inr is flagged unverified
-WARN  constant sebi_shni_min_inr is flagged unverified
-WARN  constant silver_import_duty_pct is flagged unverified
+WARN  constant gst_making_pct has no value
