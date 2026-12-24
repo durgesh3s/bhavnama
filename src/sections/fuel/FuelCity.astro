@@ -40,7 +40,7 @@ const calcLinks = [{ text: m.calcLink.text, href: m.calcLink.href }, { text: m.h
 const related = [...m.related, ...calcLinks];
 ---
 <Base entry={entry} faqs={m.faqs}>
-  <div class="page-head"><h1>{m.h1}</h1></div>
+  <div class="page-head" slot="head"><h1>{m.h1}</h1></div>
   <AnswerBox label={m.label} value={`₹${m.value}`} unit={m.unit} date={m.date ?? m.dateMissing} goodWhen="down" note={m.note ?? undefined} lang={lang} />
   <AdSlot slot={1} />
   <h2>{H.main}</h2>

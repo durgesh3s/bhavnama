@@ -28,7 +28,7 @@ const steps = [
 ] as const;
 ---
 <Base entry={entry} faqs={pr.faqs}>
-  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.lede}</p></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{pr.lede}</p></div>
   <section class="answer" aria-label={L('Status today', 'आज की स्थिति')}>
     <div class="lbl">{L('Status today', 'आज की स्थिति')}</div>
     <div class="big"><span class="val" style="font-size:clamp(1.5rem,7vw,2.2rem)" data-ipo-status data-open={v.open ?? ''} data-close={v.close ?? ''} data-listing={v.listing ?? ''} data-listed-price={v.listingPrice != null ? '1' : '0'} data-labels={JSON.stringify(labels)}>{labels[v.status]}</span></div>

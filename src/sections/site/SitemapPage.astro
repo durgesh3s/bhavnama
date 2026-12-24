@@ -20,7 +20,7 @@ groups.sort((a, b) => rank(a) - rank(b));
 const label = (g: string) => (LABEL[g] ? (hi ? LABEL[g].hi : LABEL[g].en) : g);
 ---
 <Base entry={entry}>
-  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
   {groups.map((g) => (
     <section aria-labelledby={`s-${g}`}>
       <h2 id={`s-${g}`}>{label(g)}</h2>

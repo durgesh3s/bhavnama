@@ -31,7 +31,7 @@ const related = [
 ];
 ---
 <Base entry={entry} faqs={pr.faqs}>
-  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
   <AdSlot slot={1} />
   <p class="muted small">{L('Counts: open · upcoming · awaiting listing · listed', 'गिनती: खुले · आने वाले · लिस्टिंग बाकी · लिस्टेड')}</p>
   <div class="ipo-hub" data-ipo-hub data-initial-tab={initial} data-labels={JSON.stringify(labels)}>

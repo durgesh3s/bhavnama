@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../seo/types';
+import { inr, fmtDate } from '../lib/format';
+interface Pt { d: string; v: number; approx?: boolean }
+interface Props { points: Pt[]; title: string; unit?: string; dec?: 0 | 2; lang: Lang; note?: string; id?: string }
+const { points, title, unit = '', dec = 0, lang, note, id = 'c' } = Astro.props;
+const hi = lang === 'hi';
+const pts = points.filter((p) => isFinite(p.v));
+const ok = pts.length >= 2;
+const W = 640, H = 270, L = 62, R = 14, T = 14, B = 30;
+const vals = pts.map((p) => p.v);
+let lo = Math.min(...vals), hi_ = Math.max(...vals);
+const pad = (hi_ - lo || hi_ * 0.02 || 1) * 0.12; lo -= pad; hi_ += pad;
+const x = (i: number) => L + (i * (W - L - R)) / Math.max(1, pts.length - 1);
+const y = (v: number) => T + (1 - (v - lo) / (hi_ - lo)) * (H - T - B);
+const seg = (a: number, b: number) => pts.slice(a, b + 1).map((p, k) => (k ? 'L' : 'M') + x(a + k).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(' ');
+const firstReal = pts.findIndex((p) => !p.approx);
+const split = firstReal <= 0 ? (pts[0]?.approx ? pts.length - 1 : 0) : firstReal;
+const dashed = split > 0 ? seg(0, split) : '';
+const solid = seg(Math.max(0, split > 0 ? split : 0), pts.length - 1);
+const area = `${seg(0, pts.length - 1)} L${x(pts.length - 1).toFixed(1)} ${H - B} L${x(0).toFixed(1)} ${H - B} Z`;
+const grid = [0, 1, 2, 3].map((k) => lo + ((hi_ - lo) * k) / 3);
+const xi = [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
+const first = pts[0], last = pts[pts.length - 1];
+const chg = ok ? ((last.v - first.v) / first.v) * 100 : 0;
+const mx = ok ? Math.max(...vals) : 0, mn = ok ? Math.min(...vals) : 0;
+const days = ok ? pts.length : 0;
+const data = JSON.stringify(pts.map((p) => [p.d, +p.v.toFixed(2), p.approx ? 1 : 0]));
+const sum = ok ? `${title}. ${fmtDate(first.d, lang)}: ${inr(first.v, dec)}${unit}. ${fmtDate(last.d, lang)}: ${inr(last.v, dec)}${unit}. ${hi ? 'सबसे ऊंचा' : 'High'} ${inr(mx, dec)}, ${hi ? 'सबसे नीचा' : 'low'} ${inr(mn, dec)}.` : title;
+---
+{ok && (
+  <figure class="chart" data-chart data-pts={data} data-dec={dec} data-unit={unit} data-lang={lang}>
+    <figcaption class="chart-head"><span class="chart-title">{title}</span><span class={`chart-chg ${chg > 0 ? 'up' : chg < 0 ? 'dn' : ''}`}>{chg > 0 ? '▲ ' : chg < 0 ? '▼ ' : ''}{Math.abs(chg).toFixed(1)}% · {days} {hi ? 'दिन' : 'days'}</span></figcaption>
+    <div class="chart-box">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={sum} preserveAspectRatio="xMidYMid meet">
+        {grid.map((g) => <g><line class="gl" x1={L} x2={W - R} y1={y(g)} y2={y(g)} /><text class="gt" x={L - 8} y={y(g) + 4} text-anchor="end">{inr(g, 0)}</text></g>)}
+        {xi.map((i, k) => <text class="gt" x={x(i)} y={H - 8} text-anchor={k === 0 ? 'start' : k === 2 ? 'end' : 'middle'}>{fmtDate(pts[i].d, lang)}</text>)}
+        <path class="ar" d={area} />
+        {dashed && <path class="ln dash" d={dashed} />}
+        <path class="ln" d={solid} />
+        <line class="cursor" x1="0" x2="0" y1={T} y2={H - B} hidden />
+        <circle class="dot" cx={x(pts.length - 1)} cy={y(last.v)} r="3.2" />
+        <circle class="hdot" r="3.6" hidden />
+      </svg>
+      <div class="chart-tip" role="status" hidden></div>
+    </div>
+    <div class="chart-stats"><span>{hi ? 'सबसे ऊंचा' : 'High'} <b class="num">{inr(mx, dec)}</b></span><span>{hi ? 'सबसे नीचा' : 'Low'} <b class="num">{inr(mn, dec)}</b></span><span>{hi ? 'अब' : 'Latest'} <b class="num">{inr(last.v, dec)}</b></span></div>
+    {note && <p class="chart-note">{note}</p>}
+  </figure>
+)}

@@ -24,7 +24,7 @@ const lang = entry.lang;
 const e2 = { ...entry, jsonld: [...(entry.jsonld ?? []), webAppLd(entry)] };
 ---
 <Base entry={e2} faqs={faqs}>
-  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{intro}</p></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{intro}</p></div>
   <CalculatorShell title={entry.h1}><slot /></CalculatorShell>
   <AdSlot slot={2} />
   <div class="prose">

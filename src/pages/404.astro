@@ -14,7 +14,7 @@ const allHubs: [string, string][] = [['Petrol price', U.fuelHub('petrol')], ['Di
 const hubs = allHubs.filter(([, h]) => hasPage(h));
 ---
 <Base entry={entry}>
-  <div class="page-head"><h1>Page not found</h1><p class="lede">The link may be old, or the page may have moved. Pick a section below to find today's prices and dates.</p></div>
+  <div class="page-head" slot="head"><h1>Page not found</h1><p class="lede">The link may be old, or the page may have moved. Pick a section below to find today's prices and dates.</p></div>
   <ul class="hubs" style="list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))">
     {hubs.map(([label, href]) => <li><a class="related" href={href} style="display:block;min-height:48px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);font-weight:600">{label}</a></li>)}
   </ul>

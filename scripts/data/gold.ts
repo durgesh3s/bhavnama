@@ -25,7 +25,7 @@ async function main() {
   fs.writeFileSync(path.join(hdir, `${date}.json`), JSON.stringify(snap));
   const files = fs.readdirSync(hdir).filter((f) => f.endsWith('.json')).sort();
   const history = files.map((f) => JSON.parse(fs.readFileSync(path.join(hdir, f), 'utf8'))).slice(-400);
-  const prev = history.filter((h) => h.date < date).pop();
+  const prev = history.filter((h) => !h.approx && h.date < date).pop();
   const latest = {
     updated_at: now.toISOString().replace('Z', '+00:00'), date, source: 'gold-api.com (spot) and Frankfurter / ECB (USDINR)',
     xau_usd: xau.price, xag_usd: xag.price, usd_inr: usdInr, usd_inr_date: fx.date,

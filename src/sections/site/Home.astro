@@ -5,11 +5,13 @@ import ShareBar from '../../components/ShareBar.astro';
 import FollowBar from '../../components/FollowBar.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
 import Videos from '../../components/Videos.astro';
+import LineChart from '../../components/LineChart.astro';
+import Tabs from '../../components/Tabs.astro';
 import ChangeBadge from '../../components/ChangeBadge.astro';
 import type { PageEntry, Lang } from '../../seo/types';
 import { U } from '../../lib/links';
 import { inr, fmtDate, fmtWeekday, fmtDateTimeIST, change, todayIST } from '../../lib/format';
-import { gold, fuel, ipoFile, bankHolidays, mandi, placeBySlug } from '../../lib/data';
+import { gold, fuel, ipoFile, bankHolidays, mandi, placeBySlug, goldHistory } from '../../lib/data';
 import { lp } from '../../lib/i18n';
 import { absUrl } from '../../config';
 import { getAllEntries, hasPage } from '../../seo/registry';
@@ -25,6 +27,9 @@ const today = todayIST();
 // ---- data (each loader may fail; the page then shows a dash) ----
 const f = safe('fuel', () => fuel());
 const g = safe('gold', () => gold());
+const gh = safe('goldh', () => goldHistory()) ?? [];
+const series = (k: 'gold24_per_g' | 'silver_per_g') => gh.slice(-60).map((h: any) => ({ d: h.date, v: h[k], approx: !!h.approx }));
+const anyApprox = gh.some((h: any) => h.approx);
 const ipo = safe('ipo', () => ipoFile());
 const bh = safe('bank-holidays', () => bankHolidays());
 const m = safe('mandi', () => mandi());
@@ -155,6 +160,16 @@ const dateLong = fmtDate(today, lang, false);
       <p class="desk-foot"><span>{hi ? 'स्रोत और तरीका' : 'Sources and method'}</span><a href={`${link('/data-sources/')}`}>{hi ? 'तरीका देखें' : 'Methodology'}</a></p>
     </div>
   </section>
+
+  {gh.length >= 2 && (
+    <section class="explorer" aria-labelledby="exp-h">
+      <div class="sec-head"><div><p class="eyebrow">{hi ? 'भाव का रुझान' : 'Rate explorer'}</p><h2 id="exp-h">{hi ? 'पिछले 60 दिनों की चाल' : 'The last 60 days, day by day'}</h2></div></div>
+      <Tabs id="home-exp" labels={[hi ? 'सोना 24K' : 'Gold 24K', hi ? 'चांदी' : 'Silver']}>
+        <LineChart slot="tab-0" points={series('gold24_per_g')} title={hi ? 'सोना 24K, संकेतात्मक भाव प्रति ग्राम' : 'Gold 24K, indicative rate per gram'} dec={2} lang={lang} note={anyApprox ? (hi ? 'बिंदीदार हिस्सा अनुमान है (फ्यूचर्स भाव को आज के स्पॉट पर ढालकर)। हमारे अपने रोज़ के आंकड़े 24 दिसंबर 2026 से हैं।' : 'The dashed part is an approximation (futures prices scaled to today\'s spot). Our own daily readings start on 24 Dec 2026.') : undefined} />
+        <LineChart slot="tab-1" points={series('silver_per_g')} title={hi ? 'चांदी, संकेतात्मक भाव प्रति ग्राम' : 'Silver, indicative rate per gram'} dec={2} lang={lang} note={anyApprox ? (hi ? 'बिंदीदार हिस्सा अनुमान है।' : 'The dashed part is an approximation.') : undefined} />
+      </Tabs>
+    </section>
+  )}
 
   <section class="tables" aria-labelledby="tbl-h">
     <div class="sec-head"><div><p class="eyebrow">{hi ? 'शहर और इश्यू' : 'City and issue tables'}</p><h2 id="tbl-h">{hi ? 'मेट्रो शहरों के ईंधन भाव और आईपीओ कैलेंडर' : 'Metro fuel prices and the IPO calendar'}</h2></div></div>

@@ -13,6 +13,9 @@ import { FUEL_KEYS } from './data';
 import { hubModel } from './model';
 import { FUEL, CALC } from './meta';
 import { lp } from '../../lib/i18n';
+import HBars from '../../components/HBars.astro';
+import { fuel as fuelData, placeBySlug } from '../../lib/data';
+import { inr } from '../../lib/format';
 
 const { entry } = Astro.props as { entry: PageEntry };
 const f = entry.props.fuel as FuelKey;
@@ -28,11 +31,21 @@ const related = [
 ];
 const fuelName = en ? FUEL[f].en : FUEL[f].hi;
 const colsEn = m.cols;
+const field = ({ petrol: 'petrol', diesel: 'diesel', cng: 'cng', lpg: 'lpg_domestic_14_2kg' } as Record<string, string>)[f];
+const ranked = (fuelData().cities as any[]).filter((c) => c[field] != null).map((c) => ({ label: placeBySlug(c.slug)?.[en ? 'name' : 'name_hi'] ?? c.name ?? c.slug, value: c[field] as number, text: inr(c[field], 2), href: lp(lang, `/${f}-price/${c.slug}/`) })).sort((a, b) => b.value - a.value);
+const barMax = ranked.length ? ranked[0].value : 1;
+const hi8 = ranked.slice(0, 8), lo8 = ranked.slice(-8).reverse();
 ---
 <Base entry={entry} faqs={m.faqs}>
-  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1></div>
   <AnswerBox label={m.answer.label} value={`₹${m.answer.value}`} unit={m.answer.unit} date={m.checked} goodWhen="down" note={m.answer.note} lang={lang} />
   <AdSlot slot={1} />
+  {ranked.length >= 16 && (
+    <div class="bars2">
+      <section class="chart"><div class="chart-head"><span class="chart-title">{en ? 'Highest prices' : 'सबसे महंगे शहर'}</span></div><HBars items={hi8} max={barMax} /></section>
+      <section class="chart"><div class="chart-head"><span class="chart-title">{en ? 'Lowest prices' : 'सबसे सस्ते शहर'}</span></div><HBars items={lo8} max={barMax} /></section>
+    </div>
+  )}
   <h2>{H.cities}</h2>
   <FilterInput target="#fuel-cities" label={H.filter} lang={lang} />
   <RateTable id="fuel-cities" caption={`${fuelName}: ${H.cities}`} cols={colsEn} rows={m.rows} rowHeader="city" scroll />

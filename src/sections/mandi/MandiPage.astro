@@ -20,7 +20,7 @@ const ind = L[lang].indicative;
 const linkRows = c.linkList;
 ---
 <Base entry={entry} faqs={c.faqs}>
-  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1></div>
   <AnswerBox label={c.answer.label} value={c.answer.value} unit={c.answer.unit} date={c.answer.date} change={c.answer.change ?? null} note={c.answer.note} extra={c.answer.extra} lang={lang} changeDec={0} />
   <AdSlot slot={1} />
   {c.tables.map((t, i) => (

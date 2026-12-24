@@ -54,5 +54,47 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:BSE_-_Bombay_Stock_Exchange_Building.jpg"
+  },
+  {
+    "slug": "gold",
+    "file_1200": "/img/photos/gold-1200.webp",
+    "file_600": "/img/photos/gold-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Kundan necklace of gold set with stones and pearls, from India",
+    "alt_hi": "भारत का सोने का कुंदन हार, जिसमें रत्न और मोती जड़े हैं",
+    "title": "File:British Museum The Islamic world Necklace Kundan India 21022019 7703.jpg",
+    "author": "Vassil",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:British_Museum_The_Islamic_world_Necklace_Kundan_India_21022019_7703.jpg"
+  },
+  {
+    "slug": "silver",
+    "file_1200": "/img/photos/silver-1200.webp",
+    "file_600": "/img/photos/silver-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Both sides of a British India one rupee silver coin dated 1918",
+    "alt_hi": "1918 के ब्रिटिश भारत के एक रुपये के चांदी के सिक्के के दोनों पहलू",
+    "title": "File:1 Indian rupee (1918).jpg",
+    "author": "AKS.9955",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1_Indian_rupee_(1918).jpg"
+  },
+  {
+    "slug": "holidays",
+    "file_1200": "/img/photos/holidays-1200.webp",
+    "file_600": "/img/photos/holidays-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Reserve Bank of India regional office building in Bhubaneswar",
+    "alt_hi": "भुवनेश्वर में भारतीय रिज़र्व बैंक के क्षेत्रीय कार्यालय की इमारत",
+    "title": "File:RBI Bhubaneswar.jpg",
+    "author": "Subhrasingh",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:RBI_Bhubaneswar.jpg"
   }
 ]

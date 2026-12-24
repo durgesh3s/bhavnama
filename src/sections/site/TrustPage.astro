@@ -11,11 +11,11 @@ const doc = TRUST[slug][lang];
 const hi = lang === 'hi';
 ---
 <Base entry={entry}>
-  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1></div>
   <article class="prose trust">
     {doc.sections.map((s) => (
       <section id={s.id}>
-        <h2>{s.h}</h2>
+        <h2>{fill(s.h, lang)}</h2>
         {s.p.map((p) => <p>{fill(p, lang)}</p>)}
         {s.ul && <ul>{s.ul.map((li) => <li>{fill(li, lang)}</li>)}</ul>}
       </section>

@@ -21,7 +21,7 @@ const linksBack = [{ text: L('Current rate', 'आज का भाव'), href: h
 const prose = p.metal === 'gold' ? (hi ? 'सोना' : 'gold') : (hi ? 'चांदी' : 'silver');
 ---
 <Base entry={entry} faqs={p.faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{p.lede}</p>
   </div>

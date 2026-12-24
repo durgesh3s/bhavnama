@@ -26,7 +26,7 @@ export const GoldSchema = z.object({
   previous: z.object({ date: iso, gold24_per_g: z.number(), silver_per_g: z.number() }).nullable(),
   fixture: z.boolean().optional(),
 });
-export const GoldHistorySchema = z.array(z.object({ date: iso, gold24_per_g: z.number(), silver_per_g: z.number(), xau_usd: z.number(), xag_usd: z.number(), usd_inr: z.number() }));
+export const GoldHistorySchema = z.array(z.object({ date: iso, gold24_per_g: z.number(), silver_per_g: z.number(), xau_usd: z.number(), xag_usd: z.number(), usd_inr: z.number(), approx: z.boolean().optional() }));
 
 export const MandiSchema = z.object({
   source: z.string(), source_url: z.string(), unit: z.string(), fixture: z.boolean(), date: iso, updated_at: z.string(),

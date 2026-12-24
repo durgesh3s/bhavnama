@@ -22,7 +22,7 @@ const related = [
 const regRows = regs.map((g: any) => ({ reg: g.name, link: g.url ? { text: L('Allotment page', 'अलॉटमेंट पेज'), href: g.url } : L('Link not confirmed', 'लिंक पक्का नहीं'), checked: g.checked ? fmtDate(g.checked, lang) : '—' }));
 ---
 <Base entry={entry} faqs={pr.faqs}>
-  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{pr.intro[0]}</p></div>
   <AdSlot slot={1} />
   <p>{pr.intro[1]}</p>
   <section><h2>{L('IPOs in the allotment window', 'अलॉटमेंट की खिड़की में IPO')}</h2>

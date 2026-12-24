@@ -29,7 +29,7 @@ const next = mo === 12 ? 1 : mo + 1;
 const big = [['maharashtra', 'Maharashtra', 'महाराष्ट्र'], ['delhi', 'Delhi', 'दिल्ली'], ['uttar-pradesh', 'Uttar Pradesh', 'उत्तर प्रदेश'], ['karnataka', 'Karnataka', 'कर्नाटक'], ['tamil-nadu', 'Tamil Nadu', 'तमिलनाडु'], ['west-bengal', 'West Bengal', 'पश्चिम बंगाल']];
 ---
 <Base entry={entry} faqs={faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{l(lang, `${MONTHS_EN[idx]} 2027 has ${weekly.length} weekly closures plus the listed dates below. Check regional dates with your branch.`, `${MONTHS_HI[idx]} 2027 में ${weekly.length} साप्ताहिक बंदी और नीचे की सूचीबद्ध तारीखें हैं। क्षेत्रीय तारीखें शाखा से पूछें।`)}</p>
   </div>

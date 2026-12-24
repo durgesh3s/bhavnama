@@ -32,7 +32,7 @@ const lw = longWeekends(m.holidays, '2027-01-01', '2027-12-31');
 void slugs;
 ---
 <Base entry={entry} faqs={faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{l(lang, 'Banks close on Sundays and the 2nd and 4th Saturday. Listed national holidays close every bank. Pick a month or a state below.', 'बैंक रविवार और दूसरे-चौथे शनिवार को बंद रहते हैं। सूचीबद्ध राष्ट्रीय छुट्टियां हर बैंक में बंद होती हैं। नीचे महीना या राज्य चुनें।')}</p>
   </div>

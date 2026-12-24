@@ -39,7 +39,7 @@ const gcal = `https://calendar.google.com/calendar/render?cid=${encodeURICompone
 const dec = restOf2026(slug);
 ---
 <Base entry={entry} faqs={faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{l(lang, `Bank holidays for ${s.name} in 2027, with today's status, the full year list and a calendar file.`, `${s.name_hi} के बैंकों की 2027 छुट्टियां, आज की स्थिति, पूरे साल की सूची और कैलेंडर फ़ाइल।`)}</p>
   </div>

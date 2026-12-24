@@ -11,6 +11,7 @@ const PH: Record<string, string> = { 'fuel-hub': 'fuel', 'gold-rate': 'gold', 'i
 const VID: Record<string, string[]> = { 'fuel-hub': ['fuel'], 'gold-rate': ['gold'], 'ipo-hub': ['ipo'], 'mandi-hub': ['mandi'], 'holidays-hub': ['holidays'] };
 interface Props { entry: PageEntry; faqs?: FaqItem[]; showPreviewBanner?: boolean; og?: string }
 const { entry, faqs, showPreviewBanner = false, og } = Astro.props;
+const hasHead = Astro.slots.has('head');
 const phSlug = entry.type === 'gold-rate' && entry.url.includes('silver') ? 'silver' : PH[entry.type];
 ---
 <!doctype html>
@@ -18,12 +19,15 @@ const phSlug = entry.type === 'gold-rate' && entry.url.includes('silver') ? 'sil
   <head><Head entry={entry} faqs={faqs} og={og} /></head>
   <body>
     <Header entry={entry} />
-    <main id="main" class="wrap" tabindex="-1">
-      <Breadcrumbs crumbs={entry.crumbs} />
-      {phSlug && <Photo slug={phSlug} lang={entry.lang} eager />}
-      <PreviewBanner lang={entry.lang} show={showPreviewBanner} />
-      <slot />
-      {VID[entry.type] && <Videos topics={VID[entry.type]} lang={entry.lang} />}
+    <main id="main" tabindex="-1">
+      {hasHead && <div class="band"><div class="wrap"><Breadcrumbs crumbs={entry.crumbs} /><slot name="head" /></div></div>}
+      <div class={`wrap body${entry.type === 'home' ? ' home' : ''}`}>
+        {!hasHead && <Breadcrumbs crumbs={entry.crumbs} />}
+        {phSlug && <Photo slug={phSlug} lang={entry.lang} eager />}
+        <PreviewBanner lang={entry.lang} show={showPreviewBanner} />
+        <slot />
+        {VID[entry.type] && <Videos topics={VID[entry.type]} lang={entry.lang} />}
+      </div>
     </main>
     <Footer lang={entry.lang} />
   </body>

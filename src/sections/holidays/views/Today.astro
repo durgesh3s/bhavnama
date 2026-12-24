@@ -23,7 +23,7 @@ const paras = todayProse(lang);
 const rows = allStates().map((s) => ({ ...s, st: todayStatus(s.slug) }));
 ---
 <Base entry={entry} faqs={faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{l(lang, 'Pick a state to see its answer. Sundays and the 2nd and 4th Saturday are closed everywhere.', 'राज्य चुनें और जवाब देखें। रविवार और दूसरा/चौथा शनिवार हर जगह बंद रहते हैं।')}</p>
   </div>

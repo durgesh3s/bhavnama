@@ -21,7 +21,9 @@ const image = absUrl(og ?? (entry.props.og as string | undefined) ?? '/og/defaul
 {en && hi && <><link rel="alternate" hreflang="en-IN" href={en} /><link rel="alternate" hreflang="hi-IN" href={hi} /><link rel="alternate" hreflang="x-default" href={en} /></>}
 <meta property="og:type" content="website" /><meta property="og:site_name" content={SITE_NAME} /><meta property="og:title" content={entry.title} /><meta property="og:description" content={entry.description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={image} /><meta property="og:locale" content={entry.lang === 'hi' ? 'hi_IN' : 'en_IN'} />
 <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={entry.title} /><meta name="twitter:description" content={entry.description} /><meta name="twitter:image" content={image} />
-<meta name="theme-color" content="#14342b" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#005c55" />
+<script is:inline>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/red-hat-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="manifest" href="/manifest.webmanifest" />

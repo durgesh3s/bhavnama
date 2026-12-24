@@ -18,7 +18,7 @@ const L = hi
   : { inputs: "Today's inputs (indicative)", xau: 'Gold spot price (USD per oz)', xag: 'Silver spot price (USD per oz)', fx: 'Dollar to rupee rate', fxDate: 'Rate date', dG: 'Import duty on gold', dS: 'Import duty on silver', gst: 'GST (shown separately)', g24: '24K per gram (before GST)', g10: '24K per 10 g (before GST)', none: "Today's inputs are not available", cTitle: 'Constants: rules and dates checked', cKey: 'Name', cVal: 'Value', cSrc: 'Source', cDate: 'Checked on', cNote: 'Note', src: 'Source link', unv: 'UNVERIFIED' };
 ---
 <Base entry={entry}>
-  <div class="page-head"><h1>{entry.h1}</h1></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1></div>
   <article class="prose trust">
     {doc.sections.map((s) => (
       <section id={s.id}>

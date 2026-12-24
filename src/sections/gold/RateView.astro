@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import AnswerBox from '../../components/AnswerBox.astro';
 import RateTable from '../../components/RateTable.astro';
-import Sparkline from '../../components/Sparkline.astro';
+import LineChart from '../../components/LineChart.astro';
+import { goldHistory } from '../../lib/data';
 import FAQ from '../../components/FAQ.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import SourceNote from '../../components/SourceNote.astro';
@@ -36,10 +37,12 @@ const gstLine = metal === 'gold'
 const altHref = entry.alternate ?? '/';
 const calcHtml = (p.calcLinks ?? []).map((l: any) => ({ text: l.text, href: l.href }));
 const tenSpark = p.spark ?? [];
+const hist = (goldHistory() ?? []).slice(-60).map((h: any) => ({ d: h.date, v: metal === 'gold' ? h.gold24_per_g : h.silver_per_g * (metal === 'silver' ? 1 : 1), approx: !!h.approx }));
+const hasApprox = hist.some((h: any) => h.approx);
 const sparkLabel = metal === 'gold' ? L('24K indicative rate per gram, last 30 days', '24K संकेतात्मक भाव प्रति ग्राम, पिछले 30 दिन') : L('Indicative silver rate per gram, last 30 days', 'संकेतात्मक चांदी भाव प्रति ग्राम, पिछले 30 दिन');
 ---
 <Base entry={entry} faqs={p.faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{p.lede ?? entry.description}</p>
   </div>
@@ -64,13 +67,14 @@ const sparkLabel = metal === 'gold' ? L('24K indicative rate per gram, last 30 d
   {p.missing && <p>{L('The indicative rate is not available right now. This page will show it again once the data is updated.', 'संकेतात्मक भाव अभी उपलब्ध नहीं है। डेटा अपडेट होते ही यह यहां दिखेगा।')}</p>}
   {!p.missing && (
     <>
+      <h2>{L('Trend', 'रुझान')}</h2>
+      {hist.length >= 2 ? <LineChart points={hist} title={sparkLabel.replace(/30 days|30 दिन/, hi ? '60 दिन' : '60 days')} unit={L(' per gram', ' प्रति ग्राम')} dec={2} lang={lang} note={hasApprox ? L('The dashed part is an approximation built from futures prices scaled to today\'s spot rate. Daily readings recorded by this site start on 24 Dec 2026.', 'बिंदीदार हिस्सा फ्यूचर्स भाव से बना अनुमान है, जिसे आज के स्पॉट भाव के हिसाब से ढाला गया है। इस साइट के अपने रोज़ के आंकड़े 24 दिसंबर 2026 से शुरू होते हैं।') : undefined} /> : <p class="small muted">{L('The chart appears once we have two or more days of readings.', 'चार्ट तब दिखेगा जब दो या अधिक दिनों के आंकड़े होंगे।')}</p>}
       <p><a href={hi ? '/hi/data-sources/#gold' : '/data-sources/#gold'}>{L('How this indicative rate is worked out', 'यह संकेतात्मक भाव कैसे निकलता है')}</a> · <a href={altHref}>{hi ? 'English' : 'हिन्दी'}</a></p>
       <h2>{L(metal === 'gold' ? 'Gold rate table by weight and karat' : 'Silver rate table by weight', metal === 'gold' ? 'वज़न और कैरेट के हिसाब से सोने का भाव' : 'वज़न के हिसाब से चांदी का भाव')}</h2>
       <p class="small muted">{L('Indicative figures before GST. Shown for 24K, 22K, 18K and 14K.', 'संकेतात्मक आंकड़े GST से पहले के हैं। 24K, 22K, 18K और 14K के लिए।')}</p>
       <RateTable caption={L(metal === 'gold' ? 'Indicative gold rate by weight and karat' : 'Indicative silver rate by weight', metal === 'gold' ? 'वज़न और कैरेट के अनुसार संकेतात्मक सोने का भाव' : 'वज़न के अनुसार संकेतात्मक चांदी का भाव')} cols={cols} rows={rows} rowHeader="w" />
       <p class="small">{gstLine}</p>
-      <h2>{L('Trend', 'रुझान')}</h2>
-      {tenSpark.length >= 2 ? <Sparkline values={tenSpark} label={sparkLabel} /> : <p class="small muted">{L('The chart appears once we have two or more days of readings.', 'चार्ट तब दिखेगा जब दो या ज़्यादा दिनों के भाव दर्ज हों।')}</p>}
+
       {tenRows.length >= 2 ? (
         <>
           <h2>{L('Last 10 days', 'पिछले 10 दिन')}</h2>

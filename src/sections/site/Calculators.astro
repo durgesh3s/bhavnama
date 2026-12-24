@@ -23,7 +23,7 @@ const liveByGroup = (g: CalcGroup) => live.filter((e) => calcGroup(e.type, (e.pr
 const groups = [...CALC_GROUPS, 'other'] as CalcGroup[];
 ---
 <Base entry={entry}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{hi ? 'सोना, ईंधन, आईपीओ, मंडी और बैंक दिनों के लिए छोटे कैलकुलेटर। ये ब्राउज़र में चलते हैं, इनपुट बदलते ही नतीजा बदलता है।' : 'Small calculators for gold, fuel, IPO, mandi and bank days. They run in your browser, and the result changes as you type.'}</p>
   </div>

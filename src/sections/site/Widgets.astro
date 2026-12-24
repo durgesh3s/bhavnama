@@ -14,7 +14,7 @@ const goldCode = `<iframe src="${goldUrl}" width="300" height="200" style="borde
 const cityCode = (c: string) => `<iframe src="${absUrl(`/embed/petrol-price/${c}/`)}" width="300" height="190" style="border:0;max-width:100%" title="Petrol price, ${names.get(c) ?? c}, ${SITE_NAME}" loading="lazy"></iframe>`;
 ---
 <Base entry={entry}>
-  <div class="page-head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
 
   <section aria-labelledby="gw">
     <h2 id="gw">{hi ? 'सोना भाव विजेट (संकेतात्मक)' : 'Gold rate widget (indicative)'}</h2>

@@ -51,6 +51,7 @@ export function cleanHistory(h: HistPoint[]): HistPoint[] {
   for (const p of h) {
     if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) continue;
     if (!isFinite(p.gold24_per_g) || !isFinite(p.silver_per_g)) continue;
+    if ((p as any).approx) continue; // backfilled days feed the chart only, never tables or month pages
     byDate.set(p.date, p);
   }
   return [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));

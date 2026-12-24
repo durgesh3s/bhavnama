@@ -31,7 +31,7 @@ const exchanges = m.exchanges.map((ex) => {
 });
 ---
 <Base entry={entry} faqs={faqs}>
-  <div class="page-head">
+  <div class="page-head" slot="head">
     <h1>{entry.h1}</h1>
     <p class="lede">{l(lang, 'NSE and BSE trading holidays, with today\'s answer for each exchange.', 'NSE और BSE की ट्रेडिंग छुट्टियां, हर एक्सचेंज के लिए आज का जवाब।')}</p>
   </div>

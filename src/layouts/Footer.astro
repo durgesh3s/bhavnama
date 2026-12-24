@@ -5,19 +5,31 @@ import { SITE_NAME, SITE_NAME_HI } from '../config';
 import { hasPage } from '../seo/registry';
 import Logo from '../components/Logo.astro';
 const { lang = 'en' } = Astro.props as { lang?: Lang };
+const hi = lang === 'hi';
+const L = (en: string, h: string) => (hi ? h : en);
+const name = hi ? SITE_NAME_HI : SITE_NAME;
 const cols: [string, [string, string][]][] = [
-  [t(lang, 'fuel'), [['/petrol-price/', t(lang, 'petrol')], ['/diesel-price/', t(lang, 'diesel')], ['/cng-price/', t(lang, 'cng')], ['/lpg-price/', t(lang, 'lpg')]]],
-  [t(lang, 'gold') + ' / ' + t(lang, 'silver'), [['/gold-rate/', t(lang, 'gold')], ['/silver-rate/', t(lang, 'silver')], ['/gold-price-calculator/', lang === 'hi' ? 'सोने का कैलकुलेटर' : 'Gold calculator']]],
-  [t(lang, 'ipo'), [['/ipo/', t(lang, 'ipo')], ['/ipo/allotment-status/', lang === 'hi' ? 'अलॉटमेंट स्टेटस' : 'Allotment status'], ['/ipo/why-no-gmp/', lang === 'hi' ? 'आईपीओ कवरेज नीति' : 'How we cover IPOs']]],
-  [t(lang, 'mandi'), [['/mandi-bhav/', lang === 'hi' ? 'मंडी भाव' : 'Mandi bhav'], ['/msp/', 'MSP']]],
-  [t(lang, 'holidays'), [['/bank-holidays/', lang === 'hi' ? 'बैंक छुट्टियां' : 'Bank holidays'], ['/stock-market-holidays/', lang === 'hi' ? 'शेयर बाज़ार छुट्टियां' : 'Stock market holidays'], ['/is-bank-open-today/', lang === 'hi' ? 'आज बैंक खुला है?' : 'Is bank open today']]],
-  [t(lang, 'trust'), [['/about/', t(lang, 'aboutSite')], ['/contact/', t(lang, 'contact')], ['/editorial-policy/', t(lang, 'editorial')], ['/data-sources/', t(lang, 'dataSources')], ['/corrections/', t(lang, 'corrections')], ['/privacy-policy/', t(lang, 'privacy')], ['/terms/', t(lang, 'terms')], ['/disclaimer/', t(lang, 'disclaimerPage')]]],
-  [t(lang, 'calculators'), [['/calculators/', t(lang, 'calculators')], ['/widgets/', t(lang, 'widgets')], ['/sitemap/', t(lang, 'sitemap')]]],
+  [L('Rates', 'भाव'), [['/petrol-price/', t(lang, 'petrol')], ['/diesel-price/', t(lang, 'diesel')], ['/cng-price/', t(lang, 'cng')], ['/lpg-price/', t(lang, 'lpg')], ['/gold-rate/', t(lang, 'gold')], ['/silver-rate/', t(lang, 'silver')]]],
+  [L('Markets and dates', 'बाज़ार और तारीखें'), [['/ipo/', L('IPO calendar', 'आईपीओ कैलेंडर')], ['/ipo/allotment-status/', L('Allotment status', 'अलॉटमेंट स्टेटस')], ['/ipo/why-no-gmp/', L('How we cover IPOs', 'आईपीओ कवरेज नीति')], ['/mandi-bhav/', L('Mandi bhav', 'मंडी भाव')], ['/msp/', 'MSP'], ['/bank-holidays/', L('Bank holidays', 'बैंक छुट्टियां')], ['/stock-market-holidays/', L('Stock market holidays', 'शेयर बाज़ार छुट्टियां')], ['/is-bank-open-today/', L('Is bank open today', 'आज बैंक खुला है?')]]],
+  [L('Tools', 'टूल'), [['/calculators/', t(lang, 'calculators')], ['/gold-price-calculator/', L('Gold calculator', 'सोने का कैलकुलेटर')], ['/widgets/', t(lang, 'widgets')], ['/sitemap/', t(lang, 'sitemap')]]],
+  [L('About the data', 'डेटा के बारे में'), [['/about/', t(lang, 'aboutSite')], ['/data-sources/', t(lang, 'dataSources')], ['/editorial-policy/', t(lang, 'editorial')], ['/corrections/', t(lang, 'corrections')], ['/contact/', t(lang, 'contact')]]],
+  [L('Legal', 'कानूनी'), [['/privacy-policy/', t(lang, 'privacy')], ['/terms/', t(lang, 'terms')], ['/disclaimer/', t(lang, 'disclaimerPage')]]],
 ];
+const live = cols.map(([h, links]) => [h, links.filter(([href]) => hasPage(lp(lang, href)))] as const).filter(([, l]) => l.length > 0);
 ---
-<footer class="footer"><div class="wrap">
-  <p class="brandline"><Logo size={30} />{lang === 'hi' ? SITE_NAME_HI : SITE_NAME}</p>
-  <p style="margin:0 0 20px;max-width:60ch">{t(lang, 'footerTag')}</p>
-  <div class="cols">{cols.map(([h, links]) => [h, links.filter(([href]) => hasPage(lp(lang, href)))] as const).filter(([, links]) => links.length > 0).map(([h, links]) => <div><h2>{h}</h2><ul>{links.map(([href, label]) => <li><a href={lp(lang, href)}>{label}</a></li>)}</ul></div>)}</div>
-  <p class="legal">© {new Date().getFullYear()} {lang === 'hi' ? SITE_NAME_HI : SITE_NAME}. {t(lang, 'disclaimerFin')}</p>
-</div></footer>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo" href={lp(lang, '/')}><Logo size={34} /><span>{name}</span></a>
+        <p>{t(lang, 'footerTag')}</p>
+        <p class="foot-src">{L('Sources: ECB, data.gov.in, exchange and RBI notices, oil company price lists.', 'स्रोत: ECB, data.gov.in, एक्सचेंज और RBI की सूचनाएं, तेल कंपनियों की मूल्य सूची।')}</p>
+      </div>
+      <div class="foot-cols">{live.map(([h, links]) => <nav aria-label={h}><h2>{h}</h2><ul>{links.map(([href, label]) => <li><a href={lp(lang, href)}>{label}</a></li>)}</ul></nav>)}</div>
+    </div>
+    <div class="foot-bar">
+      <p>© {new Date().getFullYear()} {name}. {t(lang, 'disclaimerFin')}</p>
+      <a class="totop" href="#main">{L('Back to top', 'ऊपर जाएं')} ↑</a>
+    </div>
+  </div>
+</footer>

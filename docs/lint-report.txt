@@ -1,4 +1,4 @@
-SEO lint: 3871 entries (3864 indexable), 3871 built pages, 3993 files, 0 errors, 9 warnings
+SEO lint: 3871 entries (3864 indexable), 3871 built pages, 4000 files, 0 errors, 9 warnings
 
 WARN  /hi/bank-holidays/dadra-and-nagar-haveli-and-daman-and-diu/: title 71 chars
 WARN  /hi/petrol-vs-cng-vs-ev-calculator/: FAQ schema question not visible: वसूली में डैश या "वसूली नहीं" क्यों आता है?
