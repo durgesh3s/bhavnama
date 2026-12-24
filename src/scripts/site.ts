@@ -65,3 +65,6 @@ $$<HTMLButtonElement>('[data-yt]').forEach((b) => b.addEventListener('click', ()
   const box = document.createElement('div'); box.className = 'vthumb vlive'; box.append(f);
   b.replaceWith(box); f.focus();
 }));
+
+// Hero search field opens the header search
+document.querySelector('[data-search-toggle-alt]')?.addEventListener('click', () => { window.scrollTo({ top: 0 }); if (box?.hidden) btn?.click(); else input?.focus(); });

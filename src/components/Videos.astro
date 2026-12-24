@@ -1,12 +1,14 @@
 ---
 import videos from '../data/videos.json';
 import type { Lang } from '../seo/types';
-interface Props { topics: string[]; lang: Lang; max?: number; heading?: string }
-const { topics, lang, max = 3, heading } = Astro.props;
+interface Props { topics: string[]; lang: Lang; max?: number; heading?: string; spread?: boolean }
+const { topics, lang, max = 3, heading, spread = false } = Astro.props;
 const hi = lang === 'hi';
 // Same language first, then the rest; a page never shows more than `max` cards.
 const pool = (videos as any[]).filter((v) => topics.includes(v.topic));
-const picked = [...pool.filter((v) => v.lang === lang), ...pool.filter((v) => v.lang !== lang)].slice(0, max);
+const ordered = [...pool.filter((v) => v.lang === lang), ...pool.filter((v) => v.lang !== lang)];
+// spread: one video per topic, in the order the topics are listed
+const picked = (spread ? topics.map((t) => ordered.find((v) => v.topic === t)).filter(Boolean) as any[] : ordered).slice(0, max);
 const H = heading ?? (hi ? 'देखें और समझें' : 'Watch and learn');
 ---
 {picked.length > 0 && (

@@ -24,9 +24,9 @@ async function icons() {
 
 function card(title: string, sub: string, footer: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14342b"/><stop offset="1" stop-color="#1f5a49"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#005c55"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#g)"/>
-  <g transform="translate(64 60) scale(1.25)"><rect width="64" height="64" rx="15" fill="#0b2b22"/><g fill="none" stroke="#f2b632" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 16h26"/><path d="M19 26h26"/><path d="M21 16h8.5a9.5 9.5 0 0 1 0 19H21"/><path d="M21 35l17 16"/></g><circle cx="48" cy="48" r="4.2" fill="#ff7a2f"/></g>
+  <g transform="translate(64 60) scale(1.25)"><rect width="64" height="64" rx="15" fill="#003733"/><g fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 16h26"/><path d="M19 26h26"/><path d="M21 16h8.5a9.5 9.5 0 0 1 0 19H21"/><path d="M21 35l17 16"/></g><circle cx="48" cy="48" r="4.2" fill="#ffb598"/></g>
   <text x="160" y="112" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#ffffff">${esc(SITE_NAME)}</text>
   <text x="64" y="330" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="800" fill="#ffffff">${esc(title).slice(0, 60)}</text>
   <text x="64" y="410" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#dff0e8">${esc(sub).slice(0, 90)}</text>

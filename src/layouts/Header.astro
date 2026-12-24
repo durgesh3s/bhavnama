@@ -3,7 +3,9 @@ import type { PageEntry } from '../seo/types';
 import { t, lp } from '../lib/i18n';
 import { SITE_NAME, SITE_NAME_HI } from '../config';
 import { hasPage } from '../seo/registry';
-import { gold, fuel } from '../lib/data';
+import { gold, fuel, ipoFile, bankHolidays } from '../lib/data';
+import { bankStatus, ipoBuckets } from '../sections/site/logic';
+import { todayIST } from '../lib/format';
 import { inr } from '../lib/format';
 import { safe } from '../sections/site/safe';
 import Logo from '../components/Logo.astro';
@@ -20,8 +22,7 @@ const groups: { key: string; label: string; sec: string; href: string; items: It
   { key: 'ipo', label: t(lang, 'ipo'), sec: 'ipo', href: '/ipo/', items: [['/ipo/', L('IPO calendar', 'आईपीओ कैलेंडर')], ['/ipo/allotment-status/', L('Allotment status', 'अलॉटमेंट स्टेटस')]] },
   { key: 'mandi', label: t(lang, 'mandi'), sec: 'mandi', href: '/mandi-bhav/', items: [['/mandi-bhav/', L('Mandi bhav', 'मंडी भाव')], ['/msp/', 'MSP']] },
   { key: 'holidays', label: t(lang, 'holidays'), sec: 'holidays', href: '/bank-holidays/', items: [['/bank-holidays/', L('Bank holidays', 'बैंक छुट्टियां')], ['/stock-market-holidays/', L('Stock market holidays', 'शेयर बाज़ार छुट्टियां')], ['/is-bank-open-today/', L('Is bank open today?', 'आज बैंक खुला है?')]] },
-  { key: 'calc', label: t(lang, 'calculators'), sec: 'calc', href: '/calculators/', items: [['/calculators/', L('All calculators', 'सभी कैलकुलेटर')]] },
-].map((g) => ({ ...g, items: g.items.filter(([h]) => hasPage(lp(lang, h))) })).filter((g) => hasPage(lp(lang, g.href)));
+  ].map((g) => ({ ...g, items: g.items.filter(([h]) => hasPage(lp(lang, h))) })).filter((g) => hasPage(lp(lang, g.href)));
 
 const enHref = lang === 'en' ? entry.url : entry.alternate ?? '/';
 const hiHref = lang === 'hi' ? entry.url : entry.alternate ?? '/hi/';
@@ -34,13 +35,17 @@ if (delhi?.petrol != null) strip.push([L('Petrol, Delhi', 'पेट्रोल
 if (delhi?.diesel != null) strip.push([L('Diesel, Delhi', 'डीज़ल, दिल्ली'), `${inr(delhi.diesel, 2)}/L`]);
 if (g) strip.push([L('Gold 24K, indicative', 'सोना 24K, संकेतात्मक'), `${inr(Math.round(g.gold24_per_g * 10))}/10 g`]);
 if (g) strip.push([L('Silver, indicative', 'चांदी, संकेतात्मक'), `${inr(Math.round(g.silver_per_g * 1000))}/kg`]);
+const bh = safe('hdr-bh', () => bankHolidays()); const ip = safe('hdr-ipo', () => ipoFile());
+const bank = bh ? bankStatus(todayIST(), bh.holidays as any[]) : null;
+if (bank) strip.push([L('Banks today', 'आज बैंक'), bank.open ? L('Open', 'खुले') : L('Closed', 'बंद')]);
+if (ip) strip.push([L('IPOs open', 'खुले आईपीओ'), String(ipoBuckets(ip.ipos as any[], todayIST()).open.length)]);
 ---
 <a class="skip" href="#main">{t(lang, 'skip')}</a>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href={lp(lang, '/')} aria-label={name}>
       <Logo size={36} />
-      <span class="logo-word">{hi ? name : <><span class="w1">Bhav</span><span class="w2">nama</span></>}</span>
+      <span class="logo-txt"><span class="logo-word">{name}</span><span class="logo-sub">{hi ? 'भारत के रोज़ के भाव' : 'आज का भाव · भारत'}</span></span>
     </a>
     <nav class="pnav" aria-label="Sections">
       <ul>{groups.map((g) => (
@@ -54,6 +59,7 @@ if (g) strip.push([L('Silver, indicative', 'चांदी, संकेता�
     <button class="ibtn srch-btn" type="button" aria-label={t(lang, 'search')} aria-expanded="false" aria-controls="search" data-search-toggle>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
+    <a class="btn-top" href={lp(lang, '/calculators/')}>{t(lang, 'calculators')}</a>
     <nav class="lang" aria-label="Language"><a href={enHref} hreflang="en-IN" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a><a href={hiHref} hreflang="hi-IN" lang="hi" aria-current={lang === 'hi' ? 'true' : undefined}>हिं</a></nav>
     <button class="ibtn burger" type="button" aria-label={L('Menu', 'मेन्यू')} aria-expanded="false" aria-controls="drawer" data-menu-toggle>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -66,11 +72,14 @@ if (g) strip.push([L('Silver, indicative', 'चांदी, संकेता�
         <summary>{g.label}</summary>
         <ul>{g.items.map(([h, l]) => <li><a href={lp(lang, h)}>{l}</a></li>)}</ul>
       </details>
-    ))}</div>
+    ))}<a class="dlink" href={lp(lang, '/calculators/')}>{t(lang, 'calculators')}</a></div>
   </nav>
 </header>
 {strip.length > 0 && (
-  <div class="strip" role="region" aria-label={L('Latest rates', 'ताज़ा भाव')}>
-    <ul class="wrap">{strip.map(([k, v]) => <li><span>{k}</span> <b class="num">{v}</b></li>)}</ul>
+  <div class="ticker" role="region" aria-label={L('Latest rates', 'ताज़ा भाव')}>
+    <div class="ticker-wrap">
+      <ul>{strip.map(([k, v]) => <li><span>{k}:</span> <b class="num">{v}</b></li>)}</ul>
+      <ul aria-hidden="true">{strip.map(([k, v]) => <li><span>{k}:</span> <b class="num">{v}</b></li>)}</ul>
+    </div>
   </div>
 )}

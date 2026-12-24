@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaj ka Bhav — Verified Daily Rates, Mandi Bhav &amp; Bank Status (24 Dec 2026)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 42s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track,
+    .ticker-wrap:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .ticker-duplicate {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- 1. Functional Editorial Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="/" class="flex items-center gap-gutter-sm min-h-[44px] shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary font-headline text-title-md" data-design-text-token="title-md">भा</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Aaj ka Bhav</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" lang="hi" data-design-text-token="label-sm">आज का भाव · भारत</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="/petrol-price/" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Fuel</span>
+          </a>
+          <a href="/gold-rate/" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Gold &amp; Silver</span>
+          </a>
+          <a href="/mandi-bhav/" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Mandi Bhav</span>
+          </a>
+          <a href="/ipo/" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">IPO</span>
+          </a>
+          <a href="/bank-holidays/" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Holidays</span>
+          </a>
+        </nav>
+
+        <!-- Actions: Lang Switch + CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="flex items-center border border-light-outline-variant rounded overflow-hidden" role="group" aria-label="Language switch">
+            <a href="/" aria-current="page" class="min-h-[44px] inline-flex items-center px-gutter-md bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">EN</span>
+            </a>
+            <a href="/hi/" lang="hi" class="min-h-[44px] inline-flex items-center px-gutter-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">हिन्दी</span>
+            </a>
+          </div>
+
+          <a href="#interactive-sandbox" class="hidden sm:inline-flex min-h-[44px] items-center justify-center px-gutter-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Calculators</span>
+          </a>
+
+          <button
+            id="mobile-nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+            class="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low"
+          >
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="/petrol-price/" class="min-h-[44px] flex items-center px-gutter-md rounded bg-light-surface-container-low font-label text-label-lg text-light-on-surface">Fuel Rates</a>
+          <a href="/gold-rate/" class="min-h-[44px] flex items-center px-gutter-md rounded bg-light-surface-container-low font-label text-label-lg text-light-on-surface">Gold &amp; Silver</a>
+          <a href="/mandi-bhav/" class="min-h-[44px] flex items-center px-gutter-md rounded bg-light-surface-container-low font-label text-label-lg text-light-on-surface">Mandi Bhav</a>
+          <a href="/ipo/" class="min-h-[44px] flex items-center px-gutter-md rounded bg-light-surface-container-low font-label text-label-lg text-light-on-surface">IPO Tracker</a>
+          <a href="/bank-holidays/" class="min-h-[44px] flex items-center px-gutter-md rounded bg-light-surface-container-low font-label text-label-lg text-light-on-surface">Bank Holidays</a>
+          <a href="#interactive-sandbox" class="min-h-[44px] flex items-center px-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg">Calculators</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 2. Tasteful Morning Marquee Ticker -->
+    <div class="ticker-wrap bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden" role="region" aria-label="Morning rate ticker">
+      <div class="ticker-track py-gutter-sm">
+        <div class="flex items-center gap-gutter-xl px-gutter-lg whitespace-nowrap font-label text-label-sm text-light-on-surface-variant tabular-nums">
+          <span>New Delhi Petrol: <strong class="text-light-on-surface">₹94.77/L</strong> (Unchanged)</span>
+          <span aria-hidden="true">·</span>
+          <span>Gold 24K Indicative: <strong class="text-light-on-surface">₹1,07,700/10g</strong> <span class="text-up">▲ +0.3%</span></span>
+          <span aria-hidden="true">·</span>
+          <span>Silver Indicative: <strong class="text-light-on-surface">₹91,450/kg</strong> <span class="text-light-error">▼ -0.3%</span></span>
+          <span aria-hidden="true">·</span>
+          <span>Banks Today: <strong class="text-up">Open across all states</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>IPOs: <strong class="text-light-on-surface">2 Open (No GMP)</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Mandi Feed: <strong class="text-light-on-surface">17,228 daily records verified</strong></span>
+        </div>
+        <div class="ticker-duplicate flex items-center gap-gutter-xl px-gutter-lg whitespace-nowrap font-label text-label-sm text-light-on-surface-variant tabular-nums" aria-hidden="true">
+          <span>New Delhi Petrol: <strong class="text-light-on-surface">₹94.77/L</strong> (Unchanged)</span>
+          <span>·</span>
+          <span>Gold 24K Indicative: <strong class="text-light-on-surface">₹1,07,700/10g</strong> <span class="text-up">▲ +0.3%</span></span>
+          <span>·</span>
+          <span>Silver Indicative: <strong class="text-light-on-surface">₹91,450/kg</strong> <span class="text-light-error">▼ -0.3%</span></span>
+          <span>·</span>
+          <span>Banks Today: <strong class="text-up">Open across all states</strong></span>
+          <span>·</span>
+          <span>IPOs: <strong class="text-light-on-surface">2 Open (No GMP)</strong></span>
+          <span>·</span>
+          <span>Mandi Feed: <strong class="text-light-on-surface">17,228 daily records verified</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <main class="flex-1">
+
+      <!-- 3. Asymmetric Editorial Hero Section -->
+      <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column (7 cols): Headline, Value Prop, Search, CTAs -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+                Daily Morning Bulletin
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Updated 24 Dec 2026, 09:15 IST
+              </span>
+            </div>
+
+            <h1 class="font-headline text-headline-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              India's daily rates, verified before your morning tea.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Check city-wise petrol and diesel prices, indicative 24K/22K gold rates, Agmarknet mandi crop bhav, SEBI-compliant IPO dates without grey-market rumours, and state bank holidays—all in one fast, bilingual reference.
+            </p>
+
+            <!-- Hero Searchbar -->
+            <div class="max-w-xl">
+              <!-- COMPONENT: searchbar-standard -->
+              <form
+                data-component-id="searchbar-standard"
+                data-component-type="searchbar"
+                data-component-variant="standard"
+                role="search"
+                class="flex items-center w-full min-h-[48px] rounded border border-light-outline-variant bg-light-surface focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary transition-colors duration-state-change ease-state-change"
+              >
+                <input
+                  id="hero-search-input"
+                  type="search"
+                  aria-label="Search city, crop, mandi, IPO, or calculator"
+                  placeholder="Try 'Lucknow petrol', '22K gold', or 'Wheat mandi'..."
+                  class="w-full min-h-[48px] px-gutter-lg py-gutter-sm bg-transparent border-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0"
+                />
+                <button
+                  type="submit"
+                  aria-label="Submit search"
+                  class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center text-light-primary hover:bg-light-surface-container-low rounded-r transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a
+                href="#daily-rates"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="min-h-[44px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="label-lg">Explore Today's Rates</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a
+                href="#interactive-sandbox"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="min-h-[44px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">calculate</span>
+                <span data-design-text-token="label-lg">Open Live Calculator</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Editorial Answer Desk Preview -->
+          <div class="lg:col-span-5">
+            <div class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Morning Desk · 24 Dec</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-up-container text-on-up-container font-label text-label-sm">
+                  <span class="inline-block w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">Banks Open</span>
+                </span>
+              </div>
+
+              <!-- Key 2x2 Snapshot Inside Hero -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Gold 24K (10 g)</span>
+                  <p class="font-display text-headline-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">₹1,07,700</p>
+                  <span class="font-label text-label-sm text-up tabular-nums" data-design-text-token="label-sm">▲ +₹320 · Indicative</span>
+                </div>
+
+                <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">New Delhi Petrol</span>
+                  <p class="font-display text-headline-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">₹94.77<span class="font-body text-body-md text-light-on-surface-variant">/L</span></p>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unchanged since 15 Mar</span>
+                </div>
+
+                <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Silver (1 kg)</span>
+                  <p class="font-display text-headline-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">₹91,450</p>
+                  <span class="font-label text-label-sm text-light-error tabular-nums" data-design-text-token="label-sm">▼ -₹240 · Indicative</span>
+                </div>
+
+                <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Open IPOs</span>
+                  <p class="font-display text-headline-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">2 Active</p>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SEBI T+3 · Zero GMP</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Source: CBIC, ECB, data.gov.in</span>
+                <a href="/data-sources/" class="font-label text-label-sm text-light-primary underline" data-design-text-token="label-sm">Methodology</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Live Interactive Canvas Experience & Quick Estimator -->
+      <section id="interactive-sandbox" aria-labelledby="sandbox-heading" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Interactive Rate Explorer</span>
+            <h2 id="sandbox-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Inspect 30-day movements &amp; calculate your cost
+            </h2>
+          </div>
+          <!-- Dataset Switcher Tabs -->
+          <div class="inline-flex flex-wrap rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs gap-gutter-xs" role="tablist" aria-label="Select rate trend">
+            <button type="button" role="tab" aria-selected="true" data-series="gold" class="series-tab shrink-0 whitespace-nowrap min-h-[44px] px-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              Gold 24K (10g)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-series="silver" class="series-tab shrink-0 whitespace-nowrap min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              Silver (1kg)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-series="wheat" class="series-tab shrink-0 whitespace-nowrap min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              Wheat Mandi
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Left (7 cols): Live HTML5 Canvas Trend Chart -->
+          <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <div>
+                <h3 id="canvas-series-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Gold 24K Indicative Rate — 30 Days</h3>
+                <p id="canvas-hover-readout" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" aria-live="polite" data-design-text-token="label-sm">
+                  Hover or tap the chart to inspect any day's indicative rate
+                </p>
+              </div>
+              <span id="canvas-current-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-up-container text-on-up-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                ▲ +₹1,420 (30d)
+              </span>
+            </div>
+
+            <div class="relative w-full h-56 sm:h-64">
+              <canvas id="rate-trend-canvas" class="w-full h-full block cursor-crosshair" aria-label="Interactive 30-day rate trend chart"></canvas>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-light-surface-container-high pt-gutter-sm font-label text-label-sm text-light-on-surface-variant tabular-nums">
+              <span>25 Nov 2026</span>
+              <span>Indicative spot-derived trend</span>
+              <span>24 Dec 2026</span>
+            </div>
+          </div>
+
+          <!-- Right (5 cols): Live Gold Jewellery & GST Estimator -->
+          <div class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quick Gold Estimator</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Editable</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                Prefilled with today's indicative rate plus 3% CBIC GST.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Weight (grams)</span>
+                <input id="calc-grams" type="number" inputmode="decimal" min="1" step="0.5" value="10" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface px-gutter-md font-label text-label-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Purity (Karat)</span>
+                <select id="calc-karat" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface px-gutter-md font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="1">24K (99.9%)</option>
+                  <option value="0.916" selected>22K (91.6%)</option>
+                  <option value="0.75">18K (75.0%)</option>
+                </select>
+              </label>
+
+              <label class="col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Making charge (%)</span>
+                <input id="calc-making" type="number" inputmode="decimal" min="0" max="35" step="1" value="8" class="min-h-[44px] rounded border border-light-outline-variant bg-light-surface px-gutter-md font-label text-label-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+              </label>
+            </div>
+
+            <div class="rounded bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant" aria-live="polite">
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant tabular-nums">
+                <span>Gold + Making</span>
+                <span id="calc-subtotal">₹1,06,542</span>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant tabular-nums">
+                <span>GST (3% CBIC)</span>
+                <span id="calc-gst">₹3,196</span>
+              </div>
+              <div class="flex items-baseline justify-between border-t border-light-outline-variant pt-gutter-xs mt-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface">Estimated Total</span>
+                <span id="calc-total" class="font-display text-headline-lg-mobile text-light-primary tabular-nums">₹1,09,738</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Asymmetric Metro Fuel & Open IPOs Table Section -->
+      <section id="daily-rates" aria-labelledby="tables-heading" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">City &amp; Issue Tables</span>
+              <h2 id="tables-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Metro fuel rates &amp; active IPO calendar
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              All figures in INR with Indian number grouping.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Metro Fuel Table (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Metro Fuel</h3>
+                <a href="/petrol-price/" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">All cities →</a>
+              </div>
+              <!-- COMPONENT: table-standard -->
+              <div
+                data-component-id="table-standard"
+                data-component-type="table"
+                data-component-variant="standard"
+                class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-x-auto"
+              >
+                <table class="w-full border-collapse text-left">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">City</span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Petrol (₹/L)</span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Diesel (₹/L)</span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Revised</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-surface-container-high">
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">New Delhi</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹94.77</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹87.67</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="label-sm">15 Mar</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Mumbai</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹103.50</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹90.03</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="label-sm">15 Mar</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Lucknow</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹94.65</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹87.76</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="label-sm">15 Mar</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Bengaluru</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹102.92</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">₹88.99</span></td>
+                      <td class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="label-sm">15 Jun</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Open IPOs Card (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">IPO Calendar</h3>
+                <a href="/ipo/" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Allotments →</a>
+              </div>
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between border-b border-light-surface-container-high pb-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kaveri Precision Ltd</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Mainboard · Closes 26 Dec · Lot 34</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-label text-label-lg text-light-on-surface tabular-nums block" data-design-text-token="label-lg">₹410–₹432</span>
+                    <span class="font-label text-label-sm text-up" data-design-text-token="label-sm">Open</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between border-b border-light-surface-container-high pb-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Narmada Infra Tech</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">SME · Closes 28 Dec · Lot 1,000</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-label text-label-lg text-light-on-surface tabular-nums block" data-design-text-token="label-lg">₹118–₹124</span>
+                    <span class="font-label text-label-sm text-up" data-design-text-token="label-sm">Open</span>
+                  </div>
+                </div>
+
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Per SEBI's Nov 2026 advisory, we do not publish grey-market figures. <a href="/ipo/why-no-gmp/" class="text-light-primary underline">Read why</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Curated Video Guides & Explainers -->
+      <section aria-labelledby="videos-heading" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Video Explainers</span>
+            <h2 id="videos-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Understand the numbers behind daily rates
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+            Short, plain-spoken guides on gold billing, SEBI allotment rules, and mandi pricing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Video 1 -->
+          <article class="flex flex-col rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="relative aspect-video bg-light-surface-container">
+              <img src="../../images/video_gold_gst.jpg" alt="Gold coins and jeweller scale for making charge explainer" class="w-full h-full object-cover" />
+              <span class="absolute bottom-2 right-2 px-gutter-sm py-gutter-xs rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">06:42</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aaj ka Bhav Explainers · YouTube</span>
+                <h3 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">How Gold Making Charges &amp; 3% GST Are Calculated on Your Bill</h3>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=gold+making+charges+gst+calculation+india" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-lg">Watch explainer</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Video 2 -->
+          <article class="flex flex-col rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="relative aspect-video bg-light-surface-container">
+              <img src="../../images/video_ipo_sebi.jpg" alt="Printed IPO prospectus and fountain pen on desk" class="w-full h-full object-cover" />
+              <span class="absolute bottom-2 right-2 px-gutter-sm py-gutter-xs rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">08:15</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SEBI Investor Education · YouTube</span>
+                <h3 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">SEBI T+3 IPO Allotment Lottery: What Actually Decides Your Odds</h3>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=sebi+t%2B3+ipo+allotment+process+india" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-lg">Watch explainer</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Video 3 -->
+          <article class="flex flex-col rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <div class="relative aspect-video bg-light-surface-container">
+              <img src="../../images/video_mandi_harvest.jpg" alt="Golden wheat grain at an Indian agricultural mandi at dawn" class="w-full h-full object-cover" />
+              <span class="absolute bottom-2 right-2 px-gutter-sm py-gutter-xs rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm tabular-nums">05:30</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Agmarknet &amp; MSP Guide · YouTube</span>
+                <h3 class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Reading Min, Modal &amp; Max Mandi Bhav vs. Government MSP</h3>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=agmarknet+mandi+bhav+modal+price+msp+india" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-lg">Watch explainer</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Methodology & FAQ Editorial Split -->
+      <section aria-labelledby="trust-heading" class="bg-light-surface-container-low border-t border-light-outline-variant py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Editorial Standards</span>
+            <h2 id="trust-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Every number traced to an official source
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We never scrape protected portals or invent missing values. Tax rates, import duties, RBI gold-loan LTV limits, and MSP figures carry a verified source URL and date check.
+            </p>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <a href="/data-sources/" class="min-h-[44px] inline-flex items-center px-gutter-lg rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-primary hover:bg-light-surface-container-low">
+                Read Data Methodology
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg" open>
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>Why is the gold rate labelled "Indicative rate"?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                We derive 24K gold from international spot (XAU), the ECB USD/INR rate, and CBIC import duty, then show 3% GST separately. Local jewellers' rates vary by city and making charges.
+              </p>
+            </details>
+
+            <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>Why are there no IPO GMP numbers on Aaj ka Bhav?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                SEBI's advisory of 23 Nov 2026 instructs market participants not to publish grey-market premiums. We show official price bands, lot sizes, SEBI T+3 timelines, and direct registrar allotment links instead.
+              </p>
+            </details>
+
+            <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <summary class="font-title text-title-md text-light-on-surface cursor-pointer list-none flex items-center justify-between gap-gutter-md">
+                <span>How often are mandi bhav and fuel rates updated?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Mandi crop rates update daily from data.gov.in Agmarknet records (17,228 rows on 23 Dec). Fuel rates update whenever oil marketing companies revise state/city prices, with IST timestamps shown on every page.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. Complete Editorial Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary font-headline text-title-md">भा</span>
+            <span class="font-headline text-title-md text-light-on-surface">Aaj ka Bhav</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Bilingual Indian daily rates, mandi bhav, IPO dates, and bank calendars. Information only, not investment advice.
+          </p>
+          <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            All times IST (Asia/Kolkata) · © 2026 Aaj ka Bhav
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Markets</h3>
+          <a href="/petrol-price/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Petrol &amp; Diesel</a>
+          <a href="/gold-rate/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Gold &amp; Silver</a>
+          <a href="/mandi-bhav/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Mandi Bhav</a>
+          <a href="/ipo/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">IPO Tracker</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Calculators</h3>
+          <a href="/gold-price-calculator/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Gold Jewellery Price</a>
+          <a href="/gold-loan-calculator/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Gold Loan LTV</a>
+          <a href="/fuel-cost-calculator/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Fuel Trip Cost</a>
+          <a href="/ipo-lot-calculator/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">IPO Lot &amp; Amount</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Trust &amp; Legal</h3>
+          <a href="/about/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">About &amp; Contact</a>
+          <a href="/data-sources/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Data Sources</a>
+          <a href="/editorial-policy/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Editorial Policy</a>
+          <a href="/privacy-policy/" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs">Privacy &amp; Terms</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Scripts: Mobile Nav, Live HTML5 Canvas Trend Chart, & Gold Estimator -->
+  <script>
+    (function () {
+      // 1. Mobile nav drawer
+      var navBtn = document.getElementById('mobile-nav-toggle');
+      var navDrawer = document.getElementById('mobile-nav-drawer');
+      if (navBtn && navDrawer) {
+        navBtn.addEventListener('click', function () {
+          var isHidden = navDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            navDrawer.removeAttribute('hidden');
+            navBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            navDrawer.setAttribute('hidden', '');
+            navBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // 2. Live Gold Estimator
+      var gramsEl = document.getElementById('calc-grams');
+      var karatEl = document.getElementById('calc-karat');
+      var makingEl = document.getElementById('calc-making');
+      var subtotalEl = document.getElementById('calc-subtotal');
+      var gstEl = document.getElementById('calc-gst');
+      var totalEl = document.getElementById('calc-total');
+      var base24kPerGram = 10770; // ₹1,07,700 / 10g
+
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function updateCalc() {
+        var g = Math.max(0, parseFloat(gramsEl.value) || 0);
+        var k = parseFloat(karatEl.value) || 1;
+        var m = Math.max(0, parseFloat(makingEl.value) || 0);
+        var metalValue = g * base24kPerGram * k;
+        var subtotal = metalValue * (1 + m / 100);
+        var gst = subtotal * 0.03;
+        var total = subtotal + gst;
+        subtotalEl.textContent = formatINR(subtotal);
+        gstEl.textContent = formatINR(gst);
+        totalEl.textContent = formatINR(total);
+      }
+
+      if (gramsEl && karatEl && makingEl) {
+        [gramsEl, karatEl, makingEl].forEach(function (el) {
+          el.addEventListener('input', updateCalc);
+          el.addEventListener('change', updateCalc);
+        });
+        updateCalc();
+      }
+
+      // 3. Interactive HTML5 Canvas Trend Chart
+      var canvas = document.getElementById('rate-trend-canvas');
+      var titleEl = document.getElementById('canvas-series-title');
+      var readoutEl = document.getElementById('canvas-hover-readout');
+      var badgeEl = document.getElementById('canvas-current-badge');
+      var tabs = document.querySelectorAll('.series-tab');
+
+      var datasets = {
+        gold: {
+          title: 'Gold 24K Indicative Rate — 30 Days',
+          badge: '▲ +₹1,420 (30d)',
+          unit: ' / 10g',
+          values: [106280, 106410, 106190, 106550, 106800, 106720, 107050, 106980, 107120, 107380, 107240, 107490, 107380, 107700]
+        },
+        silver: {
+          title: 'Silver Indicative Rate — 30 Days',
+          badge: '▼ -₹650 (30d)',
+          unit: ' / kg',
+          values: [92100, 92340, 92050, 91880, 92150, 91920, 91760, 91980, 91640, 91810, 91590, 91720, 91690, 91450]
+        },
+        wheat: {
+          title: 'Wheat Modal Mandi Bhav — 30 Days',
+          badge: '▲ +₹85 / qtl (30d)',
+          unit: ' / qtl',
+          values: [2540, 2555, 2545, 2560, 2575, 2570, 2585, 2590, 2580, 2600, 2610, 2605, 2618, 2625]
+        }
+      };
+
+      var activeKey = 'gold';
+      var hoverIndex = -1;
+
+      function drawChart() {
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        var ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        var w = rect.width;
+        var h = rect.height;
+        var pad = { top: 20, right: 16, bottom: 24, left: 16 };
+        var plotW = w - pad.left - pad.right;
+        var plotH = h - pad.top - pad.bottom;
+
+        var data = datasets[activeKey].values;
+        var min = Math.min.apply(null, data);
+        var max = Math.max.apply(null, data);
+        var range = max - min || 1;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle horizontal guide lines
+        ctx.strokeStyle = '#E5E9E7';
+        ctx.lineWidth = 1;
+        for (var g = 0; g <= 3; g++) {
+          var gy = pad.top + (plotH * g) / 3;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, gy);
+          ctx.lineTo(w - pad.right, gy);
+          ctx.stroke();
+        }
+
+        // Compute points
+        var pts = data.map(function (val, i) {
+          var x = pad.left + (i / (data.length - 1)) * plotW;
+          var y = pad.top + plotH - ((val - min) / range) * plotH;
+          return { x: x, y: y, val: val };
+        });
+
+        // Soft area fill
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pad.top + plotH);
+        pts.forEach(function (p) { ctx.lineTo(p.x, p.y); });
+        ctx.lineTo(pts[pts.length - 1].x, pad.top + plotH);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(0, 92, 85, 0.08)';
+        ctx.fill();
+
+        // Crisp trend line
+        ctx.beginPath();
+        pts.forEach(function (p, i) {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.strokeStyle = '#005C55';
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // Active hover crosshair + point
+        var activeIdx = hoverIndex >= 0 ? hoverIndex : pts.length - 1;
+        var ap = pts[activeIdx];
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(ap.x, pad.top);
+        ctx.lineTo(ap.x, pad.top + plotH);
+        ctx.strokeStyle = '#6E7977';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(ap.x, ap.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#005C55';
+        ctx.stroke();
+      }
+
+      function handlePointer(clientX) {
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        var x = clientX - rect.left;
+        var data = datasets[activeKey].values;
+        var ratio = Math.max(0, Math.min(1, (x - 16) / (rect.width - 32)));
+        hoverIndex = Math.round(ratio * (data.length - 1));
+        var val = data[hoverIndex];
+        readoutEl.textContent = 'Selected point: ' + formatINR(val) + datasets[activeKey].unit;
+        drawChart();
+      }
+
+      if (canvas) {
+        canvas.addEventListener('mousemove', function (e) { handlePointer(e.clientX); });
+        canvas.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+        }, { passive: true });
+        canvas.addEventListener('mouseleave', function () {
+          hoverIndex = -1;
+          readoutEl.textContent = 'Hover or tap the chart to inspect any day\'s indicative rate';
+          drawChart();
+        });
+        window.addEventListener('resize', drawChart);
+        drawChart();
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeKey = tab.getAttribute('data-series');
+          hoverIndex = -1;
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'series-tab min-h-[44px] px-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'series-tab min-h-[44px] px-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          titleEl.textContent = datasets[activeKey].title;
+          badgeEl.textContent = datasets[activeKey].badge;
+          readoutEl.textContent = 'Hover or tap the chart to inspect any day\'s indicative rate';
+          drawChart();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

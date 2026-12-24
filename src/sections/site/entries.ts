@@ -41,7 +41,7 @@ export function getEntries(): PageEntry[] {
 
   const home: PageEntry[] = [
     { url: '/', lang: 'en', type: 'home', section: 'home', primary: SITE_NAME.toLowerCase(), secondary: ['aaj ka bhav'], intent: 'brand', alternate: '/hi/',
-      title: `${SITE_NAME}: Petrol, Gold, IPO, Mandi Rates Today`, h1: `${SITE_NAME}: today's prices and dates for India`, description: descEn,
+      title: `${SITE_NAME}: Petrol, Gold, IPO, Mandi Rates Today`, h1: `${SITE_NAME}: India's daily rates and dates, with sources`, description: descEn,
       indexable: true, lastmod, sitemap: 'site', crumbs: [{ name: 'Home', url: '/' }], props: { og: '/og/home.png' } },
     { url: '/hi/', lang: 'hi', type: 'home', section: 'home', primary: SITE_NAME_HI, secondary: ['आज का भाव'], intent: 'brand', alternate: '/',
       title: `${SITE_NAME_HI}: पेट्रोल, सोना, आईपीओ, मंडी भाव`, h1: `${SITE_NAME_HI}: भारत के आज के भाव और तारीखें`, description: descHi,

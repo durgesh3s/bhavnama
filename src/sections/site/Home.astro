@@ -4,13 +4,12 @@ import AdSlot from '../../components/AdSlot.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import FollowBar from '../../components/FollowBar.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
-import Photo from '../../components/Photo.astro';
 import Videos from '../../components/Videos.astro';
 import ChangeBadge from '../../components/ChangeBadge.astro';
 import type { PageEntry, Lang } from '../../seo/types';
 import { U } from '../../lib/links';
 import { inr, fmtDate, fmtWeekday, fmtDateTimeIST, change, todayIST } from '../../lib/format';
-import { gold, fuel, ipoFile, bankHolidays, mandi } from '../../lib/data';
+import { gold, fuel, ipoFile, bankHolidays, mandi, placeBySlug } from '../../lib/data';
 import { lp } from '../../lib/i18n';
 import { absUrl } from '../../config';
 import { getAllEntries, hasPage } from '../../seo/registry';
@@ -107,6 +106,19 @@ const hubs: [string, string][] = hi
      ['Mandi bhav', U.mandiHub], ['MSP list', U.msp], ['Bank holidays', U.bankHub], ['Is bank open today', U.bankToday],
      ['Stock market holidays', U.marketHolidays], ['Calculators', '/calculators/']];
 const link = (p: string) => lp(lang, p);
+const metro = ['delhi', 'mumbai', 'kolkata', 'chennai', 'bengaluru', 'hyderabad'].map((slug) => {
+  const c = f?.cities.find((x) => x.slug === slug); const pl = placeBySlug(slug);
+  return c && c.petrol != null ? { slug, name: hi ? (pl?.name_hi ?? c.name ?? slug) : (pl?.name ?? c.name ?? slug), petrol: c.petrol, diesel: c.diesel, on: c.effective_from } : null;
+}).filter(Boolean) as { slug: string; name: string; petrol: number; diesel: number | null; on: string | null }[];
+const faq: [string, string][] = hi ? [
+  ['सोने का भाव "संकेतात्मक भाव" क्यों लिखा है?', `हम 24K सोने का भाव अंतरराष्ट्रीय स्पॉट भाव, ECB की डॉलर दर और आयात शुल्क से निकालते हैं, और ${g?.gst_pct ?? 3}% GST अलग दिखाते हैं। शहर और मेकिंग चार्ज के हिसाब से ज्वेलर का भाव अलग होगा।`],
+  ['ये आंकड़े कहां से आते हैं?', 'सोना-चांदी एक सार्वजनिक स्पॉट फ़ीड और ECB दर से, मंडी भाव सरकार के data.gov.in पोर्टल से, और आईपीओ व छुट्टियों की सूची इश्यू दस्तावेज़ों और आधिकारिक सूचनाओं से। हर पेज पर स्रोत का नाम लिखा है।'],
+  ['ये कितनी बार अपडेट होते हैं?', 'पेज के ऊपर का समय वह क्षण है जब उसका डेटा आख़िरी बार बदला। पुराना समय दिखे तो तब से कुछ नहीं बदला।'],
+] : [
+  ['Why is the gold rate labelled "Indicative rate"?', `We work out 24K gold from the international spot price, the ECB dollar rate and import duty, then show ${g?.gst_pct ?? 3}% GST separately. A jeweller's rate differs by city and by making charges.`],
+  ['Where do the numbers come from?', 'Gold and silver from a public spot-price feed and the ECB rate, mandi prices from the government data.gov.in portal, and IPO and holiday lists from issue documents and official notices. Each page names its source.'],
+  ['How often is it updated?', 'The time at the top of a page is when its data last changed. An old time means nothing has moved since.'],
+];
 const cta: [string, string][] = ([
   [hi ? 'पेट्रोल भाव' : 'Petrol price', U.fuelHub('petrol')], [hi ? 'सोने का भाव' : 'Gold rate', U.gold], [hi ? 'आईपीओ' : 'IPO calendar', U.ipoHub],
 ] as [string, string][]).filter(([, h]) => hasPage(lp(lang, h)));
@@ -126,77 +138,54 @@ const dateLong = fmtDate(today, lang, false);
 <Base entry={entry}>
   <section class="hero" aria-labelledby="home-h1">
     <div class="hero-text">
-      <p class="kicker">{T.kicker} · {weekday}, {dateLong}</p>
+      <p class="badges"><span class="badge">{hi ? 'रोज़ की सुबह की रिपोर्ट' : 'Daily morning bulletin'}</span>{lastUpdated && <span class="upd">{T.updated} <time datetime={lastUpdated}>{fmtDateTimeIST(lastUpdated, lang)}</time></span>}</p>
       <h1 id="home-h1">{entry.h1}</h1>
       <p class="lede">{T.lede}</p>
-      <p class="cta">{cta.map(([label, href]) => <a href={link(href)}>{label}</a>)}</p>
-      {lastUpdated && <p class="stamp">{T.updated}: <time datetime={lastUpdated}>{fmtDateTimeIST(lastUpdated, lang)}</time></p>}
+      <button class="hero-search" type="button" data-search-toggle-alt><span>{hi ? "जैसे 'लखनऊ पेट्रोल', '22K सोना', 'गेहूं मंडी'" : "Try 'Lucknow petrol', '22K gold' or 'wheat mandi'"}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <p class="cta">{cta.map(([label, href], i) => <a class={i === 0 ? 'primary' : ''} href={link(href)}>{label}</a>)}</p>
     </div>
-    <Photo slug="home" lang={lang} eager sizes="(min-width:960px) 520px, 100vw" />
+    <div class="desk" aria-labelledby="desk-h">
+      <div class="desk-top"><h2 id="desk-h">{hi ? 'आज की डेस्क' : 'Morning desk'} · {fmtDate(today, lang)}</h2>{bank && <span class={`pill ${bank.open ? 'ok' : 'closed'}`}>{bank.open ? (hi ? 'बैंक खुले' : 'Banks open') : (hi ? 'बैंक बंद' : 'Banks closed')}</span>}</div>
+      <div class="desk-grid">
+        <a class="stat" href={`${link('/data-sources/')}#gold`}><span class="k">{T.gold}</span><span class="v num">{gold10 != null ? inr(gold10) : '—'}</span>{gold10Chg && gold10Chg.dir !== 'na' ? <ChangeBadge change={gold10Chg} dec={0} lang={lang} goodWhen="up" /> : null}<span class="s">{hi ? 'संकेतात्मक भाव, GST से पहले' : 'Indicative rate, before GST'}</span></a>
+        <a class="stat" href={link(U.fuelCity('petrol', 'delhi'))}><span class="k">{T.petrol}</span><span class="v num">{delhi?.petrol != null ? inr(delhi.petrol, 2) : '—'}<small>/{hi ? 'ली' : 'L'}</small></span>{petrolChg && petrolChg.dir !== 'na' ? <ChangeBadge change={petrolChg} dec={2} lang={lang} goodWhen="down" /> : null}<span class="s">{T.perL}</span></a>
+        <a class="stat" href={`${link('/data-sources/')}#gold`}><span class="k">{T.silver}</span><span class="v num">{silverKg != null ? inr(silverKg) : '—'}</span>{silverKgChg && silverKgChg.dir !== 'na' ? <ChangeBadge change={silverKgChg} dec={0} lang={lang} goodWhen="up" /> : null}<span class="s">{hi ? 'संकेतात्मक भाव, GST से पहले' : 'Indicative rate, before GST'}</span></a>
+        <a class="stat" href={link(U.ipoHub)}><span class="k">{hi ? 'खुले आईपीओ' : 'Open IPOs'}</span><span class="v num">{ipo ? buckets.open.length : '—'}</span><span class="s">{ipo ? `${buckets.upcoming.length} ${hi ? 'जल्द खुलेंगे' : 'opening soon'}` : T.ipoNa}</span></a>
+      </div>
+      <p class="desk-foot"><span>{hi ? 'स्रोत और तरीका' : 'Sources and method'}</span><a href={`${link('/data-sources/')}`}>{hi ? 'तरीका देखें' : 'Methodology'}</a></p>
+    </div>
   </section>
 
-  <section class="snap" aria-labelledby="snap-h">
-    <h2 id="snap-h">{T.snap}</h2>
-    <div class="tiles">
-      <a class="tile" href={link(U.fuelCity('petrol', 'delhi'))}>
-        <span class="k">{T.petrol}</span>
-        <span class="v num">{delhi?.petrol != null ? inr(delhi.petrol, 2) : '—'}</span>
-        <span class="u">{T.perL}</span>
-        {petrolChg && petrolChg.dir !== 'na' ? <ChangeBadge change={petrolChg} dec={2} lang={lang} goodWhen="down" /> : null}
-        {!delhi?.petrol && <span class="s">{T.na}</span>}
-      </a>
-      <a class="tile" href={link(U.fuelCity('diesel', 'delhi'))}>
-        <span class="k">{T.diesel}</span>
-        <span class="v num">{delhi?.diesel != null ? inr(delhi.diesel, 2) : '—'}</span>
-        <span class="u">{T.perL}</span>
-        {dieselChg && dieselChg.dir !== 'na' ? <ChangeBadge change={dieselChg} dec={2} lang={lang} goodWhen="down" /> : null}
-        {!delhi?.diesel && <span class="s">{T.na}</span>}
-      </a>
-      <a class="tile gold" href={`${link('/data-sources/')}#gold`}>
-        <span class="k">{T.gold} <span class="tag">{hi ? 'संकेतात्मक भाव' : 'Indicative rate'}</span></span>
-        <span class="v num">{gold10 != null ? inr(gold10) : '—'}</span>
-        <span class="u">{hi ? 'GST से पहले' : 'before GST'}</span>
-        {gold10Chg && gold10Chg.dir !== 'na' ? <ChangeBadge change={gold10Chg} dec={0} lang={lang} goodWhen="up" /> : null}
-        <span class="s">{T.howCalc} →</span>
-      </a>
-      <a class="tile" href={`${link('/data-sources/')}#gold`}>
-        <span class="k">{T.silver} <span class="tag">{hi ? 'संकेतात्मक भाव' : 'Indicative rate'}</span></span>
-        <span class="v num">{silverKg != null ? inr(silverKg) : '—'}</span>
-        <span class="u">{hi ? 'GST से पहले' : 'before GST'}</span>
-        {silverKgChg && silverKgChg.dir !== 'na' ? <ChangeBadge change={silverKgChg} dec={0} lang={lang} goodWhen="up" /> : null}
-        <span class="s">{T.howCalc} →</span>
-      </a>
-      <div class="tile wide">
-        <span class="k">{T.ipos}</span>
-        {ipo ? (
-          <>
-            <div class="ipo-cols">
-              <div>
-                <h3>{T.openNow} <span class="n">{buckets.open.length}</span></h3>
-                {buckets.open.length ? <ul class="mini">{buckets.open.slice(0, 4).map((i) => <li><a href={link(U.ipo(i.slug))}>{i.name}</a> <small>{T.closes} {fmtDate(i.close!, lang)}</small></li>)}</ul> : <p class="s">{T.noIpo}</p>}
-              </div>
-              <div>
-                <h3>{T.soon} <span class="n">{buckets.upcoming.length}</span></h3>
-                {buckets.upcoming.length ? <ul class="mini">{buckets.upcoming.slice(0, 4).map((i) => <li><a href={link(U.ipo(i.slug))}>{i.name}</a> <small>{T.opens} {fmtDate(i.open!, lang)}</small></li>)}</ul> : <p class="s">—</p>}
-              </div>
-            </div>
-            {buckets.listingToday.length > 0 && <p class="s"><strong>{T.listToday}:</strong> {buckets.listingToday.map((i, n) => <>{n > 0 && ', '}<a href={link(U.ipo(i.slug))}>{i.name}</a></>)}</p>}
-          </>
-        ) : <p class="s">{T.ipoNa}</p>}
-        <a class="more" href={link(U.ipoHub)}>{T.ipos} →</a>
+  <section class="tables" aria-labelledby="tbl-h">
+    <div class="sec-head"><div><p class="eyebrow">{hi ? 'शहर और इश्यू' : 'City and issue tables'}</p><h2 id="tbl-h">{hi ? 'मेट्रो शहरों के ईंधन भाव और आईपीओ कैलेंडर' : 'Metro fuel prices and the IPO calendar'}</h2></div></div>
+    <div class="two">
+      <div>
+        <div class="sub-head"><h3>{hi ? 'मेट्रो शहर' : 'Metro cities'}</h3>{hasPage(link(U.fuelHub('petrol'))) && <a class="more" href={link(U.fuelHub('petrol'))}>{hi ? 'सभी शहर' : 'All cities'} →</a>}</div>
+        {metro.length > 0 ? (
+          <div class="tbl-wrap card"><table class="mt"><caption class="sr">{hi ? 'मेट्रो शहरों में पेट्रोल और डीज़ल' : 'Petrol and diesel in metro cities'}</caption>
+            <thead><tr><th scope="col">{hi ? 'शहर' : 'City'}</th><th scope="col" class="r">{hi ? 'पेट्रोल (₹/ली)' : 'Petrol (₹/L)'}</th><th scope="col" class="r">{hi ? 'डीज़ल (₹/ली)' : 'Diesel (₹/L)'}</th><th scope="col" class="r">{hi ? 'बदला' : 'Revised'}</th></tr></thead>
+            <tbody>{metro.map((r) => <tr><th scope="row"><a href={link(U.fuelCity('petrol', r.slug))}>{r.name}</a></th><td class="r num">{inr(r.petrol, 2)}</td><td class="r num">{r.diesel != null ? inr(r.diesel, 2) : '—'}</td><td class="r">{r.on ? fmtDate(r.on, lang) : '—'}</td></tr>)}</tbody></table></div>
+        ) : <p>{T.na}</p>}
       </div>
-      <a class="tile" href={link(U.bankToday)}>
-        <span class="k">{T.bank}</span>
-        <span class={`v ${bank?.open ? 'ok' : 'closed'}`}>{bankLabel}</span>
-        {bank && bank.regionalToday > 0 && <span class="s">{bank.regionalToday} {T.regional}</span>}
-        {nextName && <span class="s">{T.nextClose}: {nextName}</span>}
-      </a>
-      {mandiRows.length > 0 && (
-        <div class="tile wide">
-          <span class="k">{T.mandi}{m?.fixture ? (hi ? ' (नमूना डेटा)' : ' (sample data)') : ''}</span>
-          <ul class="mini">{mandiRows.map((r) => <li><strong>{r.commodity}</strong> · {r.market}, {r.state} <small class="num">{inr(r.modal)}/qtl</small></li>)}</ul>
-          <a class="more" href={link(U.mandiHub)}>{T.mandiAll} →</a>
+      <div>
+        <div class="sub-head"><h3>{hi ? 'आईपीओ कैलेंडर' : 'IPO calendar'}</h3><a class="more" href={link(U.ipoHub)}>{hi ? 'सभी इश्यू' : 'All issues'} →</a></div>
+        <div class="card ipos">
+          {ipo ? (<>
+            {[...buckets.open.map((i) => [i, 'open'] as const), ...buckets.upcoming.map((i) => [i, 'soon'] as const)].slice(0, 5).map(([i, st]) => (
+              <div class="ipo-row"><div><a class="nm" href={link(U.ipo(i.slug))}>{i.name}</a><span class="s">{(i as any).segment === 'sme' ? 'SME' : (hi ? 'मेनबोर्ड' : 'Mainboard')} · {st === 'open' ? `${T.closes} ${fmtDate(i.close!, lang)}` : `${T.opens} ${fmtDate(i.open!, lang)}`}</span></div><span class={`st ${st}`}>{st === 'open' ? (hi ? 'खुला' : 'Open') : (hi ? 'जल्द' : 'Soon')}</span></div>
+            ))}
+            {buckets.open.length + buckets.upcoming.length === 0 && <p class="s pad">{T.noIpo}</p>}
+            {buckets.listingToday.length > 0 && <p class="s pad"><strong>{T.listToday}:</strong> {buckets.listingToday.map((i, n) => <>{n > 0 && ', '}<a href={link(U.ipo(i.slug))}>{i.name}</a></>)}</p>}
+          </>) : <p class="s pad">{T.ipoNa}</p>}
         </div>
+      </div>
+    </div>
+    <div class="two b">
+      <a class="card mini-card" href={link(U.bankToday)}><span class="k">{T.bank}</span><span class={`big ${bank?.open ? 'ok' : 'closed'}`}>{bankLabel}</span>{bank && bank.regionalToday > 0 && <span class="s">{bank.regionalToday} {T.regional}</span>}{nextName && <span class="s">{T.nextClose}: {nextName}</span>}</a>
+      {mandiRows.length > 0 && (
+        <div class="card mini-card"><span class="k">{T.mandi}{m?.fixture ? (hi ? ' (नमूना डेटा)' : ' (sample data)') : ''}</span>
+          <ul class="mini">{mandiRows.slice(0, 3).map((r) => <li><strong>{r.commodity}</strong> · {r.market}, {r.state} <small class="num">{inr(r.modal)}/qtl</small></li>)}</ul>
+          <a class="more" href={link(U.mandiHub)}>{T.mandiAll} →</a></div>
       )}
     </div>
     {bh?.provisional && <p class="notice" role="note">{hi ? 'बैंक छुट्टियों की सूची अनंतिम है।' : 'The bank holiday list is provisional.'}</p>}
@@ -220,7 +209,19 @@ const dateLong = fmtDate(today, lang, false);
 
   <AdSlot slot={2} />
 
-  <section aria-labelledby="calc-h">
+  <Videos topics={['ipo', 'gold', 'mandi']} lang={lang} max={3} spread heading={hi ? 'आंकड़ों के पीछे की बात, वीडियो में' : 'The numbers behind the rates, in video'} />
+
+  <section class="editorial" aria-labelledby="ed-h">
+    <div>
+      <p class="eyebrow">{hi ? 'संपादकीय नियम' : 'Editorial standards'}</p>
+      <h2 id="ed-h">{hi ? 'हर आंकड़ा, उसके स्रोत के साथ' : 'Every number, with its source'}</h2>
+      <p>{hi ? 'हम सुरक्षित पोर्टल स्क्रैप नहीं करते और जो मान न मिले उसे अंदाज़े से नहीं भरते। हर आंकड़े के साथ स्रोत और तारीख होती है।' : 'We do not scrape protected portals, and we do not fill a missing value from memory. Every figure carries a source and a date.'}</p>
+      <p><a class="btn-line" href={link('/data-sources/')}>{hi ? 'डेटा का तरीका पढ़ें' : 'Read the data methodology'}</a></p>
+    </div>
+    <div class="faq-list">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+
+  <section class="calcs" aria-labelledby="calc-h">
     <h2 id="calc-h">{T.calcs}</h2>
     {calcs.length > 0 ? (
       <ul class="hubs">{calcs.map((c) => <li><a class="hub" href={c.url}>{c.h1}</a></li>)}</ul>
@@ -233,8 +234,6 @@ const dateLong = fmtDate(today, lang, false);
     {T.prose.map((p) => <p>{p}</p>)}
   </section>
 
-  <Videos topics={['ipo', 'gold', 'fuel', 'mandi']} lang={lang} max={3} />
-
   <section class="follow" aria-labelledby="follow-h">
     <h2 id="follow-h">{T.follow}</h2>
     <FollowBar lang={lang} />
@@ -246,73 +245,111 @@ const dateLong = fmtDate(today, lang, false);
 </Base>
 
 <style>
-  .hero{display:grid;background:var(--brand);color:#fff;border-radius:var(--r);overflow:hidden;margin-bottom:22px}
-  .hero-text{padding:22px 18px 20px}
-  .hero h1{color:#fff;font-size:clamp(1.55rem,6vw,2.4rem);margin:6px 0 10px;max-width:20ch}
-  .hero .kicker{margin:0;font-size:.82rem;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
-  .hero .lede{margin:0;color:#e4f3ec;max-width:56ch;font-size:1rem}
-  .hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-  .hero .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--gold);color:#241800;font-weight:700;text-decoration:none;font-size:.92rem}
-  .hero .cta a:hover{filter:brightness(1.07)}
-  .hero .stamp{margin:14px 0 0;font-size:.8rem;color:#bfe0d2}
-  .hero .stamp time{color:#fff}
-  .hero .photo{margin:0;position:relative;min-height:170px}
-  .hero .photo img{height:100%;min-height:170px;border-radius:0}
-  .hero .photo figcaption{position:absolute;right:0;bottom:0;margin:0;padding:3px 8px;background:rgba(0,0,0,.55);color:#fff;border-top-left-radius:6px;max-width:100%}
-  @media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr}.hero-text{padding:34px 32px}.hero .photo img{min-height:340px}}
-  .snap h2,.hubs-wrap h2{margin-top:4px}
-  .tiles{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;min-width:0;min-height:44px}
-  a.tile:hover{border-color:var(--brand-2)}
-  .tile.wide{grid-column:1/-1}
-  .tile .k{font-size:.78rem;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
-  .tile .tag{font-size:.66rem;text-transform:none;letter-spacing:0;background:var(--accent-bg);color:var(--accent);padding:1px 6px;border-radius:999px;font-weight:700}
-  .tile .v{font-size:clamp(1.45rem,6.4vw,2.1rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px;overflow-wrap:anywhere}
-  .tile .v.ok{color:var(--down);font-size:clamp(1.2rem,5vw,1.6rem)}
-  .tile .v.closed{color:var(--up);font-size:clamp(1.2rem,5vw,1.6rem)}
-  .tile .u{font-size:.85rem;color:var(--ink-2)}
-  .tile .s{font-size:.85rem;color:var(--ink-3)}
-  .tile .more{margin-top:auto;padding-top:8px;font-weight:700;font-size:.92rem}
-  .tile h3{font-size:.92rem;margin:8px 0 4px;color:var(--ink-2)}
-  .tile h3 .n{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--surface-2);text-align:center;font-variant-numeric:tabular-nums}
-  .ipo-cols{display:grid;gap:10px;grid-template-columns:1fr}
-  .mini{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.92rem}
+  .hero{display:grid;gap:18px;margin-bottom:28px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;font-size:.8rem}
+  .badge{background:var(--brand-soft);color:var(--brand-soft-ink);padding:3px 10px;border-radius:6px;font-weight:600}
+  .upd{color:var(--ink-3)}
+  .hero h1{font-size:clamp(1.75rem,6.4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;max-width:19ch;margin:0 0 12px}
+  .hero .lede{margin:0 0 18px;max-width:58ch;color:var(--ink-2)}
+  .hero-search{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:560px;min-height:50px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink-3);font:inherit;text-align:left;cursor:text}
+  .hero-search:hover{border-color:var(--brand)}
+  .hero-search svg{color:var(--brand);flex:none}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+  .hero .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
+  .hero .cta a.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .hero .cta a:hover{filter:brightness(.97)}
+  .desk{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+  .desk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .desk-top h2{margin:0;font-size:1rem}
+  .pill{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px}
+  .pill.ok{background:var(--down-bg);color:var(--down)}
+  .pill.closed{background:var(--up-bg);color:var(--up)}
+  .desk-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;color:var(--ink);text-decoration:none;min-width:0}
+  .stat:hover{border-color:var(--brand)}
+  .stat .k{font-size:.78rem;color:var(--ink-3)}
+  .stat .v{font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,5.2vw,1.6rem);line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .stat .v small{font-size:.8rem;font-weight:400;color:var(--ink-3)}
+  .stat .s{font-size:.76rem;color:var(--ink-3)}
+  .desk-foot{display:flex;justify-content:space-between;margin:12px 2px 0;font-size:.8rem;color:var(--ink-3)}
+  .eyebrow{margin:0 0 2px;font-size:.78rem;font-weight:600;color:var(--brand)}
+  .sec-head h2{margin-top:0}
+  .two{display:grid;gap:18px;grid-template-columns:1fr}
+  .two>*{min-width:0}
+  .two.b{margin-top:16px;align-items:start}
+  .sub-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .sub-head h3{margin:0;font-size:1.1rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+  .mt caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .mt a,.ipo-row .nm,.ipos a{text-decoration:none;color:var(--brand)}
+  .mt a:hover,.ipo-row .nm:hover{text-decoration:underline}
+  .mt{width:100%;border-collapse:collapse;font-size:.92rem}
+  .mt th,.mt td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-weight:400}
+  .mt thead th{font-size:.78rem;color:var(--ink-3);font-weight:600;background:var(--surface-2)}
+  .mt tbody th{font-weight:600}
+  .mt tbody tr:last-child>*{border-bottom:0}
+  .mt .r{text-align:right}
+  .mt td.r{font-weight:600}
+  .ipos{padding:4px 14px}
+  .ipo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .ipo-row:last-of-type{border-bottom:0}
+  .ipo-row .nm{font-weight:600;display:block}
+  .ipo-row .s{display:block;font-size:.8rem;color:var(--ink-3)}
+  .st{font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .st.open{background:var(--down-bg);color:var(--down)}
+  .st.soon{background:var(--surface-3);color:var(--ink-2)}
+  .pad{padding:12px 0;margin:0}
+  .mini-card{display:flex;flex-direction:column;gap:4px;padding:14px;color:var(--ink);text-decoration:none}
+  a.mini-card:hover{border-color:var(--brand)}
+  .mini-card .k{font-size:.78rem;font-weight:600;color:var(--ink-3)}
+  .mini-card .big{font-family:var(--head);font-weight:700;font-size:1.3rem}
+  .mini-card .big.ok{color:var(--down)} .mini-card .big.closed{color:var(--up)}
+  .mini-card .s{font-size:.84rem;color:var(--ink-3)}
+  .mini{list-style:none;margin:0;padding:0;font-size:.92rem}
   .mini li{padding:6px 0;border-bottom:1px solid var(--line)}
   .mini li:last-child{border-bottom:0}
   .mini small{display:block;color:var(--ink-3);font-size:.8rem}
-  .notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-sm);padding:10px 14px;font-size:.92rem;margin:12px 0 0}
+  .notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-sm);padding:10px 14px;font-size:.92rem;margin:14px 0 0}
   .notice-soft{font-size:.84rem;color:var(--ink-3);margin:10px 2px 0}
-  .hubs{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hub{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-  .hub:hover{border-color:var(--brand-2);background:var(--surface-2)}
-  .hub::after{content:"›";color:var(--accent);font-size:1.2rem;margin-left:6px}
+  .more{color:var(--brand);font-weight:600;text-decoration:none;font-size:.92rem}
+  .more:hover{text-decoration:underline}
   .cats{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
   .cat{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none;min-height:72px}
-  .cat:hover{border-color:var(--brand-2);box-shadow:var(--shadow)}
-  .cat svg{grid-row:span 2;color:var(--brand-2);background:var(--surface-2);border-radius:10px;padding:9px;width:44px;height:44px}
-  .cat .ct{font-weight:700;font-family:var(--serif);font-size:1.05rem}
+  .cat:hover{border-color:var(--brand)}
+  .cat svg{grid-row:span 2;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:9px;width:44px;height:44px}
+  .cat .ct{font-weight:600;font-family:var(--head);font-size:1.02rem}
   .cat .cx{font-size:.86rem;color:var(--ink-3);line-height:1.4}
   .all{margin-top:12px}
-  .all summary{cursor:pointer;font-weight:600;color:var(--brand-2);min-height:44px;display:flex;align-items:center}
-  .all .hubs{margin-top:6px}
-  @media (min-width:600px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (min-width:960px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .all summary{cursor:pointer;font-weight:600;color:var(--brand);min-height:44px;display:flex;align-items:center}
+  .hubs{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hub{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+  .hub:hover{border-color:var(--brand);background:var(--surface-2)}
+  .hub::after{content:"›";color:var(--brand);font-size:1.2rem;margin-left:6px}
+  .editorial{display:grid;gap:20px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+  .editorial h2{margin:0 0 10px}
+  .btn-line{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--brand);border-radius:var(--r-sm);color:var(--brand);font-weight:600;text-decoration:none}
+  .btn-line:hover{background:var(--brand-soft)}
+  .faq-list details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:8px;padding:0 14px}
+  .faq-list summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600;font-family:var(--head);list-style:none}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";margin-left:auto;padding-left:10px;color:var(--brand);font-size:1.3rem;font-weight:400}
+  .faq-list details[open] summary::after{content:"\2212"}
+  .faq-list p{margin:0 0 14px;color:var(--ink-2)}
+  .calcs{margin-top:8px}
   .prose{margin-top:8px}
   .prose p{max-width:68ch}
   .follow{margin-top:8px;background:var(--surface-2);border-radius:var(--r);padding:14px 16px}
   .follow h2{margin-top:0;font-size:1.1rem}
   .follow .bar,.follow .share{margin-top:0}
-  .more{color:var(--brand-2);text-decoration:none}
-  .more:hover{text-decoration:underline}
   @media (min-width:600px){
-    .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .tile.wide{grid-column:span 3}
-    .ipo-cols{grid-template-columns:1fr 1fr}
+    .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hubs{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   @media (min-width:960px){
-    .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .tile.wide{grid-column:span 4}
+    .hero{grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;margin-top:12px}
+    .two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+    .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
     .hubs{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .editorial{grid-template-columns:.8fr 1.2fr;gap:44px}
   }
 </style>

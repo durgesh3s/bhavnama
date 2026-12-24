@@ -65,3 +65,4 @@ Two titles of 71 characters (one Hindi holiday state page), one Hindi FAQ schema
 - YouTube: 12 oEmbed-verified videos in src/data/videos.json, shown with a click-to-load facade. Upload dates not checked; review before launch.
 - Home copy rewritten with the unslop skill.
 - Not done: Stitch design import (CLI needs the owner's Google sign-in: `npx @google/stitch login`).
+- Stitch import (24 Dec, later): fetched screens/home-refined/AajKaBhavRefined.html and tailwind.config.js from the Stitch project. Whole site retheme to its "Civic-Financial Utility" spec: teal #005C55 on #F7FAF8, white cards with hairlines, Red Hat Text + Instrument Sans (self-hosted woff2, font-display optional), light header with scrolling rate ticker, Morning desk hero, metro fuel table beside IPO calendar, FAQ accordion, light footer. Logo recoloured to teal. Not built: the 30-day chart and quick gold estimator section (only one day of gold history exists). Lighthouse: all targets met, 0 CLS.
