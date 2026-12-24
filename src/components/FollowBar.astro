@@ -3,8 +3,11 @@ import type { Lang } from '../seo/types';
 import { t } from '../lib/i18n';
 import { OPERATOR } from '../config';
 const { lang = 'en' } = Astro.props as { lang?: Lang };
+// Channel links come from WHATSAPP_CHANNEL_URL / TELEGRAM_CHANNEL_URL; a button with no link is not rendered.
 ---
-<div class="bar" style="margin-top:10px">
-  <a class="btn wa sm" href={OPERATOR.whatsappChannel} rel="noopener nofollow">{t(lang, 'followWa')}</a>
-  <a class="btn tg sm" href={OPERATOR.telegram} rel="noopener nofollow">{t(lang, 'followTg')}</a>
-</div>
+{(OPERATOR.whatsappChannel || OPERATOR.telegram) && (
+  <div class="bar" style="margin-top:10px">
+    {OPERATOR.whatsappChannel && <a class="btn wa sm" href={OPERATOR.whatsappChannel} rel="noopener nofollow">{t(lang, 'followWa')}</a>}
+    {OPERATOR.telegram && <a class="btn tg sm" href={OPERATOR.telegram} rel="noopener nofollow">{t(lang, 'followTg')}</a>}
+  </div>
+)}

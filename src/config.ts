@@ -19,7 +19,7 @@ export const MAX_FILES = 15000;
 export const OPERATOR = {
   name: '[Operator name, to be added by owner]',
   email: 'contact@bhavnama.in',
-  whatsappChannel: 'https://whatsapp.com/channel/PLACEHOLDER',
-  telegram: 'https://t.me/PLACEHOLDER',
+  whatsappChannel: get('WHATSAPP_CHANNEL_URL', ''),
+  telegram: get('TELEGRAM_CHANNEL_URL', ''),
 };
 export const absUrl = (path: string) => SITE_URL + path;

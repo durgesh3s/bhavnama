@@ -151,7 +151,7 @@ for (const [url, file] of builtUrls) {
     try {
       const o = JSON.parse(m[1]);
       if (o['@type'] === 'BreadcrumbList' && !(o.itemListElement?.length)) err('ld', `${url}: empty BreadcrumbList`);
-      if (o['@type'] === 'FAQPage') for (const q of o.mainEntity ?? []) if (!html.includes(String(q.name).slice(0, 25).replace(/&/g, '&amp;'))) warn(`${url}: FAQ schema question not visible: ${q.name}`);
+      if (o['@type'] === 'FAQPage') for (const q of o.mainEntity ?? []) if (!html.replace(/&quot;/g, '"').includes(String(q.name).slice(0, 25).replace(/&/g, '&amp;'))) warn(`${url}: FAQ schema question not visible: ${q.name}`);
     } catch { err('ld', `${url}: invalid JSON-LD`); }
   }
   // anchors

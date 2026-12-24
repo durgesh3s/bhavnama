@@ -61,7 +61,7 @@ export function getEntries(): PageEntry[] {
         secondary: hi ? [] : [`is bank open today in ${info.name.toLowerCase()}`, `${info.name.toLowerCase()} bank holiday list 2027`],
         intent: hi ? `${info.name_hi} की 2027 बैंक छुट्टियां और आज का हाल` : `state bank holidays 2027 and today answer, ${info.name}`,
         alternate: alt(`/bank-holidays/${s.slug}/`),
-        title: hi ? `${info.name_hi} बैंक छुट्टियां 2027: सूची और आज का हाल` : `Bank Holidays 2027 ${info.name}${info.name.length > 30 ? '' : ': List, Open Today?'}`,
+        title: hi ? `${info.name_hi} बैंक छुट्टियां 2027${info.name_hi.length > 30 ? '' : ': सूची और आज का हाल'}` : `Bank Holidays 2027 ${info.name}${info.name.length > 30 ? '' : ': List, Open Today?'}`,
         h1: hi ? `${info.name_hi} बैंक छुट्टियां 2027` : `Bank holidays 2027 ${info.name}`,
         description: hi ? `${info.name_hi} में आज बैंक: ${word}। 2027 की पूरी सूची, लंबे सप्ताहांत और कैलेंडर फ़ाइल।` : `Bank holidays 2027 in ${info.name}. Today: ${word}. Full year list, long weekends and an ICS calendar file.`,
         indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), hubCrumb(lang), { name, url: lp(lang, `/bank-holidays/${s.slug}/`) }],
