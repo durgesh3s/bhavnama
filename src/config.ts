@@ -17,7 +17,7 @@ export const MAX_FILES = 15000;
 
 /** Placeholders until the owner supplies real values (see docs/LAUNCH_CHECKLIST.md). */
 export const OPERATOR = {
-  name: '[Operator name, to be added by owner]',
+  name: 'Durgesh Singh',
   email: 'contact@bhavnama.in',
   whatsappChannel: get('WHATSAPP_CHANNEL_URL', ''),
   telegram: get('TELEGRAM_CHANNEL_URL', ''),
