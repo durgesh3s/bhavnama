@@ -46,7 +46,7 @@ jobs:
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "no Cloudflare token, skipping deploy"; exit 0; }
           # Upload from a neutral folder: wrangler tries to auto-configure the project when run inside it.
-          rm -rf "$RUNNER_TEMP/up" && mkdir -p "$RUNNER_TEMP/up" && cp -R dist "$RUNNER_TEMP/up/dist"
+          rm -rf "$RUNNER_TEMP/up" && mkdir -p "$RUNNER_TEMP/up" && cp -R dist "$RUNNER_TEMP/up/dist" && cp -R pages-functions "$RUNNER_TEMP/up/functions"
           cd "$RUNNER_TEMP/up" && npx -y wrangler@latest pages deploy dist --project-name bhavnama --branch main --commit-dirty=true
       - name: Alert on failure
         if: failure()
