@@ -327,6 +327,16 @@ pre{overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);bor
 .vframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (min-width:700px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* video marquee: every video scrolls in one loop; pauses on hover, focus and while one is playing */
+.vmq{margin-top:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.vtrack{display:flex;width:max-content;animation:vmq calc(var(--n)*6s) linear infinite}
+.vmq:hover .vtrack,.vmq:focus-within .vtrack,.vmq:has(.vframe) .vtrack{animation-play-state:paused}
+.vmq .vrow{display:flex;gap:14px;margin:0;padding:0 7px;list-style:none}
+.vmq .vrow>li{width:280px;flex:none}
+@keyframes vmq{to{transform:translateX(-50%)}}
+@media (max-width:699px){.vmq .vrow>li{width:240px}}
+@media (prefers-reduced-motion:reduce){.vmq{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.vtrack{animation:none}.vdup{display:none}}
+
 /* photos */
 .photo{margin:0 0 18px}
 .photo img{display:block;width:100%;height:clamp(130px,28vw,230px);object-fit:cover;border-radius:var(--r)}

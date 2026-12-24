@@ -1,29 +1,55 @@
 ---
 import videos from '../data/videos.json';
 import type { Lang } from '../seo/types';
-interface Props { topics: string[]; lang: Lang; max?: number; heading?: string; spread?: boolean }
-const { topics, lang, max = 3, heading, spread = false } = Astro.props;
+interface Props { topics: string[]; lang: Lang; max?: number; heading?: string; spread?: boolean; marquee?: boolean }
+const { topics, lang, max = 3, heading, spread = false, marquee = false } = Astro.props;
 const hi = lang === 'hi';
 // Same language first, then the rest; a page never shows more than `max` cards.
-const pool = (videos as any[]).filter((v) => topics.includes(v.topic));
+const pool = (videos as any[]).filter((v) => marquee || topics.includes(v.topic));
 const ordered = [...pool.filter((v) => v.lang === lang), ...pool.filter((v) => v.lang !== lang)];
 // spread: one video per topic, in the order the topics are listed
-const picked = (spread ? topics.map((t) => ordered.find((v) => v.topic === t)).filter(Boolean) as any[] : ordered).slice(0, max);
+const picked = marquee ? ordered : (spread ? topics.map((t) => ordered.find((v) => v.topic === t)).filter(Boolean) as any[] : ordered).slice(0, max);
 const H = heading ?? (hi ? 'देखें और समझें' : 'Watch and learn');
 ---
 {picked.length > 0 && (
   <section class="vids" aria-labelledby="vids-h">
     <h2 id="vids-h">{H}</h2>
     <p class="vids-note">{hi ? 'ये वीडियो अलग चैनलों के हैं। कानून और दरें बदलती रहती हैं, इसलिए आंकड़े इसी साइट के पेजों से मिलाएं।' : 'These videos come from other channels. Rules and rates change, so check any figure against the pages on this site.'}</p>
-    <ul class="vgrid">{picked.map((v) => (
-      <li>
-        <button class="vcard" type="button" data-yt={v.id} data-title={v.title} aria-label={`${hi ? 'चलाएं' : 'Play'}: ${v.title}`}>
-          <span class="vthumb"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
-          <span class="vtitle">{v.title}</span>
-          <span class="vmeta">{v.channel}{v.lang !== lang ? (hi ? ' · अंग्रेज़ी' : ' · Hindi') : ''}</span>
-        </button>
-        <noscript><a href={`https://www.youtube.com/watch?v=${v.id}`}>{v.title}</a></noscript>
-      </li>
-    ))}</ul>
+    {marquee ? (
+      <div class="vmq" style={`--n:${picked.length}`}>
+        <div class="vtrack">
+          <ul class="vgrid vrow">{picked.map((v) => (
+            <li>
+              <button class="vcard" type="button" data-yt={v.id} data-title={v.title} aria-label={`${hi ? 'चलाएं' : 'Play'}: ${v.title}`}>
+                <span class="vthumb"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+                <span class="vtitle">{v.title}</span>
+                <span class="vmeta">{v.channel}{v.lang !== lang ? (hi ? ' · अंग्रेज़ी' : ' · Hindi') : ''}</span>
+              </button>
+              <noscript><a href={`https://www.youtube.com/watch?v=${v.id}`}>{v.title}</a></noscript>
+            </li>
+          ))}</ul>
+          <ul class="vgrid vrow vdup" aria-hidden="true">{picked.map((v) => (
+            <li>
+              <button class="vcard" type="button" tabindex="-1" data-yt={v.id} data-title={v.title}>
+                <span class="vthumb"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+                <span class="vtitle">{v.title}</span>
+                <span class="vmeta">{v.channel}{v.lang !== lang ? (hi ? ' · अंग्रेज़ी' : ' · Hindi') : ''}</span>
+              </button>
+            </li>
+          ))}</ul>
+        </div>
+      </div>
+    ) : (
+      <ul class="vgrid">{picked.map((v) => (
+        <li>
+          <button class="vcard" type="button" data-yt={v.id} data-title={v.title} aria-label={`${hi ? 'चलाएं' : 'Play'}: ${v.title}`}>
+            <span class="vthumb"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" /><span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+            <span class="vtitle">{v.title}</span>
+            <span class="vmeta">{v.channel}{v.lang !== lang ? (hi ? ' · अंग्रेज़ी' : ' · Hindi') : ''}</span>
+          </button>
+          <noscript><a href={`https://www.youtube.com/watch?v=${v.id}`}>{v.title}</a></noscript>
+        </li>
+      ))}</ul>
+    )}
   </section>
 )}
