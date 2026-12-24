@@ -5,7 +5,7 @@ const get = (k: string, d = ''): string => env[k] ?? iv[k] ?? d;
 
 export const SITE_NAME = get('SITE_NAME', 'Bhavnama');
 export const SITE_NAME_HI = get('SITE_NAME_HI', 'भावनामा');
-export const SITE_URL = get('SITE_URL', 'https://bhavnama.example').replace(/\/$/, '');
+export const SITE_URL = get('SITE_URL', 'https://bhavnama.in').replace(/\/$/, '');
 export const SITE_MODE: 'preview' | 'production' = get('SITE_MODE', 'preview') === 'production' ? 'production' : 'preview';
 export const ADS_ENABLED = get('ADS_ENABLED') === 'true';
 export const ADSENSE_PUB_ID = get('ADSENSE_PUB_ID');
@@ -18,7 +18,7 @@ export const MAX_FILES = 15000;
 /** Placeholders until the owner supplies real values (see docs/LAUNCH_CHECKLIST.md). */
 export const OPERATOR = {
   name: '[Operator name, to be added by owner]',
-  email: 'contact@bhavnama.example',
+  email: 'contact@bhavnama.in',
   whatsappChannel: 'https://whatsapp.com/channel/PLACEHOLDER',
   telegram: 'https://t.me/PLACEHOLDER',
 };
