@@ -4,6 +4,8 @@ import AdSlot from '../../components/AdSlot.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import FollowBar from '../../components/FollowBar.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
+import Photo from '../../components/Photo.astro';
+import Videos from '../../components/Videos.astro';
 import ChangeBadge from '../../components/ChangeBadge.astro';
 import type { PageEntry, Lang } from '../../seo/types';
 import { U } from '../../lib/links';
@@ -59,21 +61,20 @@ const lastUpdated = g?.updated_at ?? f?.updated_at ?? null;
 // ---- copy ----
 const C = {
   en: {
-    kicker: 'Today in India', lede: 'Petrol and diesel by city, an indicative gold and silver rate, open IPOs, bank holidays and mandi prices. Each number carries its date and source.',
+    kicker: 'Today in India', lede: 'Petrol and diesel by city, an indicative gold and silver rate, open IPOs, bank holidays and mandi prices. Every figure shows its date and where it came from.',
     snap: "Today's snapshot", petrol: 'Petrol, Delhi', diesel: 'Diesel, Delhi', perL: 'per litre', gold: 'Gold 24K, 10 g', silver: 'Silver, 1 kg',
     howCalc: 'How it is calculated', ipos: 'IPOs', openNow: 'Open now', soon: 'Opening soon', listToday: 'Listing today',
     noIpo: 'No issue is open today in our list.', ipoNa: 'IPO list not available right now.', closes: 'Closes', opens: 'Opens', lists: 'Lists',
     bank: 'Bank today, all India', bankOpen: 'Open', bankSun: 'Closed: Sunday', bank2: 'Closed: second Saturday', bank4: 'Closed: fourth Saturday',
     regional: 'regional holidays today', nextClose: 'Next closure', mandi: 'Mandi highlight', mandiAll: 'Full mandi bhav',
-    hubs: 'Every hub', calcs: 'Calculators', calcHub: 'All calculators', calcSoon: 'Gold jewellery, gold loan, fuel trip, IPO lot, crop value and bank working days. Each one opens from its own page, with its method written out.',
-    howRead: 'How to read these numbers', follow: 'Get the daily rate on your phone', shareText: 'Aaj ka Bhav: petrol, gold, IPO and mandi rates today',
+    hubs: 'Every hub', calcs: 'Calculators', calcHub: 'All calculators', calcSoon: 'Gold jewellery, gold loan, fuel trip, IPO lot, crop value and bank working days. Each opens on its own page with the method written out.',
+    howRead: 'How to read these numbers', follow: 'Get the daily rate on your phone', shareText: 'Bhavnama: petrol, gold, IPO and mandi rates today',
     na: 'not available', unknownDate: 'date not recorded', updated: 'Last updated',
     notice: 'Bank status is for all India. State holidays are listed by state on the holiday pages.',
     prose: [
-      'Each number on this page has a date and a source. The petrol and diesel figures are Delhi prices from our city table. The gold and silver figures are indicative rates we calculate from the international spot price, the dollar rate and the import duty. The IPO and holiday lists come from the issue documents and exchange notices we record. A dash means the value is not in our data today, and we do not fill it in from memory.',
-      'Use the hubs below to go deeper. Each hub lists every city, issue, market or holiday list it covers, and each detail page shows its own numbers, the last change and a link to the source.',
-      'The gold rate is not a jeweller\'s rate. Shops add making charges, wastage, GST and their own margin, so the price you pay at a counter will differ. Our figure shows the base rate before GST, so you can follow the market movement. The data sources page sets out the formula.',
-      'Each page keeps its date until the figure changes. The time stamp at the top of a page is the moment its data last moved, not the moment the page was built. If the time stamp is old, nothing has changed since then, and the value is still the latest we have recorded.',
+      'Petrol and diesel here are Delhi prices from our city table. Gold and silver are not jeweller rates: we work them out from the international spot price, the dollar rate and import duty, and show them before GST. IPO and holiday lists come from issue documents and exchange notices. A dash means we have no value today, and we leave the gap instead of guessing.',
+      'At a jewellery counter you will pay more than the rate shown here, because shops add making charges, wastage, GST and their own margin. The formula is on the data sources page.',
+      'The time at the top of a page is when its data last changed, not when the page was built. An old time means nothing has moved since, and the value is still the latest we have recorded.',
     ],
   },
   hi: {
@@ -106,6 +107,17 @@ const hubs: [string, string][] = hi
      ['Mandi bhav', U.mandiHub], ['MSP list', U.msp], ['Bank holidays', U.bankHub], ['Is bank open today', U.bankToday],
      ['Stock market holidays', U.marketHolidays], ['Calculators', '/calculators/']];
 const link = (p: string) => lp(lang, p);
+const cta: [string, string][] = ([
+  [hi ? 'पेट्रोल भाव' : 'Petrol price', U.fuelHub('petrol')], [hi ? 'सोने का भाव' : 'Gold rate', U.gold], [hi ? 'आईपीओ' : 'IPO calendar', U.ipoHub],
+] as [string, string][]).filter(([, h]) => hasPage(lp(lang, h)));
+const cats: { k: string; label: string; text: string; href: string; icon: string }[] = [
+  { k: 'fuel', label: hi ? 'ईंधन' : 'Fuel', href: U.fuelHub('petrol'), text: hi ? 'पेट्रोल, डीज़ल, सीएनजी और एलपीजी, शहर और राज्य के हिसाब से।' : 'Petrol, diesel, CNG and LPG for each city and state.', icon: 'M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-2.5-2.5M7 8h5' },
+  { k: 'gold', label: hi ? 'सोना-चांदी' : 'Gold & silver', href: U.gold, text: hi ? 'संकेतात्मक भाव, पिछले दिनों का इतिहास और गहनों का कैलकुलेटर।' : 'Indicative rates, past prices and a jewellery calculator.', icon: 'M3 17l2.5-6h13L21 17zM8 11l1.5-4h5L16 11' },
+  { k: 'ipo', label: hi ? 'आईपीओ' : 'IPO', href: U.ipoHub, text: hi ? 'खुले और आने वाले इश्यू, लॉट साइज़ और अलॉटमेंट की जगह।' : 'Open and upcoming issues, lot sizes and where to check allotment.', icon: 'M4 19V9M10 19V5M16 19v-7M22 19H2M4 6l6-3 6 5 4-3' },
+  { k: 'mandi', label: hi ? 'मंडी' : 'Mandi', href: U.mandiHub, text: hi ? 'फसल और राज्य के हिसाब से मंडी भाव, साथ में MSP।' : 'Crop prices by market and state, with MSP alongside.', icon: 'M12 21V9M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2-1-2-4 0-6 2 2 2 5 0 6z' },
+  { k: 'holidays', label: hi ? 'छुट्टियां' : 'Holidays', href: U.bankHub, text: hi ? 'बैंक और शेयर बाज़ार की छुट्टियां, राज्य के अनुसार।' : 'Bank and stock market holidays, state by state.', icon: 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M9 3v4M15 3v4' },
+  { k: 'calc', label: hi ? 'कैलकुलेटर' : 'Calculators', href: '/calculators/', text: hi ? 'सोना, ईंधन, आईपीओ, फसल और बैंक कार्य-दिवस के हिसाब।' : 'Gold, fuel, IPO, crop and bank working-day sums.', icon: 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0' },
+].filter((c) => hasPage(lp(lang, c.href)));
 const bankLabel = !bank ? T.na : bank.open ? T.bankOpen : bank.reason === 'sunday' ? T.bankSun : bank.reason === 'second-saturday' ? T.bank2 : bank.reason === 'fourth-saturday' ? T.bank4 : `${hi ? 'बंद' : 'Closed'}: ${hi ? (bank.holidayNameHi ?? bank.holidayName) : bank.holidayName}`;
 const nextName = next ? `${fmtDate(next.date, lang)}${next.name ? ` (${next.name})` : ''}` : null;
 const weekday = fmtWeekday(today, lang);
@@ -113,10 +125,14 @@ const dateLong = fmtDate(today, lang, false);
 ---
 <Base entry={entry}>
   <section class="hero" aria-labelledby="home-h1">
-    <p class="kicker">{T.kicker} · {weekday}, {dateLong}</p>
-    <h1 id="home-h1">{entry.h1}</h1>
-    <p class="lede">{T.lede}</p>
-    {lastUpdated && <p class="stamp">{T.updated}: <time datetime={lastUpdated}>{fmtDateTimeIST(lastUpdated, lang)}</time></p>}
+    <div class="hero-text">
+      <p class="kicker">{T.kicker} · {weekday}, {dateLong}</p>
+      <h1 id="home-h1">{entry.h1}</h1>
+      <p class="lede">{T.lede}</p>
+      <p class="cta">{cta.map(([label, href]) => <a href={link(href)}>{label}</a>)}</p>
+      {lastUpdated && <p class="stamp">{T.updated}: <time datetime={lastUpdated}>{fmtDateTimeIST(lastUpdated, lang)}</time></p>}
+    </div>
+    <Photo slug="home" lang={lang} eager sizes="(min-width:960px) 520px, 100vw" />
   </section>
 
   <section class="snap" aria-labelledby="snap-h">
@@ -190,8 +206,16 @@ const dateLong = fmtDate(today, lang, false);
   <AdSlot slot={1} />
 
   <section aria-labelledby="hubs-h">
-    <h2 id="hubs-h">{T.hubs}</h2>
-    <ul class="hubs">{hubs.filter(([, href]) => hasPage(lp(lang, href))).map(([label, href]) => <li><a class="hub" href={link(href)}>{label}</a></li>)}</ul>
+    <h2 id="hubs-h">{hi ? 'क्या ढूंढ रहे हैं?' : 'Browse by topic'}</h2>
+    <ul class="cats">{cats.map((c) => (
+      <li><a class="cat" href={link(c.href)}>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon}/></svg>
+        <span class="ct">{c.label}</span><span class="cx">{c.text}</span>
+      </a></li>
+    ))}</ul>
+    <details class="all"><summary>{T.hubs}</summary>
+      <ul class="hubs">{hubs.filter(([, href]) => hasPage(lp(lang, href))).map(([label, href]) => <li><a class="hub" href={link(href)}>{label}</a></li>)}</ul>
+    </details>
   </section>
 
   <AdSlot slot={2} />
@@ -209,6 +233,8 @@ const dateLong = fmtDate(today, lang, false);
     {T.prose.map((p) => <p>{p}</p>)}
   </section>
 
+  <Videos topics={['ipo', 'gold', 'fuel', 'mandi']} lang={lang} max={3} />
+
   <section class="follow" aria-labelledby="follow-h">
     <h2 id="follow-h">{T.follow}</h2>
     <FollowBar lang={lang} />
@@ -220,12 +246,20 @@ const dateLong = fmtDate(today, lang, false);
 </Base>
 
 <style>
-  .hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);color:#fff;border-radius:var(--r);padding:20px 18px 18px;margin-bottom:20px}
-  .hero h1{color:#fff;font-size:clamp(1.5rem,6vw,2.3rem);margin:6px 0 8px;max-width:22ch}
-  .hero .kicker{margin:0;font-size:.85rem;font-weight:600;color:#cfe8dd;letter-spacing:.02em}
-  .hero .lede{margin:0;color:#e4f3ec;max-width:60ch;font-size:1rem}
-  .hero .stamp{margin:12px 0 0;font-size:.82rem;color:#bfe0d2}
+  .hero{display:grid;background:var(--brand);color:#fff;border-radius:var(--r);overflow:hidden;margin-bottom:22px}
+  .hero-text{padding:22px 18px 20px}
+  .hero h1{color:#fff;font-size:clamp(1.55rem,6vw,2.4rem);margin:6px 0 10px;max-width:20ch}
+  .hero .kicker{margin:0;font-size:.82rem;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+  .hero .lede{margin:0;color:#e4f3ec;max-width:56ch;font-size:1rem}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .hero .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--gold);color:#241800;font-weight:700;text-decoration:none;font-size:.92rem}
+  .hero .cta a:hover{filter:brightness(1.07)}
+  .hero .stamp{margin:14px 0 0;font-size:.8rem;color:#bfe0d2}
   .hero .stamp time{color:#fff}
+  .hero .photo{margin:0;position:relative;min-height:170px}
+  .hero .photo img{height:100%;min-height:170px;border-radius:0}
+  .hero .photo figcaption{position:absolute;right:0;bottom:0;margin:0;padding:3px 8px;background:rgba(0,0,0,.55);color:#fff;border-top-left-radius:6px;max-width:100%}
+  @media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr}.hero-text{padding:34px 32px}.hero .photo img{min-height:340px}}
   .snap h2,.hubs-wrap h2{margin-top:4px}
   .tiles{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;min-width:0;min-height:44px}
@@ -252,6 +286,17 @@ const dateLong = fmtDate(today, lang, false);
   .hub{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
   .hub:hover{border-color:var(--brand-2);background:var(--surface-2)}
   .hub::after{content:"›";color:var(--accent);font-size:1.2rem;margin-left:6px}
+  .cats{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
+  .cat{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);text-decoration:none;min-height:72px}
+  .cat:hover{border-color:var(--brand-2);box-shadow:var(--shadow)}
+  .cat svg{grid-row:span 2;color:var(--brand-2);background:var(--surface-2);border-radius:10px;padding:9px;width:44px;height:44px}
+  .cat .ct{font-weight:700;font-family:var(--serif);font-size:1.05rem}
+  .cat .cx{font-size:.86rem;color:var(--ink-3);line-height:1.4}
+  .all{margin-top:12px}
+  .all summary{cursor:pointer;font-weight:600;color:var(--brand-2);min-height:44px;display:flex;align-items:center}
+  .all .hubs{margin-top:6px}
+  @media (min-width:600px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:960px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .prose{margin-top:8px}
   .prose p{max-width:68ch}
   .follow{margin-top:8px;background:var(--surface-2);border-radius:var(--r);padding:14px 16px}

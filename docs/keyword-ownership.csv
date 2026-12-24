@@ -1,23 +1,23 @@
 query,normalised,lang,owner_url,kind
-"aaj ka bhav","rate",en,/,primary
+"bhavnama","bhavnama",en,/,primary
 "aaj ka bhav","rate",en,/,secondary
-"आज का भाव","rate",hi,/hi/,primary
+"भावनामा","भावनामा",hi,/hi/,primary
 "आज का भाव","rate",hi,/hi/,secondary
-"about aaj ka bhav","about rate",en,/about/,primary
-"आज का भाव के बारे में","rate बारे",hi,/hi/about/,primary
-"contact aaj ka bhav","contact rate",en,/contact/,primary
-"आज का भाव से संपर्क","rate संपर्क",hi,/hi/contact/,primary
-"aaj ka bhav privacy policy","policy privacy rate",en,/privacy-policy/,primary
+"about bhavnama","about bhavnama",en,/about/,primary
+"भावनामा के बारे में","बारे भावनामा",hi,/hi/about/,primary
+"contact bhavnama","bhavnama contact",en,/contact/,primary
+"भावनामा से संपर्क","भावनामा संपर्क",hi,/hi/contact/,primary
+"bhavnama privacy policy","bhavnama policy privacy",en,/privacy-policy/,primary
 "प्राइवेसी पॉलिसी","पॉलिसी प्राइवेसी",hi,/hi/privacy-policy/,primary
-"aaj ka bhav terms of use","rate terms use",en,/terms/,primary
+"bhavnama terms of use","bhavnama terms use",en,/terms/,primary
 "इस्तेमाल की शर्तें","इस्तेमाल शर्तें",hi,/hi/terms/,primary
-"aaj ka bhav disclaimer","disclaimer rate",en,/disclaimer/,primary
+"bhavnama disclaimer","bhavnama disclaimer",en,/disclaimer/,primary
 "अस्वीकरण","अस्वीकरण",hi,/hi/disclaimer/,primary
-"aaj ka bhav editorial policy","editorial policy rate",en,/editorial-policy/,primary
+"bhavnama editorial policy","bhavnama editorial policy",en,/editorial-policy/,primary
 "संपादकीय नीति","नीति संपादकीय",hi,/hi/editorial-policy/,primary
-"aaj ka bhav data sources","data rate sources",en,/data-sources/,primary
+"bhavnama data sources","bhavnama data sources",en,/data-sources/,primary
 "डेटा स्रोत और तरीका","डेटा तरीका स्रोत",hi,/hi/data-sources/,primary
-"aaj ka bhav corrections","corrections rate",en,/corrections/,primary
+"bhavnama corrections","bhavnama corrections",en,/corrections/,primary
 "सुधार","सुधार",hi,/hi/corrections/,primary
 "bhav calculators","calculators rate",en,/calculators/,primary
 "price calculators india","calculators india rate",en,/calculators/,secondary

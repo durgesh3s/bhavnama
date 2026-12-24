@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "fuel",
+    "file_1200": "/img/photos/fuel-1200.webp",
+    "file_600": "/img/photos/fuel-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Indian Oil fuel station with a canopied forecourt and an auto-rickshaw on a country road",
+    "alt_hi": "सड़क किनारे इंडियन ऑयल का पेट्रोल पंप, छत वाला फ़ॉरकोर्ट और एक ऑटो-रिक्शा",
+    "title": "File:Indian Oil Petrol Bunk 06122016.jpg",
+    "author": "Nikhil B",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Oil_Petrol_Bunk_06122016.jpg"
+  },
+  {
+    "slug": "ipo",
+    "file_1200": "/img/photos/ipo-1200.webp",
+    "file_600": "/img/photos/ipo-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Bombay Stock Exchange tower in Mumbai with a red scrolling ticker display",
+    "alt_hi": "मुंबई में बॉम्बे स्टॉक एक्सचेंज की इमारत, जिस पर लाल रंग का चलता हुआ टिकर लगा है",
+    "title": "File:BSE - Bombay Stock Exchange Building.jpg",
+    "author": "Niyantha Shekhar",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BSE_-_Bombay_Stock_Exchange_Building.jpg"
+  },
+  {
+    "slug": "mandi",
+    "file_1200": "/img/photos/mandi-1200.webp",
+    "file_600": "/img/photos/mandi-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Cotton piled on the floor of a covered wholesale market shed in Raichur, India",
+    "alt_hi": "रायचूर, भारत में एक ढकी हुई थोक मंडी में फर्श पर ढेर लगी कपास",
+    "title": "File:Women heaping cotton in Raichur's cotton market.jpg",
+    "author": "Nanditha Gogate, WELL Labs",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Women_heaping_cotton_in_Raichur's_cotton_market.jpg"
+  },
+  {
+    "slug": "home",
+    "file_1200": "/img/photos/ipo-1200.webp",
+    "file_600": "/img/photos/ipo-600.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Bombay Stock Exchange tower in Mumbai with a red scrolling ticker display",
+    "alt_hi": "मुंबई में बॉम्बे स्टॉक एक्सचेंज की इमारत, जिस पर लाल रंग का चलता हुआ टिकर लगा है",
+    "title": "File:BSE - Bombay Stock Exchange Building.jpg",
+    "author": "Niyantha Shekhar",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BSE_-_Bombay_Stock_Exchange_Building.jpg"
+  }
+]

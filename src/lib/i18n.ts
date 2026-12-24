@@ -28,7 +28,7 @@ export const UI: Dict = {
   aboutSite: { en: 'About', hi: 'हमारे बारे में' }, contact: { en: 'Contact', hi: 'संपर्क' }, privacy: { en: 'Privacy Policy', hi: 'प्राइवेसी पॉलिसी' }, terms: { en: 'Terms', hi: 'नियम व शर्तें' },
   disclaimerPage: { en: 'Disclaimer', hi: 'अस्वीकरण' }, editorial: { en: 'Editorial policy', hi: 'संपादकीय नीति' }, dataSources: { en: 'Data sources', hi: 'डेटा स्रोत' }, corrections: { en: 'Corrections', hi: 'सुधार' },
   sitemap: { en: 'Sitemap', hi: 'साइटमैप' }, widgets: { en: 'Widgets', hi: 'विजेट' },
-  footerTag: { en: 'Daily prices and dates for India: fuel, gold, IPO, mandi and holidays.', hi: 'भारत के रोज़ के भाव और तारीखें: ईंधन, सोना, आईपीओ, मंडी और छुट्टियां।' },
+  footerTag: { en: 'Fuel, gold, IPO, mandi and holiday figures for India, each with its date and source.', hi: 'भारत के रोज़ के भाव और तारीखें: ईंधन, सोना, आईपीओ, मंडी और छुट्टियां।' },
   unitPerLitre: { en: '₹/L', hi: '₹/लीटर' },
 };
 export const t = (lang: Lang, key: string): string => UI[key]?.[lang] ?? UI[key]?.en ?? key;

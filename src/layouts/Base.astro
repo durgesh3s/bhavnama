@@ -5,8 +5,13 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PreviewBanner from '../components/PreviewBanner.astro';
+import Videos from '../components/Videos.astro';
+import Photo from '../components/Photo.astro';
+const PH: Record<string, string> = { 'fuel-hub': 'fuel', 'gold-rate': 'gold', 'ipo-hub': 'ipo', 'mandi-hub': 'mandi', 'holidays-hub': 'holidays', 'trust-about': 'about' };
+const VID: Record<string, string[]> = { 'fuel-hub': ['fuel'], 'gold-rate': ['gold'], 'ipo-hub': ['ipo'], 'mandi-hub': ['mandi'], 'holidays-hub': ['holidays'] };
 interface Props { entry: PageEntry; faqs?: FaqItem[]; showPreviewBanner?: boolean; og?: string }
 const { entry, faqs, showPreviewBanner = false, og } = Astro.props;
+const phSlug = entry.type === 'gold-rate' && entry.url.includes('silver') ? 'silver' : PH[entry.type];
 ---
 <!doctype html>
 <html lang={entry.lang === 'hi' ? 'hi' : 'en-IN'}>
@@ -15,8 +20,10 @@ const { entry, faqs, showPreviewBanner = false, og } = Astro.props;
     <Header entry={entry} />
     <main id="main" class="wrap" tabindex="-1">
       <Breadcrumbs crumbs={entry.crumbs} />
+      {phSlug && <Photo slug={phSlug} lang={entry.lang} eager />}
       <PreviewBanner lang={entry.lang} show={showPreviewBanner} />
       <slot />
+      {VID[entry.type] && <Videos topics={VID[entry.type]} lang={entry.lang} />}
     </main>
     <Footer lang={entry.lang} />
   </body>

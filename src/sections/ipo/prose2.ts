@@ -155,7 +155,7 @@ export function whyProse(lang: Lang) {
   return {
     src,
     intro: [
-      'A common question on every IPO is what the premium is running at. This page explains why Aaj ka Bhav does not show that figure, and what to look at instead.',
+      'A common question on every IPO is what the premium is running at. This page explains why Bhavnama does not show that figure, and what to look at instead.',
       'On 23 November 2026 SEBI advised investors not to rely on unofficial grey market premium figures for IPOs. Those numbers are not published by a regulator, and they are often built without any check. Source: newsonair.gov.in, linked below.',
     ],
     sections: [

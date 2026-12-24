@@ -3,25 +3,74 @@ import type { PageEntry } from '../seo/types';
 import { t, lp } from '../lib/i18n';
 import { SITE_NAME, SITE_NAME_HI } from '../config';
 import { hasPage } from '../seo/registry';
+import { gold, fuel } from '../lib/data';
+import { inr } from '../lib/format';
+import { safe } from '../sections/site/safe';
+import Logo from '../components/Logo.astro';
 interface Props { entry: PageEntry }
-const { entry } = Astro.props; const lang = entry.lang;
-const name = lang === 'hi' ? SITE_NAME_HI : SITE_NAME;
-const nav = [
-  ['petrol', '/petrol-price/', 'fuel'], ['gold', '/gold-rate/', 'gold'], ['silver', '/silver-rate/', 'gold'], ['ipo', '/ipo/', 'ipo'], ['mandi', '/mandi-bhav/', 'mandi'],
-  ['holidays', '/bank-holidays/', 'holidays'], ['calculators', '/calculators/', 'calc'],
-] as const;
+const { entry } = Astro.props; const lang = entry.lang; const hi = lang === 'hi';
+const name = hi ? SITE_NAME_HI : SITE_NAME;
+const L = (en: string, h: string) => (hi ? h : en);
+
+// Navigation groups. Every link is checked with hasPage so production never links to a dropped page.
+type Item = [string, string];
+const groups: { key: string; label: string; sec: string; href: string; items: Item[] }[] = [
+  { key: 'fuel', label: t(lang, 'fuel'), sec: 'fuel', href: '/petrol-price/', items: [['/petrol-price/', t(lang, 'petrol')], ['/diesel-price/', t(lang, 'diesel')], ['/cng-price/', t(lang, 'cng')], ['/lpg-price/', t(lang, 'lpg')]] },
+  { key: 'gold', label: L('Gold & Silver', 'सोना-चांदी'), sec: 'gold', href: '/gold-rate/', items: [['/gold-rate/', t(lang, 'gold')], ['/silver-rate/', t(lang, 'silver')], ['/gold-price-calculator/', L('Gold calculator', 'सोने का कैलकुलेटर')]] },
+  { key: 'ipo', label: t(lang, 'ipo'), sec: 'ipo', href: '/ipo/', items: [['/ipo/', L('IPO calendar', 'आईपीओ कैलेंडर')], ['/ipo/allotment-status/', L('Allotment status', 'अलॉटमेंट स्टेटस')]] },
+  { key: 'mandi', label: t(lang, 'mandi'), sec: 'mandi', href: '/mandi-bhav/', items: [['/mandi-bhav/', L('Mandi bhav', 'मंडी भाव')], ['/msp/', 'MSP']] },
+  { key: 'holidays', label: t(lang, 'holidays'), sec: 'holidays', href: '/bank-holidays/', items: [['/bank-holidays/', L('Bank holidays', 'बैंक छुट्टियां')], ['/stock-market-holidays/', L('Stock market holidays', 'शेयर बाज़ार छुट्टियां')], ['/is-bank-open-today/', L('Is bank open today?', 'आज बैंक खुला है?')]] },
+  { key: 'calc', label: t(lang, 'calculators'), sec: 'calc', href: '/calculators/', items: [['/calculators/', L('All calculators', 'सभी कैलकुलेटर')]] },
+].map((g) => ({ ...g, items: g.items.filter(([h]) => hasPage(lp(lang, h))) })).filter((g) => hasPage(lp(lang, g.href)));
+
 const enHref = lang === 'en' ? entry.url : entry.alternate ?? '/';
 const hiHref = lang === 'hi' ? entry.url : entry.alternate ?? '/hi/';
+
+// Rate strip: values come from the same loaders as the home page; a missing value is simply left out.
+const f = safe('hdr-fuel', () => fuel()); const g = safe('hdr-gold', () => gold());
+const delhi = f?.cities.find((c) => c.slug === 'delhi') ?? null;
+const strip: [string, string][] = [];
+if (delhi?.petrol != null) strip.push([L('Petrol, Delhi', 'पेट्रोल, दिल्ली'), `${inr(delhi.petrol, 2)}/L`]);
+if (delhi?.diesel != null) strip.push([L('Diesel, Delhi', 'डीज़ल, दिल्ली'), `${inr(delhi.diesel, 2)}/L`]);
+if (g) strip.push([L('Gold 24K, indicative', 'सोना 24K, संकेतात्मक'), `${inr(Math.round(g.gold24_per_g * 10))}/10 g`]);
+if (g) strip.push([L('Silver, indicative', 'चांदी, संकेतात्मक'), `${inr(Math.round(g.silver_per_g * 1000))}/kg`]);
 ---
 <a class="skip" href="#main">{t(lang, 'skip')}</a>
-<header class="hdr"><div class="wrap hdr-in">
-  <a class="logo" href={lp(lang, '/')}><span class="logo-mark" aria-hidden="true">₹</span><span>{name}</span></a>
-  <span class="hdr-sp"></span>
-  <nav class="lang" aria-label="Language"><a href={enHref} hreflang="en-IN" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a><a href={hiHref} hreflang="hi-IN" lang="hi" aria-current={lang === 'hi' ? 'true' : undefined}>हिं</a></nav>
-  <button class="srch-btn" type="button" aria-label={t(lang, 'search')} aria-expanded="false" aria-controls="search" data-search-toggle>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  </button>
-</div>
-<div class="search" id="search" hidden><div class="wrap"><label class="sr" for="q">{t(lang, 'search')}</label><input id="q" type="search" placeholder={t(lang, 'searchPh')} autocomplete="off" data-search-input data-lang={lang} /><ul data-search-results hidden></ul></div></div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href={lp(lang, '/')} aria-label={name}>
+      <Logo size={36} />
+      <span class="logo-word">{hi ? name : <><span class="w1">Bhav</span><span class="w2">nama</span></>}</span>
+    </a>
+    <nav class="pnav" aria-label="Sections">
+      <ul>{groups.map((g) => (
+        <li class="dd">
+          <a href={lp(lang, g.href)} aria-current={entry.section === g.sec ? 'true' : undefined}>{g.label}{g.items.length > 1 && <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>}</a>
+          {g.items.length > 1 && <ul class="panel">{g.items.map(([h, l]) => <li><a href={lp(lang, h)}>{l}</a></li>)}</ul>}
+        </li>
+      ))}</ul>
+    </nav>
+    <span class="hdr-sp"></span>
+    <button class="ibtn srch-btn" type="button" aria-label={t(lang, 'search')} aria-expanded="false" aria-controls="search" data-search-toggle>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <nav class="lang" aria-label="Language"><a href={enHref} hreflang="en-IN" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a><a href={hiHref} hreflang="hi-IN" lang="hi" aria-current={lang === 'hi' ? 'true' : undefined}>हिं</a></nav>
+    <button class="ibtn burger" type="button" aria-label={L('Menu', 'मेन्यू')} aria-expanded="false" aria-controls="drawer" data-menu-toggle>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="search" id="search" hidden><div class="wrap"><label class="sr" for="q">{t(lang, 'search')}</label><input id="q" type="search" placeholder={t(lang, 'searchPh')} autocomplete="off" data-search-input data-lang={lang} /><ul data-search-results hidden></ul></div></div>
+  <nav class="drawer" id="drawer" aria-label={L('Menu', 'मेन्यू')} hidden>
+    <div class="wrap">{groups.map((g) => (
+      <details open={entry.section === g.sec}>
+        <summary>{g.label}</summary>
+        <ul>{g.items.map(([h, l]) => <li><a href={lp(lang, h)}>{l}</a></li>)}</ul>
+      </details>
+    ))}</div>
+  </nav>
 </header>
-<nav class="nav" aria-label="Sections"><ul>{nav.filter(([, href]) => hasPage(lp(lang, href))).map(([k, href, sec]) => <li><a href={lp(lang, href)} aria-current={entry.section === sec ? 'true' : undefined}>{t(lang, k)}</a></li>)}</ul></nav>
+{strip.length > 0 && (
+  <div class="strip" role="region" aria-label={L('Latest rates', 'ताज़ा भाव')}>
+    <ul class="wrap">{strip.map(([k, v]) => <li><span>{k}</span> <b class="num">{v}</b></li>)}</ul>
+  </div>
+)}

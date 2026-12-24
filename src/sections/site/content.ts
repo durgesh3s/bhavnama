@@ -27,7 +27,7 @@ export const TRUST: Record<TrustSlug, { en: Doc; hi: Doc }> = {
   about: {
     en: {
       primary: 'about {site}', title: 'About {SITE}: who runs this site and why', h1: 'About {SITE}',
-      description: 'Who runs Aaj ka Bhav, what it covers, and how its daily prices and dates are sourced and checked.', updated: UPDATED,
+      description: 'Who runs Bhavnama, what it covers, and how its daily prices and dates are sourced and checked.', updated: UPDATED,
       sections: [
         { h: 'What {SITE} is', p: [
           '{SITE} is an independent information site for daily prices and dates in India. It shows petrol and diesel prices by city, an indicative gold and silver rate, IPO dates and allotment links, mandi (wholesale market) prices for crops, and bank and stock-market holidays. A small set of calculators uses the same figures.',
@@ -56,8 +56,8 @@ export const TRUST: Record<TrustSlug, { en: Doc; hi: Doc }> = {
       ],
     },
     hi: {
-      primary: 'आज का भाव के बारे में', title: 'आज का भाव के बारे में: कौन चलाता है और क्यों', h1: 'आज का भाव के बारे में',
-      description: 'आज का भाव किसने बनाया, इस पर क्या मिलता है, और रोज़ के भाव व तारीखें कहां से ली जाती हैं और कैसे जांची जाती हैं।', updated: UPDATED,
+      primary: 'भावनामा के बारे में', title: 'भावनामा के बारे में: कौन चलाता है और क्यों', h1: 'भावनामा के बारे में',
+      description: 'भावनामा किसने बनाया, इस पर क्या मिलता है, और रोज़ के भाव व तारीखें कहां से ली जाती हैं और कैसे जांची जाती हैं।', updated: UPDATED,
       sections: [
         { h: '{SITE} क्या है', p: [
           '{SITE} भारत में रोज़ के भाव और तारीखों की एक स्वतंत्र जानकारी वाली साइट है। यहां शहर-वार पेट्रोल और डीज़ल का भाव, सोने-चांदी का संकेतात्मक भाव, आईपीओ की तारीखें और अलॉटमेंट के लिंक, फसलों के मंडी भाव, और बैंक व शेयर बाज़ार की छुट्टियां मिलती हैं। कुछ छोटे कैलकुलेटर भी इन्हीं आंकड़ों से चलते हैं।',

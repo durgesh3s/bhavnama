@@ -57,3 +57,11 @@ Two titles of 71 characters (one Hindi holiday state page), one Hindi FAQ schema
 
 ## Folders
 `docs/` (FEATURES, DECISIONS and per-section decisions, OPEN_ITEMS, LAUNCH_CHECKLIST, DATA_CONTRACT, BUILDER_GUIDE, lighthouse-table, keyword-ownership.csv, lint-report.txt), `src/sections/<section>/` (entries, views, calculators), `scripts/` (lint, adapters, OG, IndexNow, GSC), `data/manual/` (hand-maintained data), `../wt/p2-*` (finished builder worktrees, safe to delete with `git worktree remove`).
+
+## 24 Dec 2026, UI pass 2
+- Brand changed to Bhavnama / भावनामा (config only; domain not bought, bhavnama.com/.in looked unregistered in DNS/whois). New ₹ logo, favicon, OG cards.
+- New header: grouped dropdown nav, mobile drawer, live rate strip. Serif headings.
+- Photos: only 3 licensed Commons photos kept (fuel, ipo/home, mandi); credits sit in each caption. Gold, silver, holidays pages have no photo on purpose (candidates were poor or mislabelled).
+- YouTube: 12 oEmbed-verified videos in src/data/videos.json, shown with a click-to-load facade. Upload dates not checked; review before launch.
+- Home copy rewritten with the unslop skill.
+- Not done: Stitch design import (CLI needs the owner's Google sign-in: `npx @google/stitch login`).

@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../seo/types';
+interface Props { slug: string; lang: Lang; eager?: boolean; sizes?: string; credit?: boolean }
+const { slug, lang, eager = false, sizes = '(min-width:1120px) 1120px, 100vw', credit = true } = Astro.props;
+const files = import.meta.glob('../data/images.json', { eager: true }) as Record<string, { default: any[] }>;
+const all = Object.values(files)[0]?.default ?? [];
+const im = all.find((x: any) => x.slug === slug);
+---
+{im && (
+  <figure class="photo">
+    <img src={im.file_1200} srcset={`${im.file_600} 600w, ${im.file_1200} 1200w`} sizes={sizes} width={im.width} height={im.height} alt={lang === 'hi' ? im.alt_hi : im.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    {credit && <figcaption>{lang === 'hi' ? 'फोटो' : 'Photo'}: {im.author}, <a href={im.license_url} rel="noopener">{im.license}</a>, <a href={im.source_url} rel="noopener">Wikimedia Commons</a></figcaption>}
+  </figure>
+)}

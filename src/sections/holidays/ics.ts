@@ -8,7 +8,7 @@ const compact = (iso: string) => iso.replace(/-/g, '');
 export function bankIcs(holidays: Holiday[], stateSlug: string | null, stateName: string, from = '2026-12-01', to = '2027-12-31'): string {
   const cal = stateSlug === null ? 'Bank holidays India' : `Bank holidays ${stateName}`;
   const lines: string[] = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aaj ka Bhav//Bank holidays//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bhavnama//Bank holidays//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${esc(cal + ' 2026-2027')}`, `X-WR-TIMEZONE:Asia/Kolkata`,
   ];
   for (const c of closuresBetween(holidays, from, to, stateSlug)) {
@@ -22,7 +22,7 @@ export function bankIcs(holidays: Holiday[], stateSlug: string | null, stateName
     const slugPart = stateSlug ?? 'india';
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${c.date}-${c.kind}-${slugPart}-${(c.weekly ?? c.name).replace(/[^a-z0-9]+/gi, '').toLowerCase()}@aajkabhav`,
+      `UID:${c.date}-${c.kind}-${slugPart}-${(c.weekly ?? c.name).replace(/[^a-z0-9]+/gi, '').toLowerCase()}@bhavnama`,
       'DTSTAMP:20261224T000000Z',
       `DTSTART;VALUE=DATE:${compact(c.date)}`,
       `DTEND;VALUE=DATE:${compact(addDays(c.date, 1))}`,

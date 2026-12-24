@@ -48,3 +48,20 @@ input?.addEventListener('input', async () => {
   list.hidden = false;
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box && !box.hidden) { box.hidden = true; btn?.setAttribute('aria-expanded', 'false'); btn?.focus(); } });
+
+// Mobile menu drawer
+const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const drawer = document.getElementById('drawer');
+menuBtn?.addEventListener('click', () => { const open = drawer!.hidden; drawer!.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer && !drawer.hidden) { drawer.hidden = true; menuBtn?.setAttribute('aria-expanded', 'false'); menuBtn?.focus(); } });
+
+// YouTube facade: no third-party iframe loads until the visitor presses play.
+$$<HTMLButtonElement>('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title = b.dataset.title ?? 'Video';
+  f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true; f.className = 'vframe';
+  const box = document.createElement('div'); box.className = 'vthumb vlive'; box.append(f);
+  b.replaceWith(box); f.focus();
+}));

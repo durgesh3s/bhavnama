@@ -4,7 +4,7 @@ import { loadEnvFile } from 'node:process';
 try { loadEnvFile('.env'); } catch {}
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://aajkabhav.example',
+  site: process.env.SITE_URL || 'https://bhavnama.example',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
