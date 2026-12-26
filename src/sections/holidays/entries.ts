@@ -4,6 +4,13 @@ import { fmtDate, MONTHS_EN, MONTHS_HI } from '../../lib/format';
 import { allStates, stateInfo, holidaysCheckedOn } from './data';
 import { model, todayStatus, statusWord, MONTH_SLUGS } from './model';
 
+/**
+ * The 36 state pages share one holiday list: RBI has not published the 2027 matrix, so no regional date can be mapped to a state
+ * (see data/manual/bank-holidays-2027.json source_notes). Until it does, the pages differ only by name and capital, so they stay
+ * noindex and out of the sitemap. Set to true once per-state data exists. Do not invent state differences.
+ */
+export const STATE_PAGES_INDEXABLE = false;
+
 /** Holidays section entries: hub, 12 month pages, 36 state pages, today, market, calculator (each in en and hi). */
 export function getEntries(): PageEntry[] {
   const m = model();
@@ -64,7 +71,7 @@ export function getEntries(): PageEntry[] {
         title: hi ? `${info.name_hi} बैंक छुट्टियां 2027${info.name_hi.length > 30 ? '' : ': सूची और आज का हाल'}` : `Bank Holidays 2027 ${info.name}${info.name.length > 30 ? '' : ': List, Open Today?'}`,
         h1: hi ? `${info.name_hi} बैंक छुट्टियां 2027` : `Bank holidays 2027 ${info.name}`,
         description: hi ? `${info.name_hi} में आज बैंक: ${word}। 2027 की पूरी सूची, लंबे सप्ताहांत और कैलेंडर फ़ाइल।` : `Bank holidays 2027 in ${info.name}. Today: ${word}. Full year list, long weekends and an ICS calendar file.`,
-        indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), hubCrumb(lang), { name, url: lp(lang, `/bank-holidays/${s.slug}/`) }],
+        indexable: STATE_PAGES_INDEXABLE, lastmod, sitemap: 'holidays', crumbs: [home(lang), hubCrumb(lang), { name, url: lp(lang, `/bank-holidays/${s.slug}/`) }],
         props: { stateSlug: s.slug },
       });
     }
