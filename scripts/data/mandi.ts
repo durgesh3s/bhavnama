@@ -24,8 +24,11 @@ for (const s of states) stateAlias[s.name.toLowerCase()] = s.slug;
 function toIso(d: string): string { const [dd, mm, yy] = d.split('/'); return `${yy}-${mm}-${dd}`; }
 const clean = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
+// The public sample key caps pages at 10 rows; a personal key returns up to 5,000.
+const PAGE_LIMIT = Number(process.env.MANDI_PAGE_LIMIT) || 5000;
+
 async function fetchPage(offset: number, attempt = 0): Promise<any> {
-  const url = `https://api.data.gov.in/resource/${RESOURCE}?api-key=${KEY}&format=json&limit=10&offset=${offset}`;
+  const url = `https://api.data.gov.in/resource/${RESOURCE}?api-key=${KEY}&format=json&limit=${PAGE_LIMIT}&offset=${offset}`;
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
     if (r.status === 429) { await new Promise((res) => setTimeout(res, 65000)); throw new Error('HTTP 429 (rate limited, backing off)'); }
@@ -49,7 +52,7 @@ async function main() {
   const CP = path.join(ROOT, 'data/raw/mandi-checkpoint.json');
   fs.mkdirSync(path.dirname(CP), { recursive: true });
   let cp: Record<number, any[]> = {};
-  try { const c = JSON.parse(fs.readFileSync(CP, 'utf8')); cp = c; } catch {}
+  try { if (Date.now() - fs.statSync(CP).mtimeMs < 6 * 3600e3) cp = JSON.parse(fs.readFileSync(CP, 'utf8')); } catch {}
   const rows: any[] = new Array(offsets.length);
   let done = 0, idx = 0;
   const workers = Array.from({ length: 1 }, async () => {
@@ -59,7 +62,7 @@ async function main() {
       if (cp[i]) { rows[i] = cp[i]; done++; continue; }
       const d = i === 0 ? first : await fetchPage(offsets[i]);
       rows[i] = d.records; cp[i] = d.records;
-      await new Promise((res) => setTimeout(res, 900));
+      if (pageSize <= 10) await new Promise((res) => setTimeout(res, 900));
       if (i % 100 === 0) fs.writeFileSync(CP, JSON.stringify(cp));
       if (++done % 200 === 0) console.log(done, '/', offsets.length);
     }
