@@ -1,6 +1,6 @@
 /**
  * Trust and utility copy, English and Hindi. Pure data (no .astro imports).
- * Tokens: {SITE} brand (language specific), {site} lowercase English brand, {OP} operator name, {EMAIL} contact email.
+ * Tokens: {ADDRESS} postal address, {SITE} brand (language specific), {site} lowercase English brand, {OP} operator name, {EMAIL} contact email.
  * Filled by fill() below so the brand and operator can change in one config file.
  */
 import { SITE_NAME, SITE_NAME_HI, OPERATOR } from '../../config';
@@ -18,7 +18,8 @@ export function fill(s: string, lang: Lang = 'en'): string {
     .replaceAll('{SITE}', lang === 'hi' ? SITE_NAME_HI : SITE_NAME)
     .replaceAll('{site}', SITE_NAME.toLowerCase())
     .replaceAll('{OP}', OPERATOR.name)
-    .replaceAll('{EMAIL}', OPERATOR.email);
+    .replaceAll('{EMAIL}', OPERATOR.email)
+    .replaceAll('{ADDRESS}', OPERATOR.address);
 }
 
 const UPDATED = '2026-12-24T09:15:00+05:30';
@@ -92,7 +93,7 @@ export const TRUST: Record<TrustSlug, { en: Doc; hi: Doc }> = {
       description: 'Email {SITE} for questions, corrections or data feedback. Here is what to include so we can act on it quickly.', updated: UPDATED,
       sections: [
         { h: 'Email', p: [
-          'The fastest way to reach us is email at {EMAIL}. The site has no contact form and no chat box, so there is no backend to fill in. The mailto button at the top of this page opens your email app with the address already filled in.',
+          'The fastest way to reach us is email at {EMAIL}. The site has no contact form and no chat box, so there is no backend to fill in. The mailto button at the top of this page opens your email app with the address already filled in. Postal address: {ADDRESS}.',
           'Please write in English or Hindi. Either is fine.',
         ] },
         { h: 'What to include', p: [
@@ -122,7 +123,7 @@ export const TRUST: Record<TrustSlug, { en: Doc; hi: Doc }> = {
       description: 'सवाल, सुधार या डेटा से जुड़ी राय के लिए {SITE} को ईमेल करें। जल्दी जवाब के लिए क्या लिखें, यह भी बताया गया है।', updated: UPDATED,
       sections: [
         { h: 'ईमेल', p: [
-          'हम तक पहुंचने का सबसे तेज़ तरीका ईमेल है: {EMAIL}। साइट पर कोई कॉन्टैक्ट फॉर्म या चैट बॉक्स नहीं है, इसलिए भरने के लिए कोई बैकएंड नहीं है। इस पेज के ऊपर वाला मेल बटन आपके ईमेल ऐप को पता पहले से भरकर खोल देता है।',
+          'हम तक पहुंचने का सबसे तेज़ तरीका ईमेल है: {EMAIL}। साइट पर कोई कॉन्टैक्ट फॉर्म या चैट बॉक्स नहीं है, इसलिए भरने के लिए कोई बैकएंड नहीं है। इस पेज के ऊपर वाला मेल बटन आपके ईमेल ऐप को पता पहले से भरकर खोल देता है। डाक का पता: {ADDRESS}।',
           'आप हिंदी या अंग्रेज़ी में लिख सकते हैं, दोनों चलेंगे।',
         ] },
         { h: 'संदेश में क्या लिखें', p: [

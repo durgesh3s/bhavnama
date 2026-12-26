@@ -19,6 +19,7 @@ export const MAX_FILES = 15000;
 export const OPERATOR = {
   name: 'Deval',
   email: 'contact@bhavnama.in',
+  address: '222A/4, Subhash Nagar, Gurugram, Haryana 122001, India',
   whatsappChannel: get('WHATSAPP_CHANNEL_URL', ''),
   telegram: get('TELEGRAM_CHANNEL_URL', ''),
 };

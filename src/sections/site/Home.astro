@@ -55,7 +55,7 @@ if (m && (!m.fixture || SITE_MODE === 'preview') && hasPage(lp(lang, '/mandi-bha
   const iS = c.findIndex((x) => x.includes('state'));
   const iP = c.findIndex((x) => x.includes('modal'));
   if (iC >= 0 && iM >= 0 && iS >= 0 && iP >= 0) {
-    mandiRows = m.records.slice(0, 5).map((r: any[]) => ({ commodity: String(r[iC]), market: String(r[iM]), state: String(r[iS]), modal: Number(r[iP]) }));
+    mandiRows = m.records.slice(0, 5).map((r: any[]) => ({ commodity: String(r[iC]), market: String(r[iM]), state: String(r[iS]).replace(/\b\w/g, (c) => c.toUpperCase()), modal: Number(r[iP]) }));
   }
 }
 
