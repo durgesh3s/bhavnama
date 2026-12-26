@@ -1,10 +1,10 @@
 {
   "key": "stcg_equity_pct",
-  "label": "STCG on listed equity shares (section 111A, STT paid)",
+  "label": "STCG on listed equity shares (section 111A of the 1961 Act, section 196 of the Income-tax Act 2025; STT paid)",
   "value": 20,
   "unit": "%",
   "source_url": "https://www.incometaxindia.gov.in/w/tax-on-short-term-capital-gains",
-  "source_name": "Income Tax India: tax on short-term capital gains (s.111A); CBDT ITR-3 validation rules AY 2026-27",
+  "source_name": "Income Tax India: tax on short-term capital gains (s.111A / s.196 of the 2025 Act); CBDT ITR-3 validation rules AY 2026-27",
   "checked_on": "2026-12-24",
-  "note": "20% for transfers on or after 23 Jul 2024 (earlier 15%). Confirmed on Income Tax India pages via search excerpt; surcharge and cess excluded. The 'Know Your ITR' leaflet still shows 15% (outdated)."
+  "note": "20% for transfers on or after 23 Jul 2024 (earlier 15%). Confirmed on Income Tax India pages via search excerpt; surcharge and cess excluded. The 'Know Your ITR' leaflet still shows 15% (outdated). Section numbers: s.111A (STCG) is s.196 and s.112A (LTCG) is s.198 of the Income-tax Act, 2025, in force from 1 Apr 2026; mapping taken from section-code mapper tables (taxconcept, TaxGuru, Taxheal), not yet read in the Act text itself. Rates unchanged."
 }

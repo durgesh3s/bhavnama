@@ -1,10 +1,10 @@
 {
   "key": "ltcg_equity_pct",
-  "label": "LTCG on listed equity shares (section 112A, STT paid)",
+  "label": "LTCG on listed equity shares (section 112A of the 1961 Act, section 198 of the Income-tax Act 2025; STT paid)",
   "value": 12.5,
   "unit": "%",
   "source_url": "https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains",
-  "source_name": "Income Tax India: tax on long-term capital gains (s.112A); Budget 2026 kept rates unchanged",
+  "source_name": "Income Tax India: tax on long-term capital gains (s.112A / s.198 of the 2025 Act); Budget 2026 kept rates unchanged",
   "checked_on": "2026-12-24",
-  "note": "Applies to transfers on or after 23 Jul 2024, on gains above the Rs 1.25 lakh exemption. Rate confirmed on Income Tax India pages via search excerpt; surcharge and cess excluded."
+  "note": "Applies to transfers on or after 23 Jul 2024, on gains above the Rs 1.25 lakh exemption. Rate confirmed on Income Tax India pages via search excerpt; surcharge and cess excluded. Section numbers: s.111A (STCG) is s.196 and s.112A (LTCG) is s.198 of the Income-tax Act, 2025, in force from 1 Apr 2026; mapping taken from section-code mapper tables (taxconcept, TaxGuru, Taxheal), not yet read in the Act text itself. Rates unchanged."
 }
