@@ -28,6 +28,7 @@ jobs:
           SITE_MODE: production
           SITE_URL: https://bhavnama.in
           ADS_ENABLED: 'false'
+          CLARITY_ID: zz87ksjyrl
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: npm run build
       - name: Commit data
