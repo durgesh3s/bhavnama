@@ -1,0 +1,25 @@
+name: Wrong or missing rate / holiday
+description: A fuel price, holiday, IPO date or other number on bhavnama.in is wrong or missing
+labels: ["data"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://bhavnama.in/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or missing?
+      placeholder: "Petrol in <city> shows ₹X, the IOCL rate today is ₹Y."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source link
+      description: IOCL/HPCL/BPCL, RBI, state gazette, NSE/BSE, registrar or data.gov.in. News sites are not enough on their own.
+    validations:
+      required: true
