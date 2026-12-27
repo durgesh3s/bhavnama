@@ -29,7 +29,6 @@ jobs:
           SITE_URL: https://bhavnama.in
           ADS_ENABLED: 'false'
           CLARITY_ID: zz87ksjyrl
-          WHATSAPP_CHANNEL_URL: https://whatsapp.com/channel/0029Vb9dlLEB4hdWloXw680D
           TELEGRAM_CHANNEL_URL: https://t.me/bhavnama
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: npm run build

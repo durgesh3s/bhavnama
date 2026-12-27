@@ -43,7 +43,6 @@ Each constant file in `src/data/constants/` carries `source_url`, `checked_on` a
 - [ ] Check whether `docs/OPEN_ITEMS_*.md` lists more. At the time of writing, no `OPEN_ITEMS` file exists on this branch.
 
 ## 6. Messaging channels
-- [ ] Create the WhatsApp Channel and set its link in `OPERATOR.whatsappChannel`.
 - [ ] Create the Telegram channel and set its link in `OPERATOR.telegram`.
 - [ ] Until these are real, the follow buttons point to placeholder links. Do not publish with placeholders.
 

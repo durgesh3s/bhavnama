@@ -1,0 +1,31 @@
+# Posts the daily "Aaj ka bhav" message to the Telegram channel at 07:50 IST, after the 07:00 IST data refresh has committed.
+# Needs the repo secret TELEGRAM_BOT_TOKEN and the bot (bhavnama_bot) added to the channel as an admin with "Post messages".
+# A manual run only prints the message unless "send" is ticked, so a test never double-posts.
+name: telegram-daily
+on:
+  schedule:
+    - cron: '20 2 * * *'   # 07:50 IST
+  workflow_dispatch:
+    inputs:
+      send:
+        description: 'Really post to the channel (leave off for a dry run)'
+        type: boolean
+        default: false
+concurrency: { group: telegram-daily, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build and post
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHANNEL: '@bhavnama'
+          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+        run: |
+          if [ "$SEND" = "true" ]; then npx -y tsx@4 scripts/telegram-daily.ts --send; else npx -y tsx@4 scripts/telegram-daily.ts; fi

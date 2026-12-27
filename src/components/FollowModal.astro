@@ -3,11 +3,11 @@ import type { Lang } from '../seo/types';
 import { t } from '../lib/i18n';
 import { OPERATOR } from '../config';
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-// Shown once, after about 35 seconds of active reading. Renders nothing until at least one channel link is configured
-// (WHATSAPP_CHANNEL_URL / TELEGRAM_CHANNEL_URL), so there is never a modal without somewhere to go.
-const wa = OPERATOR.whatsappChannel, tg = OPERATOR.telegram;
+// Shown once, after about 35 seconds of active reading. Renders nothing until the channel link is configured
+// (TELEGRAM_CHANNEL_URL), so there is never a modal without somewhere to go.
+const tg = OPERATOR.telegram;
 ---
-{(wa || tg) && (
+{tg && (
   <dialog class="fdlg" id="follow-modal" aria-labelledby="follow-title" aria-describedby="follow-body" data-follow>
     <button class="ibtn fclose" type="button" data-follow-close aria-label={t(lang, 'followClose')}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -15,7 +15,6 @@ const wa = OPERATOR.whatsappChannel, tg = OPERATOR.telegram;
     <h2 id="follow-title">{t(lang, 'followTitle')}</h2>
     <p id="follow-body">{t(lang, 'followBody')}</p>
     <div class="fbtns">
-      {wa && <a class="btn wa" href={wa} target="_blank" rel="noopener nofollow" data-follow-link>{t(lang, 'followWa')}</a>}
       {tg && <a class="btn tg" href={tg} target="_blank" rel="noopener nofollow" data-follow-link>{t(lang, 'followTg')}</a>}
     </div>
     <button class="flater" type="button" data-follow-close>{t(lang, 'followLater')}</button>

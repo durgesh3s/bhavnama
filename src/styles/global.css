@@ -231,7 +231,6 @@ input[type=text],input[type=number],input[type=search],input[type=date],select{m
 input:focus,select:focus{border-color:var(--focus)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r-sm);border:0;background:var(--brand);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
-.btn.wa{background:#1a7f43;color:#fff}
 .btn.tg{background:#1c6fa8;color:#fff}
 .btn.sm{min-height:44px;padding:0 14px;font-size:.9rem}
 
@@ -368,7 +367,7 @@ pre{overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);bor
 /* Tap targets: links in table headers, bars, captions and lists were 13-17px tall (WCAG 2.2 minimum is 24px) */
 th a,td a,.hbar a,.photo figcaption a,.body li>a,.totop,a.more,footer li>a,.desk-foot a,li>a:only-child{display:inline-block;min-height:24px;line-height:24px}
 
-/* Follow modal (WhatsApp / Telegram): a small card, bottom sheet on phones, never full screen */
+/* Follow modal (Telegram): a small card, bottom sheet on phones, never full screen */
 .fdlg{border:1px solid var(--line-2);border-radius:16px;padding:24px 22px 18px;width:min(420px,calc(100vw - 24px));margin:auto;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .fdlg[open]{animation:sin .16s ease-out}
 .fdlg::backdrop{background:rgba(6,16,14,.45)}

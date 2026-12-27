@@ -18,7 +18,7 @@ Competitors (Similarweb Nov 2026, estimates): goodreturns.in 76.8M visits/mo (go
 | Bank holidays by state and month | goodreturns (no month filter), bankersadda | must | State answer box "is the bank open today", month tabs, ICS and Google Calendar, provisional banner until RBI publishes |
 | Stock-market holidays next to bank holidays | separate sites | should | Same site, same page set |
 | Sparklines and 30-day charts | goodreturns (basic) | should | Inline SVG, no library; appear once history exists |
-| WhatsApp share, channel follow, embeds | tactics seen on IPO and gold sites (unverified) | must | Prefilled share text, widgets with backlink |
+| Telegram share, channel follow, embeds | tactics seen on IPO and gold sites (unverified) | must | Prefilled share text, widgets with backlink |
 | Site search | none seen | should | One 200 KB JSON index loaded on first focus |
 | Add to home screen | few | should | Manifest only, no service worker (stale prices would be wrong) |
 | Ads | goodreturns mixed SSP; mypetrolprice and chittorgarh AdSense only | must | Max 3 reserved slots, none near inputs, off until approval |

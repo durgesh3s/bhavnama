@@ -49,7 +49,7 @@ Design system (one 5 KB gzipped stylesheet, system fonts, dark mode), 20 shared 
 - **Fuel:** 22 capitals carry the state-level rate; diesel is missing for 19 non-capital cities; Kanpur, Kochi, Mysuru, Guwahati and others have no value yet.
 - **Mandi:** the public sample key is shared and rate limited; use your own free data.gov.in key. Only one day of history exists.
 - **Read 10 Hindi pages** (written by me, not reviewed by a native reader): `/hi/`, `/hi/petrol-price/lucknow/`, `/hi/gold-rate/`, `/hi/ipo/`, `/hi/bank-holidays/uttar-pradesh/`, `/hi/mandi-bhav/`, `/hi/mandi-bhav/crop/wheat/`, `/hi/gold-price-calculator/`, `/hi/about/`, `/hi/is-bank-open-today/`.
-- Brand and domain (`SITE_NAME`, `SITE_URL`), operator name and email, WhatsApp and Telegram links, AdSense (ads stay off: `ADS_ENABLED=false`), CMP, Cloudflare Pages project, GSC and Bing verification.
+- Brand and domain (`SITE_NAME`, `SITE_URL`), operator name and email, Telegram link, AdSense (ads stay off: `ADS_ENABLED=false`), CMP, Cloudflare Pages project, GSC and Bing verification.
 - Month holiday URLs have no year (`/bank-holidays/january/`); say if you want `/january-2027/`.
 
 ## Warnings left in the lint
