@@ -8,6 +8,7 @@ import PreviewBanner from '../components/PreviewBanner.astro';
 import Videos from '../components/Videos.astro';
 import Photo from '../components/Photo.astro';
 import FollowModal from '../components/FollowModal.astro';
+import GeoLang from '../components/GeoLang.astro';
 const PH: Record<string, string> = { 'fuel-hub': 'fuel', 'gold-rate': 'gold', 'ipo-hub': 'ipo', 'mandi-hub': 'mandi', 'holidays-hub': 'holidays', 'trust-about': 'about' };
 const VID: Record<string, string[]> = { 'fuel-hub': ['fuel'], 'gold-rate': ['gold'], 'ipo-hub': ['ipo'], 'mandi-hub': ['mandi'], 'holidays-hub': ['holidays'] };
 interface Props { entry: PageEntry; faqs?: FaqItem[]; showPreviewBanner?: boolean; og?: string }
@@ -17,9 +18,18 @@ const phSlug = entry.type === 'gold-rate' && entry.url.includes('silver') ? 'sil
 ---
 <!doctype html>
 <html lang={entry.lang === 'hi' ? 'hi' : 'en-IN'}>
-  <head><Head entry={entry} faqs={faqs} og={og} /></head>
+  <head><Head entry={entry} faqs={faqs} og={og} />
+    <script is:inline>(function(){try{var ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview/i.test(ua))return;
+var p=null;try{p=localStorage.getItem('lang')}catch(e){}
+if(/[?&]lang=en(&|$)/.test(location.search)){try{localStorage.setItem('lang','en')}catch(e){}return}
+if(p==='en'||document.documentElement.lang.indexOf('en')!==0)return;
+var l=document.querySelector('link[rel=alternate][hreflang=hi-IN]');if(!l)return;
+var u=new URL(l.href);if(u.pathname===location.pathname)return;
+location.replace(u.pathname+location.search+location.hash)}catch(e){}})()</script>
+  </head>
   <body>
     <Header entry={entry} />
+    <GeoLang entry={entry} />
     <main id="main" tabindex="-1">
       {hasHead && <div class="band"><div class="wrap"><Breadcrumbs crumbs={entry.crumbs} /><slot name="head" /></div></div>}
       <div class={`wrap body${entry.type === 'home' ? ' home' : ''}`}>

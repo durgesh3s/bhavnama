@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../seo/types';
+import type { PageEntry } from '../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props; const lang: Lang = entry.lang;
+const enHref = lang === 'en' ? entry.url : entry.alternate ?? '';
+const hiHref = lang === 'hi' ? entry.url : entry.alternate ?? '';
+---
+<div id="geolang" data-lang={lang} data-en={enHref} data-hi={hiHref} hidden></div>
+<div class="geo" id="geo-bar" data-geo hidden role="region" aria-live="polite" aria-label={lang === 'hi' ? 'आपके शहर का भाव' : 'Rates near you'}></div>
+<div class="lprompt" id="lang-prompt" hidden role="dialog" aria-label="Language / भाषा"></div>
+<script>
+  import '../scripts/geo.ts';
+</script>

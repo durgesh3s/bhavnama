@@ -378,3 +378,19 @@ th a,td a,.hbar a,.photo figcaption a,.body li>a,.totop,a.more,footer li>a,.desk
 .flater{display:block;margin:10px auto 0;min-height:44px;padding:0 16px;background:transparent;border:0;color:var(--ink-3);font:inherit;cursor:pointer;text-decoration:underline}
 @media (max-width:560px){.fdlg{margin:auto 12px 12px;width:auto}}
 @media (prefers-reduced-motion:reduce){.fdlg[open]{animation:none}}
+
+/* Near-you bar + language prompt */
+.geo{background:var(--brand-soft);color:var(--brand-soft-ink);border-bottom:1px solid var(--line)}
+.geo-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:10px;padding-bottom:10px;font-size:.92rem}
+.geo-t{margin:0;font-weight:600}.geo-n{flex-basis:100%;margin:0;font-size:.8rem;opacity:.85}
+.geo-f{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0}
+.geo-l{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0}.geo-l a{color:inherit;font-weight:600;text-underline-offset:3px}
+.geo-a{display:inline-flex;gap:8px;margin-left:auto}
+.geo-a button{min-height:40px;min-width:40px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.geo-a .geo-go{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.lprompt{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:420px;margin-inline:auto;padding:14px 44px 14px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.lprompt[hidden]{display:none}.lprompt p{margin:0 0 10px}.lprompt p span{display:block;font-size:.88rem;color:var(--ink-2)}
+.lp-btns{display:flex;gap:8px}.lp-btns button{flex:1;min-height:44px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.lp-btns button[aria-current]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.lp-x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:var(--ink-2);font-size:1.5rem;cursor:pointer}
+@media (min-width:700px){.lprompt{left:auto;right:20px;margin:0}}

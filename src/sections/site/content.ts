@@ -170,6 +170,9 @@ export const TRUST: Record<TrustSlug, { en: Doc; hi: Doc }> = {
         { h: 'Consent', p: [
           'Where a consent message is shown, you can accept or refuse non-essential cookies. You can change your choice later through the privacy options on the site once they are available. Your browser settings can also block cookies.',
         ] },
+        { h: 'Your location and language', p: [
+          'If you allow it, the site asks your browser for your location once, to show the nearest city\'s fuel rates, mandi bhav and bank holidays. The coordinates are matched with a city list inside your browser and are never sent to or stored on our server. Your chosen city and language are kept only in your browser storage, and you can clear them at any time.',
+        ] },
         { h: 'Data we hold', p: [
           'We do not run a user database, and we do not ask for your name or phone number. Our hosting provider can keep standard server logs, such as the time of a request and the page requested, for security and to keep the site running.',
         ] },
@@ -200,6 +203,9 @@ export const TRUST: Record<TrustSlug, { en: Doc; hi: Doc }> = {
         ] },
         { h: 'सहमति', p: [
           'जब सहमति का संदेश दिखे, तो आप गैर-ज़रूरी कुकी स्वीकार या अस्वीकार कर सकते हैं। बाद में भी साइट पर प्राइवेसी विकल्पों से अपनी पसंद बदल सकते हैं, जब वे उपलब्ध होंगे। आपके ब्राउज़र की सेटिंग भी कुकी रोक सकती है।',
+        ] },
+        { h: 'आपकी लोकेशन और भाषा', p: [
+          'आप अनुमति दें तो साइट आपके ब्राउज़र से एक बार लोकेशन मांगती है, ताकि सबसे नज़दीकी शहर का ईंधन भाव, मंडी भाव और बैंक छुट्टियां दिखा सके। निर्देशांक आपके ब्राउज़र के अंदर ही शहरों की सूची से मिलाए जाते हैं, हमारे सर्वर पर न भेजे जाते हैं न रखे जाते हैं। चुना हुआ शहर और भाषा सिर्फ आपके ब्राउज़र की स्टोरेज में रहते हैं, जिन्हें आप कभी भी हटा सकते हैं।',
         ] },
         { h: 'हमारे पास कौन सा डेटा है', p: [
           'हम कोई यूज़र डेटाबेस नहीं चलाते और आपका नाम या फ़ोन नंबर नहीं मांगते। होस्टिंग प्रदाता सुरक्षा और सर्वर चलाने के लिए मानक लॉग रख सकता है, जैसे अनुरोध का समय और देखा गया पेज।',
