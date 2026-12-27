@@ -366,4 +366,4 @@ pre{overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);bor
 .bars2{display:grid;gap:16px;grid-template-columns:1fr;margin:8px 0 24px}.bars2 .chart{margin:0}@media (min-width:760px){.bars2{grid-template-columns:1fr 1fr}}
 
 /* Tap targets: links in table headers, bars, captions and lists were 13-17px tall (WCAG 2.2 minimum is 24px) */
-th a,.hbar a,.photo figcaption a,.body li>a,.totop,a.more,footer li>a,.desk-foot a,li>a:only-child{display:inline-block;min-height:24px;line-height:24px}
+th a,td a,.hbar a,.photo figcaption a,.body li>a,.totop,a.more,footer li>a,.desk-foot a,li>a:only-child{display:inline-block;min-height:24px;line-height:24px}
