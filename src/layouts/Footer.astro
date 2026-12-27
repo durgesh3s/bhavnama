@@ -24,6 +24,7 @@ const live = cols.map(([h, links]) => [h, links.filter(([href]) => hasPage(lp(la
         <a class="foot-logo" href={lp(lang, '/')}><Logo size={34} /><span>{name}</span></a>
         <p>{t(lang, 'footerTag')}</p>
         <p class="foot-src">{L('Sources: ECB, data.gov.in, exchange and RBI notices, oil company price lists.', 'स्रोत: ECB, data.gov.in, एक्सचेंज और RBI की सूचनाएं, तेल कंपनियों की मूल्य सूची।')}</p>
+        <p class="foot-src"><a href="https://github.com/durgesh3s/bhavnama" rel="noopener">{L('Open source on GitHub: fix a rate or add a holiday', 'GitHub पर ओपन सोर्स: कोई भाव ठीक करें या छुट्टी जोड़ें')}</a></p>
       </div>
       <div class="foot-cols">{live.map(([h, links]) => <nav aria-label={h}><h2>{h}</h2><ul>{links.map(([href, label]) => <li><a href={lp(lang, href)}>{label}</a></li>)}</ul></nav>)}</div>
     </div>
