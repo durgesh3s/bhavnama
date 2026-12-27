@@ -7,6 +7,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PreviewBanner from '../components/PreviewBanner.astro';
 import Videos from '../components/Videos.astro';
 import Photo from '../components/Photo.astro';
+import FollowModal from '../components/FollowModal.astro';
 const PH: Record<string, string> = { 'fuel-hub': 'fuel', 'gold-rate': 'gold', 'ipo-hub': 'ipo', 'mandi-hub': 'mandi', 'holidays-hub': 'holidays', 'trust-about': 'about' };
 const VID: Record<string, string[]> = { 'fuel-hub': ['fuel'], 'gold-rate': ['gold'], 'ipo-hub': ['ipo'], 'mandi-hub': ['mandi'], 'holidays-hub': ['holidays'] };
 interface Props { entry: PageEntry; faqs?: FaqItem[]; showPreviewBanner?: boolean; og?: string }
@@ -30,6 +31,7 @@ const phSlug = entry.type === 'gold-rate' && entry.url.includes('silver') ? 'sil
       </div>
     </main>
     <Footer lang={entry.lang} />
+    {!entry.type.startsWith('trust') && <FollowModal lang={entry.lang} />}
   </body>
 </html>
 <script>

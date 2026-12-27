@@ -367,3 +367,15 @@ pre{overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);bor
 
 /* Tap targets: links in table headers, bars, captions and lists were 13-17px tall (WCAG 2.2 minimum is 24px) */
 th a,td a,.hbar a,.photo figcaption a,.body li>a,.totop,a.more,footer li>a,.desk-foot a,li>a:only-child{display:inline-block;min-height:24px;line-height:24px}
+
+/* Follow modal (WhatsApp / Telegram): a small card, bottom sheet on phones, never full screen */
+.fdlg{border:1px solid var(--line-2);border-radius:16px;padding:24px 22px 18px;width:min(420px,calc(100vw - 24px));margin:auto;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.fdlg[open]{animation:sin .16s ease-out}
+.fdlg::backdrop{background:rgba(6,16,14,.45)}
+.fdlg h2{margin:0 28px 8px 0;font-size:1.2rem;line-height:1.3}
+.fdlg p{margin:0 0 16px;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+.fclose{position:absolute;top:6px;right:6px}
+.fbtns{display:grid;gap:10px}
+.flater{display:block;margin:10px auto 0;min-height:44px;padding:0 16px;background:transparent;border:0;color:var(--ink-3);font:inherit;cursor:pointer;text-decoration:underline}
+@media (max-width:560px){.fdlg{margin:auto 12px 12px;width:auto}}
+@media (prefers-reduced-motion:reduce){.fdlg[open]{animation:none}}

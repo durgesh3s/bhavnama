@@ -41,7 +41,36 @@ async function fetchPage(offset: number, attempt = 0): Promise<any> {
   }
 }
 
+/**
+ * The feed only lists markets that have reported so far today (436 markets at midday, 1,800 by night), so building pages from one
+ * day's rows made whole market and crop pages vanish and 404. Keep the page set stable: add the most recent row for every
+ * market+crop+variety+grade seen in the last MERGE_DAYS days that is missing today. Each row keeps its own date.
+ */
+const MERGE_DAYS = 7;
+function mergeRecentHistory(out: (string | number)[][], latestDate: string): (string | number)[][] {
+  const keyOf = (r: (string | number)[]) => r.slice(0, 6).join('|');
+  const have = new Set(out.map(keyOf));
+  const dir = path.join(ROOT, 'data/history/mandi');
+  const cutoff = new Date(latestDate + 'T00:00:00Z').getTime() - MERGE_DAYS * 86400000;
+  let files: string[] = [];
+  try { files = fs.readdirSync(dir).filter((f) => f.endsWith('.json.gz')).sort().reverse(); } catch { return out; }
+  const merged = [...out]; let added = 0;
+  for (const f of files) {
+    const day = f.slice(0, 10);
+    if (day >= latestDate || new Date(day + 'T00:00:00Z').getTime() < cutoff) continue;
+    const snap = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, f))).toString('utf8'));
+    for (const r of snap.records as (string | number)[][]) { const k = keyOf(r); if (have.has(k)) continue; have.add(k); merged.push(r); added++; }
+  }
+  console.log('merged', added, 'rows from the last', MERGE_DAYS, 'days of history');
+  return merged;
+}
+
 async function main() {
+  if (process.env.MANDI_MERGE_ONLY) { // re-apply the history merge to the existing latest.json without calling the API
+    const f = path.join(ROOT, 'src/data/mandi/latest.json'); const cur = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const today = cur.records.filter((r: (string | number)[]) => r[9] === cur.date);
+    cur.records = mergeRecentHistory(today, cur.date); fs.writeFileSync(f, JSON.stringify(cur)); console.log('merge only: now', cur.records.length, 'records'); return;
+  }
   if (!KEY) { console.error('DATA_GOV_IN_KEY missing in .env'); process.exit(1); }
   const first = await fetchPage(0);
   const total: number = Number(first.total);
@@ -82,6 +111,7 @@ async function main() {
   }
   console.log('kept', out.length, 'unmapped states', Object.fromEntries(unmapped), 'dates', Object.fromEntries(dates));
   const latestDate = [...dates.keys()].sort().pop()!;
+  const todayPayloadRecords = out;
   const payload = {
     source: 'data.gov.in / Agmarknet (Ministry of Agriculture and Farmers Welfare)',
     source_url: 'https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi',
@@ -90,12 +120,12 @@ async function main() {
     date: latestDate,
     updated_at: new Date().toISOString().replace('Z', '+00:00'),
     columns: ['state', 'district', 'market', 'commodity', 'variety', 'grade', 'min', 'max', 'modal', 'date'],
-    records: out,
+    records: mergeRecentHistory(out, latestDate),
   };
   fs.mkdirSync(path.join(ROOT, 'src/data/mandi'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'src/data/mandi/latest.json'), JSON.stringify(payload));
   fs.mkdirSync(path.join(ROOT, 'data/history/mandi'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, `data/history/mandi/${latestDate}.json.gz`), zlib.gzipSync(JSON.stringify(payload)));
+  fs.writeFileSync(path.join(ROOT, `data/history/mandi/${latestDate}.json.gz`), zlib.gzipSync(JSON.stringify({ ...payload, records: todayPayloadRecords })));
   console.log('written, date', latestDate);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
