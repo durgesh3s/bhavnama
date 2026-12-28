@@ -29,9 +29,28 @@ function device(ua) {
   return `${os} · ${br}${/mobile|android|iphone/i.test(ua) ? ' · mobile' : ''}`;
 }
 
+// Cheap per-isolate rate limit: at most LIMIT beacons per WINDOW_MS per visitor. The key is a salted SHA-256 of the
+// connecting IP, kept in memory only (never logged, stored or forwarded). The real, shared limit is the free
+// Cloudflare rate-limiting rule in docs/CLOUDFLARE_FREE_RULES.md.
+const LIMIT = 5, WINDOW_MS = 60_000, MAX_KEYS = 5000;
+const hits = new Map();
+export async function limited(request, now = Date.now()) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bhavnama-visit:' + ip));
+  const key = Array.from(new Uint8Array(buf).slice(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+  if (hits.size > MAX_KEYS) for (const [k, v] of hits) if (now - v.t > WINDOW_MS) hits.delete(k);
+  if (hits.size > MAX_KEYS) hits.clear();
+  const e = hits.get(key);
+  if (!e || now - e.t > WINDOW_MS) { hits.set(key, { t: now, n: 1 }); return false; }
+  e.n += 1;
+  return e.n > LIMIT;
+}
+export function _resetLimiter() { hits.clear(); }
+
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return done();
+    if (await limited(request)) return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
     const site = request.headers.get('sec-fetch-site');
     if (site && site !== 'same-origin') return done();
     const ua = request.headers.get('user-agent') || '';

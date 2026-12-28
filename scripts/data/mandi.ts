@@ -1,3 +1,4 @@
+import { log } from './log';
 /**
  * Mandi adapter: data.gov.in "Current Daily Price of Various Commodities from Various Markets (Mandi)".
  * Writes src/data/mandi/latest.json (normalised) and a gzipped daily snapshot in data/history/mandi/.
@@ -71,7 +72,7 @@ async function main() {
     const today = cur.records.filter((r: (string | number)[]) => r[9] === cur.date);
     cur.records = mergeRecentHistory(today, cur.date); fs.writeFileSync(f, JSON.stringify(cur)); console.log('merge only: now', cur.records.length, 'records'); return;
   }
-  if (!KEY) { console.error('DATA_GOV_IN_KEY missing in .env'); process.exit(1); }
+  if (!KEY) { log('error', 'mandi', 'DATA_GOV_IN_KEY missing'); process.exit(1); }
   const first = await fetchPage(0);
   const total: number = Number(first.total);
   console.log('total records', total);
@@ -126,6 +127,6 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'src/data/mandi/latest.json'), JSON.stringify(payload));
   fs.mkdirSync(path.join(ROOT, 'data/history/mandi'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, `data/history/mandi/${latestDate}.json.gz`), zlib.gzipSync(JSON.stringify({ ...payload, records: todayPayloadRecords })));
-  console.log('written, date', latestDate);
+  log('info', 'mandi', 'written', { date: latestDate, kept: out.length });
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => { log('error', 'mandi', String(e?.message ?? e)); process.exit(1); });

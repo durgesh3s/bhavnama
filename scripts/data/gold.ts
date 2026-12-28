@@ -1,3 +1,4 @@
+import { log } from './log';
 /** Gold and silver adapter. Spot (USD/oz) from gold-api.com + USDINR from Frankfurter (ECB). Indicative INR/g with import duty from constants. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +36,6 @@ async function main() {
   };
   fs.writeFileSync(path.join(ROOT, 'src/data/gold/latest.json'), JSON.stringify(latest, null, 1));
   fs.writeFileSync(path.join(ROOT, 'src/data/gold/history.json'), JSON.stringify(history));
-  console.log('gold', date, 'XAU', xau.price, 'USDINR', usdInr, '24K/g', latest.gold24_per_g, 'silver/g', latest.silver_per_g, 'history days', history.length);
+  log('info', 'gold', 'written', { date, xau: xau.price, usdInr, gold24_per_g: latest.gold24_per_g, silver_per_g: latest.silver_per_g, historyDays: history.length });
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => { log('error', 'gold', String(e?.message ?? e)); process.exit(1); });

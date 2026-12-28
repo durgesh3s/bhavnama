@@ -56,7 +56,8 @@ describe('mandi page content', () => {
       const words = text(e).split(/\s+/).length;
       expect(words, e.url).toBeGreaterThanOrEqual(250);
     }
-  });
+  // Builds the prose for every indexable page (thousands, ~70 s on a laptop), so it needs more than the 5 s default.
+  }, 300_000);
   it('pages of the same type are under 80% similar (5-word shingles)', () => {
     const groups = new Map<string, PageEntry[]>();
     for (const e of entries.filter((x) => x.lang === 'en' && !x.type.startsWith('calc'))) {

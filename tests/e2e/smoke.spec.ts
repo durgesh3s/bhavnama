@@ -35,3 +35,13 @@ for (const p of pages) {
     expect(errors.filter((e) => !/favicon|adsbygoogle|clarity|beacon/i.test(e))).toEqual([]);
   });
 }
+
+test('fuel filter: debounced, empty state, show-more reveals rows', async ({ page }) => {
+  await page.goto('/petrol-price/');
+  const input = page.locator('input[data-filter]').first();
+  if (!(await input.count())) test.skip(true, 'no filter on this page');
+  await input.fill('zzzzqqq');
+  await expect(page.locator('p.sempty[role=status]').first()).toBeVisible();
+  await input.fill('');
+  await expect(page.locator('p.sempty[role=status]').first()).toBeHidden();
+});

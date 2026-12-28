@@ -12,14 +12,37 @@ $$('[data-tabs]').forEach((root) => {
   });
 });
 
-// Filter inputs: data-filter="#container" filters child tr/li by text
+// Long tables: only the first PAGE rows show at first, a button reveals the rest. Rows stay in the HTML (SEO, no-JS).
+const PAGE = 50;
+const isHi = document.documentElement.lang === 'hi';
+const expanders = new Map<Element, () => void>();
+$$<HTMLTableElement>('table').forEach((tbl) => {
+  const rows = $$<HTMLElement>('tbody > tr', tbl);
+  if (rows.length <= PAGE + 10) return;
+  const extra = rows.slice(PAGE); extra.forEach((r) => r.classList.add('row-more'));
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-more';
+  btn.textContent = isHi ? `और ${extra.length} पंक्तियां दिखाएं` : `Show ${extra.length} more rows`;
+  const expand = () => { extra.forEach((r) => r.classList.remove('row-more')); btn.hidden = true; };
+  btn.addEventListener('click', expand);
+  (tbl.closest('.tbl-wrap') ?? tbl).after(btn); expanders.set(tbl, expand);
+});
+
+// Filter inputs: data-filter="#container" filters child tr/li by text (debounced, with a "no results" state)
+const debounce = (fn: () => void, ms: number) => { let t: ReturnType<typeof setTimeout>; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
 $$<HTMLInputElement>('[data-filter]').forEach((inp) => {
-  inp.addEventListener('input', () => {
+  const box = document.querySelector<HTMLElement>(inp.dataset.filter!);
+  if (!box) return;
+  const none = document.createElement('p'); none.className = 'sempty'; none.setAttribute('role', 'status'); none.hidden = true;
+  none.textContent = isHi ? 'कोई नतीजा नहीं मिला। दूसरा शब्द आज़माएं।' : 'No results. Try a different word.';
+  (box.closest('.tbl-wrap') ?? box).after(none);
+  const apply = () => {
     const q = inp.value.trim().toLowerCase();
-    const box = document.querySelector(inp.dataset.filter!);
-    if (!box) return;
-    $$('tbody tr, li', box).forEach((row) => { (row as HTMLElement).hidden = q !== '' && !(row.textContent ?? '').toLowerCase().includes(q); });
-  });
+    if (q) expanders.get(box)?.();
+    let shown = 0;
+    $$('tbody tr, li', box).forEach((row) => { const hit = q === '' || (row.textContent ?? '').toLowerCase().includes(q); (row as HTMLElement).hidden = !hit; if (hit) shown++; });
+    none.hidden = shown > 0;
+  };
+  inp.addEventListener('input', debounce(apply, 150));
 });
 
 // Copy link
@@ -78,7 +101,7 @@ const render = async () => {
   }).join('')}</ul></li>`).join('');
   setActive(hits.length ? 0 : -1);
 };
-input?.addEventListener('input', render);
+input?.addEventListener('input', debounce(render, 150));
 dlg?.addEventListener('mouseover', (e) => { const a = (e.target as HTMLElement).closest('a'); if (!a) return; const i = rows().indexOf(a as HTMLAnchorElement); if (i >= 0) setActive(i); });
 dlg?.addEventListener('close', () => { if (input) input.value = ''; if (list) list.hidden = true; if (empty) empty.hidden = true; if (pop) pop.hidden = false; active = -1; rows().forEach((a) => a.removeAttribute('aria-selected')); });
 dlg?.addEventListener('keydown', (e) => {
