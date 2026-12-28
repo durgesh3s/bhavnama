@@ -4,8 +4,9 @@
 name: daily-data
 on:
   schedule:
-    - cron: '30 1 * * *'   # 07:00 IST
-    - cron: '30 11 * * *'  # 17:00 IST
+    - cron: '7 1 * * *'    # 06:37 IST (odd minutes: GitHub delays busy slots by hours)
+    - cron: '37 3 * * *'   # 09:07 IST backup, a rerun is harmless
+    - cron: '23 11 * * *'  # 16:53 IST
   workflow_dispatch:
 concurrency: { group: daily-data, cancel-in-progress: false }
 permissions: { contents: write }

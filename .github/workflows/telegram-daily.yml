@@ -4,7 +4,11 @@
 name: telegram-daily
 on:
   schedule:
-    - cron: '20 2 * * *'   # 07:50 IST
+    # GitHub delays scheduled runs by hours at busy times, so there are three odd-minute tries.
+    # The first one that succeeds posts; the later ones see it and skip (see "Already posted today").
+    - cron: '17 2 * * *'   # 07:47 IST
+    - cron: '43 3 * * *'   # 09:13 IST
+    - cron: '11 6 * * *'   # 11:41 IST
   workflow_dispatch:
     inputs:
       send:
@@ -12,17 +16,31 @@ on:
         type: boolean
         default: false
 concurrency: { group: telegram-daily, cancel-in-progress: false }
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 jobs:
   post:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Already posted today
+        id: guard
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=Asia/Kolkata date +%F)
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/telegram-daily.yml/runs?event=schedule&status=success&per_page=30" \
+            --jq "[.workflow_runs[] | select(.id != ${GITHUB_RUN_ID}) | select(.run_started_at | fromdateiso8601 + 19800 | strftime(\"%F\") == \"$today\")] | length")
+          echo "earlier successful scheduled runs today: $n"
+          [ "$n" -gt 0 ] && echo "skip=true" >> "$GITHUB_OUTPUT" || echo "skip=false" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
         with: { ref: main }
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
         with: { node-version: 22 }
       - name: Build and post
+        if: steps.guard.outputs.skip != 'true'
         env:
           TG_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHANNEL: '@bhavnama'
