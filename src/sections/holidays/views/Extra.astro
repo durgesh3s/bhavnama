@@ -1,0 +1,159 @@
+---
+/** Question pages around "is the bank open today": tomorrow, why closed today, and 26 January 2027. One view, three kinds. */
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import ProvisionalBanner from '../../../components/ProvisionalBanner.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import HolidayTable from '../components/HolidayTable.astro';
+import { model, l, todayStatus, statusWord, statusReason } from '../model';
+import { closuresBetween } from '../logic';
+import { lp } from '../../../lib/i18n';
+import { absUrl } from '../../../config';
+import { addDays, fmtDate, fmtWeekday } from '../../../lib/format';
+import type { PageEntry, FaqItem } from '../../../seo/types';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const lang = entry.lang;
+const kind = (entry.props as { kind: 'tomorrow' | 'why' | 'republic' }).kind;
+const m = model();
+const D = (iso: string) => fmtDate(iso, lang);
+const day = (iso: string, i: number) => (i === 0 ? l(lang, 'Today', 'आज') : i === 1 ? l(lang, 'Tomorrow', 'कल') : fmtWeekday(iso, lang));
+
+const tomorrow = addDays(m.today, 1);
+const stT = todayStatus(null, tomorrow);
+const stN = todayStatus(null);
+const next30 = closuresBetween(m.holidays, m.today, addDays(m.today, 30), null).filter((c) => !(c.kind === 'regional' && c.unmapped));
+const republic = '2027-01-26';
+const runUp = Array.from({ length: 6 }, (_, i) => addDays('2027-01-22', i));
+const nameOf = (s: { name: string | null; name_hi: string | null }) => (lang === 'hi' ? s.name_hi : s.name) ?? '';
+
+let lede = '';
+let faqs: FaqItem[] = [];
+let paras: string[] = [];
+if (kind === 'tomorrow') {
+  lede = l(lang, `${D(tomorrow)}: ${statusWord(stT, 'en')}. ${statusReason(stT, 'en')}`, `${D(tomorrow)}: ${statusWord(stT, 'hi')}। ${statusReason(stT, 'hi')}`);
+  paras = [l(lang,
+    `This answer is for all India under national rules. Banks follow the RBI calendar: every Sunday, and the 2nd and 4th Saturday of each month, are closed. A regional festival can close banks in one state only, so check the state table on the today page if your date is near a local festival.`,
+    `यह जवाब पूरे भारत के लिए राष्ट्रीय नियमों पर है। बैंक आरबीआई कैलेंडर मानते हैं: हर रविवार और हर महीने का दूसरा और चौथा शनिवार बंद रहता है। कोई क्षेत्रीय त्योहार सिर्फ एक राज्य में बैंक बंद करा सकता है, इसलिए स्थानीय त्योहार के पास की तारीख हो तो आज वाले पेज की राज्य तालिका देखें।`),
+  l(lang,
+    `If you need to deposit cash, collect a demand draft or submit a cheque, do it on a day the table marks open. When the next day is closed, branches reopen on the next working day, and cheques deposited before the cut-off are cleared then. Online transfers such as UPI and IMPS do not wait for the branch, and NEFT and RTGS now run every day, so a bank holiday rarely stops a payment.`,
+    `अगर आपको नकद जमा करना है, डिमांड ड्राफ्ट लेना है या चेक देना है, तो तालिका में खुले दिखे दिन पर जाएं। अगला दिन बंद हो तो शाखा अगले कार्य दिवस पर खुलती है और कट-ऑफ से पहले जमा किए चेक तभी क्लियर होते हैं। UPI और IMPS जैसे ऑनलाइन ट्रांसफर शाखा का इंतज़ार नहीं करते, और NEFT व RTGS अब हर दिन चलते हैं, इसलिए बैंक की छुट्टी से भुगतान कम ही रुकता है।`),
+  l(lang,
+    `Pages on Bhavnama are rebuilt every morning from the RBI holiday lists we track, and the status is checked again in your browser when the page opens. The list for 2027 is provisional until the RBI publishes its final circulars, so a date near a festival can still move by a day. The source and the date we last checked are shown at the bottom of this page.`,
+    `भावनामा के पेज हर सुबह आरबीआई की उन छुट्टी सूचियों से दोबारा बनते हैं जिन्हें हम देखते हैं, और पेज खुलने पर आपके ब्राउज़र में स्थिति फिर जांची जाती है। 2027 की सूची आरबीआई के अंतिम सर्कुलर आने तक अनंतिम है, इसलिए त्योहार के पास की तारीख एक दिन खिसक सकती है। स्रोत और हमारी आखिरी जांच की तारीख इस पेज के नीचे दी है।`)];
+  faqs = lang === 'hi' ? [
+    { q: 'Kal bank khula hai ya band?', a: `${D(tomorrow)} (${fmtWeekday(tomorrow, 'hi')}) को पूरे भारत के लिए बैंक ${statusWord(stT, 'hi')}।` },
+    { q: 'कल की जानकारी कितनी पक्की है?', a: 'तारीख आरबीआई की सूची और दूसरे/चौथे शनिवार के नियम से निकलती है। क्षेत्रीय छुट्टी का मामला शाखा से पूछकर पक्का करें।' },
+    { q: 'क्या कल एटीएम और UPI चलेंगे?', a: 'हां। बैंक की शाखा बंद होने पर भी एटीएम और UPI चालू रहते हैं।' },
+  ] : [
+    { q: 'Is the bank open tomorrow?', a: `On ${D(tomorrow)} (${fmtWeekday(tomorrow, 'en')}) banks are ${statusWord(stT, 'en').toLowerCase()} for all India under national rules.` },
+    { q: 'How sure is the answer for tomorrow?', a: 'The date comes from the RBI list and the 2nd/4th Saturday rule. For a regional holiday, confirm with your branch.' },
+    { q: 'Do ATMs and UPI work when banks are closed?', a: 'Yes. ATMs and UPI keep working when branches are closed.' },
+  ];
+} else if (kind === 'why') {
+  const open = stN.code === 'open';
+  lede = open
+    ? l(lang, `${D(m.today)}: banks are not closed today. ${statusReason(stN, 'en')}`, `${D(m.today)}: आज बैंक बंद नहीं हैं। ${statusReason(stN, 'hi')}`)
+    : l(lang, `${D(m.today)}: banks are closed. ${statusReason(stN, 'en')}`, `${D(m.today)}: बैंक बंद हैं। ${statusReason(stN, 'hi')}`);
+  paras = [l(lang,
+    `Bank branches close for three reasons: a weekly rule (every Sunday and the 2nd and 4th Saturday), a national holiday on the RBI list, or a regional holiday that applies to some states. The table lists every closure in the next 30 days, with the reason for each.`,
+    `बैंक शाखाएं तीन कारणों से बंद होती हैं: साप्ताहिक नियम (हर रविवार और दूसरा-चौथा शनिवार), आरबीआई की सूची की राष्ट्रीय छुट्टी, या कुछ राज्यों पर लागू क्षेत्रीय छुट्टी। नीचे की तालिका में अगले 30 दिन की हर बंदी और उसका कारण है।`),
+  l(lang,
+    `The weekly rule is the one people forget. Since 2015 banks have been closed on the 2nd and 4th Saturday, so a month with five Saturdays still has three working Saturdays. A national holiday such as Republic Day, Independence Day or Gandhi Jayanti closes banks everywhere. Regional holidays, such as a state foundation day or a local festival, close banks only in the states where they are observed, and that is the usual reason one city is shut while another is open.`,
+    `साप्ताहिक नियम वही है जिसे लोग भूल जाते हैं। 2015 से बैंक हर महीने के दूसरे और चौथे शनिवार को बंद रहते हैं, इसलिए पांच शनिवार वाले महीने में भी तीन शनिवार को काम होता है। गणतंत्र दिवस, स्वतंत्रता दिवस या गांधी जयंती जैसी राष्ट्रीय छुट्टी पर बैंक हर जगह बंद रहते हैं। राज्य का स्थापना दिवस या स्थानीय त्योहार जैसी क्षेत्रीय छुट्टी सिर्फ उन राज्यों में बंद कराती है जहां वह मनाई जाती है, और अक्सर यही कारण होता है कि एक शहर में बैंक बंद और दूसरे में खुला होता है।`),
+  l(lang,
+    `If your branch is closed and the table says open, call the branch or check the notice on its door. Some branches in malls and some co-operative banks follow their own schedules. For a payment that cannot wait, use UPI, net banking or an ATM. To see which state a holiday applies to, open the today page and pick your state.`,
+    `अगर आपकी शाखा बंद है और तालिका में खुला लिखा है, तो शाखा को फोन करें या दरवाज़े पर लगी सूचना देखें। कुछ मॉल वाली शाखाएं और कुछ सहकारी बैंक अपना अलग कार्यक्रम मानते हैं। जिस भुगतान को रोका नहीं जा सकता, उसके लिए UPI, नेट बैंकिंग या एटीएम इस्तेमाल करें। किसी छुट्टी का राज्य जानने के लिए आज वाला पेज खोलकर अपना राज्य चुनें।`)];
+  faqs = lang === 'hi' ? [
+    { q: 'Aaj bank band kyun hai?', a: open ? 'आज बैंक बंद नहीं हैं। अगर आपकी शाखा बंद है तो वह स्थानीय छुट्टी हो सकती है, शाखा से पूछें।' : `${statusReason(stN, 'hi')}` },
+    { q: 'क्या हर शनिवार बैंक बंद रहते हैं?', a: 'नहीं। सिर्फ हर महीने का दूसरा और चौथा शनिवार बंद रहता है। बाकी शनिवार को बैंक खुले रहते हैं।' },
+    { q: 'छुट्टी में ऑनलाइन बैंकिंग चलती है?', a: 'हां। नेट बैंकिंग, UPI और एटीएम चालू रहते हैं। चेक क्लियरिंग जैसे शाखा के काम अगले कार्य दिवस पर होते हैं।' },
+  ] : [
+    { q: 'Why are banks closed today?', a: open ? 'Banks are not closed today. If your branch is shut, it may be a local holiday; ask the branch.' : statusReason(stN, 'en') },
+    { q: 'Are banks closed every Saturday?', a: 'No. Only the 2nd and 4th Saturday of each month are closed. Other Saturdays banks are open.' },
+    { q: 'Does online banking work on a bank holiday?', a: 'Yes. Net banking, UPI and ATMs keep working. Branch work such as cheque clearing waits for the next working day.' },
+  ];
+} else {
+  const st = todayStatus(null, republic);
+  const closed = runUp.filter((d) => todayStatus(null, d).code !== 'open');
+  lede = l(lang, `Tuesday, 26 January 2027 is Republic Day, a national holiday: banks are closed. ${closed.length} of the 6 days from 22 to 27 January are closed.`, `मंगलवार, 26 जनवरी 2027 गणतंत्र दिवस है, राष्ट्रीय छुट्टी: बैंक बंद रहेंगे। 22 से 27 जनवरी के 6 दिनों में से ${closed.length} दिन बंद हैं।`);
+  paras = [l(lang,
+    `Republic Day falls on a Tuesday in 2027. The 4th Saturday (23 January) and the Sunday after it (24 January) are weekly closures, so banks reopen only on Monday 25 January before closing again on 26 January. Plan cash and cheque work for Friday 22 January or Monday 25 January.`,
+    `2027 में गणतंत्र दिवस मंगलवार को है। चौथा शनिवार (23 जनवरी) और उसके बाद का रविवार (24 जनवरी) साप्ताहिक बंदी हैं, इसलिए बैंक सोमवार 25 जनवरी को ही खुलेंगे और 26 जनवरी को फिर बंद रहेंगे। नकद और चेक का काम शुक्रवार 22 जनवरी या सोमवार 25 जनवरी को निपटाएं।`),
+  l(lang,
+    `Republic Day is one of the three national holidays that every bank in India observes, along with Independence Day on 15 August and Gandhi Jayanti on 2 October. It is listed in the RBI holiday matrix under the Negotiable Instruments Act, which means cheques and instruments due that day are treated as due on the next working day. Branches, cheque clearing and most counter services stop for the day.`,
+    `गणतंत्र दिवस उन तीन राष्ट्रीय छुट्टियों में है जो भारत के हर बैंक में मानी जाती हैं, बाकी दो हैं 15 अगस्त को स्वतंत्रता दिवस और 2 अक्टूबर को गांधी जयंती। यह आरबीआई की छुट्टी सूची में परक्राम्य लिखत अधिनियम के तहत दर्ज है, यानी उस दिन देय चेक और लिखत अगले कार्य दिवस पर देय माने जाते हैं। शाखाएं, चेक क्लियरिंग और ज़्यादातर काउंटर सेवाएं उस दिन बंद रहती हैं।`),
+  l(lang,
+    `Digital payments are not affected. UPI, IMPS, net banking and mobile apps work as usual, and ATMs stay available, although cash can run low in busy areas before a three-day stretch. Withdraw what you need on Friday 22 January or on Monday 25 January. Loan EMIs and standing instructions falling on 23, 24 or 26 January are normally processed on the next working day, so keep enough balance in the account on 25 January.`,
+    `डिजिटल भुगतान पर असर नहीं पड़ता। UPI, IMPS, नेट बैंकिंग और मोबाइल ऐप हमेशा की तरह चलते हैं और एटीएम भी उपलब्ध रहते हैं, हालांकि तीन दिन की बंदी से पहले भीड़ वाले इलाकों में नकद कम पड़ सकता है। ज़रूरी रकम शुक्रवार 22 जनवरी या सोमवार 25 जनवरी को निकाल लें। 23, 24 या 26 जनवरी को पड़ने वाली लोन की EMI और स्थायी निर्देश आमतौर पर अगले कार्य दिवस पर चलते हैं, इसलिए 25 जनवरी को खाते में पर्याप्त बैलेंस रखें।`)];
+  faqs = lang === 'hi' ? [
+    { q: '26 जनवरी को बैंक खुले रहते हैं?', a: `नहीं। ${statusWord(st, 'hi')} — गणतंत्र दिवस पूरे भारत में बैंकों की राष्ट्रीय छुट्टी है।` },
+    { q: '26 January ko bank band rahega?', a: 'हां, 26 जनवरी 2027 (मंगलवार) को सभी बैंक बंद रहेंगे।' },
+    { q: 'क्या 26 जनवरी को UPI चलेगा?', a: 'हां। UPI और एटीएम छुट्टी में भी चालू रहते हैं।' },
+  ] : [
+    { q: 'Is the bank open on 26 January?', a: `No. 26 January 2027 is Republic Day, a national bank holiday across India.` },
+    { q: 'Which days around 26 January are open?', a: 'Friday 22 and Monday 25 January are working days. 23 January is the 4th Saturday, 24 January a Sunday, 26 January a national holiday.' },
+    { q: 'Will UPI work on Republic Day?', a: 'Yes. UPI and ATMs work on bank holidays.' },
+  ];
+}
+const strip = Array.from({ length: 8 }, (_, i) => { const d = addDays(kind === 'tomorrow' ? tomorrow : m.today, i); return { d, st: todayStatus(null, d), i }; });
+---
+<Base entry={entry} faqs={faqs}>
+  <div class="page-head" slot="head">
+    <h1>{entry.h1}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  {m.provisional && <ProvisionalBanner lang={lang} />}
+  {kind === 'tomorrow' && (
+    <section class="answer hol-today" aria-label={entry.h1} data-status={stT.code}>
+      <div class="lbl">{l(lang, 'Is the bank open tomorrow? (all India, national rules)', 'कल बैंक खुला है? (पूरे भारत, राष्ट्रीय नियम)')}</div>
+      <div class="big"><span class="val" style="font-size:clamp(1.5rem,6vw,2.2rem)">{statusWord(stT, lang)}</span></div>
+      <div class="meta">{D(tomorrow)}, {fmtWeekday(tomorrow, lang)}</div>
+    </section>
+  )}
+  {kind === 'why' && (
+    <section class="answer hol-today" aria-label={entry.h1} data-status={stN.code}>
+      <div class="lbl">{l(lang, 'Reason for today', 'आज का कारण')}</div>
+      <div class="big"><span class="val" style="font-size:clamp(1.5rem,6vw,2.2rem)">{statusWord(stN, lang)}</span></div>
+      <div class="meta">{D(m.today)}{nameOf(stN) ? ` · ${nameOf(stN)}` : ''}</div>
+    </section>
+  )}
+  {kind === 'republic' && (
+    <>
+      <h2>{l(lang, '22 to 27 January 2027, day by day', '22 से 27 जनवरी 2027, दिन के हिसाब से')}</h2>
+      <div class="tbl-wrap"><table>
+        <caption>{l(lang, 'Bank status around Republic Day 2027 (all India)', 'गणतंत्र दिवस 2027 के आसपास बैंक की स्थिति (पूरे भारत)')}</caption>
+        <thead><tr><th scope="col">{l(lang, 'Date', 'तारीख')}</th><th scope="col">{l(lang, 'Day', 'दिन')}</th><th scope="col">{l(lang, 'Status', 'स्थिति')}</th><th scope="col">{l(lang, 'Reason', 'कारण')}</th></tr></thead>
+        <tbody>{runUp.map((d) => { const s = todayStatus(null, d); return <tr><td>{D(d)}</td><td>{fmtWeekday(d, lang)}</td><td>{statusWord(s, lang)}</td><td>{s.code === 'open' ? '' : nameOf(s)}</td></tr>; })}</tbody>
+      </table></div>
+    </>
+  )}
+  {kind !== 'republic' && (
+    <>
+      <h2>{kind === 'why' ? l(lang, 'Every closure in the next 30 days', 'अगले 30 दिन की हर बंदी') : l(lang, 'Next 7 days after tomorrow', 'कल से अगले 7 दिन')}</h2>
+      {kind === 'why' ? (
+        <HolidayTable rows={next30} caption={l(lang, 'Closures from today, all India', 'आज से बंदी, पूरे भारत')} lang={lang} showWeekly={true} />
+      ) : (
+        <div class="tbl-wrap"><table>
+          <caption>{l(lang, 'Bank status by day (all India, national rules)', 'दिन के हिसाब से बैंक की स्थिति (पूरे भारत, राष्ट्रीय नियम)')}</caption>
+          <thead><tr><th scope="col">{l(lang, 'Day', 'दिन')}</th><th scope="col">{l(lang, 'Date', 'तारीख')}</th><th scope="col">{l(lang, 'Status', 'स्थिति')}</th></tr></thead>
+          <tbody>{strip.map((w) => <tr><td>{w.i === 0 ? l(lang, 'Tomorrow', 'कल') : fmtWeekday(w.d, lang)}</td><td>{D(w.d)}</td><td>{statusWord(w.st, lang)}</td></tr>)}</tbody>
+        </table></div>
+      )}
+    </>
+  )}
+  <AdSlot slot={1} />
+  <div class="prose">{paras.map((p) => <p>{p}</p>)}</div>
+  <FAQ items={faqs} lang={lang} />
+  <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'Is bank open today?', 'आज बैंक खुला है?'), href: lp(lang, '/is-bank-open-today/') },
+    { text: l(lang, 'Bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
+    { text: l(lang, 'Bank holidays January 2027', 'बैंक छुट्टियां जनवरी 2027'), href: lp(lang, '/bank-holidays/january/') },
+  ]} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <AdSlot slot={3} />
+  <SourceNote lang={lang} updated={`${m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix and 2027 lists', 'RBI होलिडे मैट्रिक्स और 2027 सूची')} sourceHref={m.bank_source} anchor="holidays" />
+</Base>

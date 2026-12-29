@@ -1,6 +1,6 @@
 import type { PageEntry, SectionModule, Lang } from '../../seo/types';
 import { lp } from '../../lib/i18n';
-import { fmtDate, MONTHS_EN, MONTHS_HI } from '../../lib/format';
+import { fmtDate, addDays, MONTHS_EN, MONTHS_HI } from '../../lib/format';
 import { allStates, stateInfo, holidaysCheckedOn } from './data';
 import { model, todayStatus, statusWord, MONTH_SLUGS } from './model';
 
@@ -91,6 +91,49 @@ export function getEntries(): PageEntry[] {
       description: hi ? `आज ${dateHi}: बैंक ${natHi}। UP, बिहार समेत हर राज्य, कल और अगले 7 दिन की स्थिति। Aaj bank khula hai ya band? रविवार, 2/4 शनिवार बंद।` : `${dateEn}: banks are ${natEn} (national rules). Pick your state, see tomorrow and the next 7 days. Sundays, 2nd/4th Saturdays closed.`,
       indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), { name: hi ? 'आज बैंक खुला है?' : 'Is bank open today?', url: lp(lang, '/is-bank-open-today/') }],
       props: {},
+    });
+
+    // Question pages around the today answer (GSC: 900+ Hinglish bank-open queries, plan in docs/RANK_PLAN.md phase 2)
+    const tmr = addDays(m.today, 1);
+    const stT = todayStatus(null, tmr);
+    const wordT = stT.code === 'open' ? (hi ? 'खुला है' : 'OPEN') : stT.code === 'check-branch' ? (hi ? 'शाखा से पूछें' : 'check your branch') : (hi ? 'बंद है' : 'CLOSED');
+    const dateT = fmtDate(tmr, lang);
+    out.push({
+      url: lp(lang, '/is-bank-open-tomorrow/'), lang, type: 'holidays-extra', section: 'holidays', group: 'holidays-tomorrow',
+      primary: hi ? 'कल बैंक खुला है या नहीं' : 'is bank open tomorrow',
+      secondary: hi ? ['कल बैंक बंद है', 'कल बैंक खुलेगा'] : ['bank open tomorrow', 'is bank closed tomorrow'],
+      intent: hi ? 'कल बैंक खुला है या बंद' : 'is the bank open tomorrow',
+      alternate: alt('/is-bank-open-tomorrow/'),
+      title: hi ? `कल बैंक खुला है या नहीं? ${wordT}, ${dateT}` : `Is Bank Open Tomorrow? ${wordT}, ${dateT}`,
+      h1: hi ? 'कल बैंक खुला है या नहीं' : 'Is bank open tomorrow?',
+      description: hi ? `कल ${dateT}: बैंक ${wordT}। अगले 7 दिन की स्थिति, रविवार और दूसरे/चौथे शनिवार का नियम। Kal bank khula hai ya band?` : `Tomorrow ${dateT}: banks are ${wordT} (national rules). Next 7 days, plus the Sunday and 2nd/4th Saturday rule.`,
+      indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), { name: hi ? 'आज बैंक खुला है?' : 'Is bank open today?', url: lp(lang, '/is-bank-open-today/') }, { name: hi ? 'कल बैंक' : 'Tomorrow', url: lp(lang, '/is-bank-open-tomorrow/') }],
+      props: { kind: 'tomorrow' },
+    });
+    const stN = todayStatus(null);
+    out.push({
+      url: lp(lang, '/why-bank-closed-today/'), lang, type: 'holidays-extra', section: 'holidays', group: 'holidays-why',
+      primary: hi ? 'आज बैंक बंद क्यों है' : 'why is bank closed today',
+      secondary: hi ? ['आज बैंक की छुट्टी क्यों है', 'आज बैंक बंद होने का कारण'] : ['why are banks closed today', 'bank holiday today reason'],
+      intent: hi ? 'आज बैंक बंद होने का कारण' : 'reason banks are closed today',
+      alternate: alt('/why-bank-closed-today/'),
+      title: hi ? 'आज बैंक बंद क्यों है? कारण और अगली छुट्टी' : 'Why Is Bank Closed Today? Reason and Next Holiday',
+      h1: hi ? 'आज बैंक बंद क्यों है' : 'Why is bank closed today?',
+      description: hi ? `आज ${dateHi} को बैंक ${stN.code === 'open' ? 'बंद नहीं हैं' : 'बंद हैं'}: कारण और अगले 30 दिन की बंदी की तारीखें। Aaj bank band kyun hai?` : `Today ${dateEn}: ${stN.code === 'open' ? 'banks are not closed' : 'banks are closed'}. The reason, and every closure in the next 30 days.`,
+      indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), { name: hi ? 'आज बैंक खुला है?' : 'Is bank open today?', url: lp(lang, '/is-bank-open-today/') }, { name: hi ? 'बैंक बंद क्यों' : 'Why closed', url: lp(lang, '/why-bank-closed-today/') }],
+      props: { kind: 'why' },
+    });
+    out.push({
+      url: lp(lang, '/bank-holiday-26-january/'), lang, type: 'holidays-extra', section: 'holidays', group: 'holidays-republic',
+      primary: hi ? '26 जनवरी को बैंक खुला है या बंद' : 'is bank open on 26 january',
+      secondary: hi ? ['26 जनवरी बैंक छुट्टी', 'गणतंत्र दिवस बैंक छुट्टी'] : ['26 january bank holiday', 'republic day bank holiday 2027'],
+      intent: hi ? '26 जनवरी 2027 को बैंक' : 'banks on 26 January 2027, Republic Day',
+      alternate: alt('/bank-holiday-26-january/'),
+      title: hi ? '26 जनवरी को बैंक खुला है या बंद? 2027 की छुट्टी' : 'Is Bank Open on 26 January 2027? Republic Day',
+      h1: hi ? '26 जनवरी को बैंक खुला है या बंद (2027)' : 'Is bank open on 26 January 2027?',
+      description: hi ? '26 जनवरी 2027 (मंगलवार) गणतंत्र दिवस पर बैंक बंद रहेंगे। 23 से 26 जनवरी के बीच कौन से दिन बैंक खुले हैं, पूरी सूची।' : 'Banks are closed on 26 January 2027 (Tuesday), Republic Day. Which days from 23 to 26 January banks are open, day by day.',
+      indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), hubCrumb(lang), { name: hi ? '26 जनवरी' : '26 January', url: lp(lang, '/bank-holiday-26-january/') }],
+      props: { kind: 'republic' },
     });
 
     // Market

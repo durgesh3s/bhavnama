@@ -70,6 +70,9 @@ const rows = allStates().map((s) => ({ ...s, st: todayStatus(s.slug) }));
   </div>
   <FAQ items={faqs} lang={lang} />
   <RelatedLinks lang={lang} links={[
+    { text: l(lang, 'Is bank open tomorrow?', 'कल बैंक खुला है?'), href: lp(lang, '/is-bank-open-tomorrow/') },
+    { text: l(lang, 'Why is bank closed today?', 'आज बैंक बंद क्यों है?'), href: lp(lang, '/why-bank-closed-today/') },
+    { text: l(lang, 'Bank open on 26 January?', '26 जनवरी को बैंक?'), href: lp(lang, '/bank-holiday-26-january/') },
     { text: l(lang, 'Bank holidays 2027', 'बैंक छुट्टियां 2027'), href: lp(lang, '/bank-holidays/') },
     { text: l(lang, 'Stock market holidays 2027', 'शेयर बाजार छुट्टियां 2027'), href: lp(lang, '/stock-market-holidays/') },
     { text: l(lang, 'Bank working days calculator', 'बैंक कार्य दिवस कैलकुलेटर'), href: lp(lang, '/working-days-calculator/') },

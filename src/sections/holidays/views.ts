@@ -5,6 +5,7 @@ import State from './views/State.astro';
 import Today from './views/Today.astro';
 import Market from './views/Market.astro';
 import Calc from './views/Calc.astro';
+import Extra from './views/Extra.astro';
 
 export const views: Record<string, any> = {
   'holidays-hub': Hub,
@@ -13,4 +14,5 @@ export const views: Record<string, any> = {
   'holidays-today': Today,
   'holidays-market': Market,
   'calc-working-days': Calc,
+  'holidays-extra': Extra,
 };

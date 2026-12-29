@@ -5,10 +5,10 @@ const E = getEntries();
 const byUrl = new Map(E.map((e) => [e.url, e]));
 
 describe('holidays entries', () => {
-  it('builds en and hi for every page type (104 URLs)', () => {
-    expect(E.length).toBe(104);
-    expect(E.filter((e) => e.lang === 'en').length).toBe(52);
-    expect(E.filter((e) => e.lang === 'hi').length).toBe(52);
+  it('builds en and hi for every page type (110 URLs)', () => {
+    expect(E.length).toBe(110);
+    expect(E.filter((e) => e.lang === 'en').length).toBe(55);
+    expect(E.filter((e) => e.lang === 'hi').length).toBe(55);
   });
   it('URLs are unique and have a leading and trailing slash', () => {
     expect(new Set(E.map((e) => e.url)).size).toBe(E.length);

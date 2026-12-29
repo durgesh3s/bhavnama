@@ -9,6 +9,7 @@ import { states as stateList } from '../../lib/data';
 import { dayDiff, marketName } from './normalise';
 import { rs } from './copy';
 import { mspRows, mspFor, mspSeasonYears } from './msp';
+import { MARKET_PAGES_INDEXED, CROP_STATE_MIN_MANDIS } from './indexing';
 
 export const MANDI_CALCS = { value: 'crop-value-calculator', profit: 'crop-profit-calculator' } as const;
 /** Keep a name short enough for titles. */
@@ -76,7 +77,7 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
     const primary = `${nm.toLowerCase()} mandi bhav${qual}`;
     const h1 = amb ? `${nm} Mandi Bhav ${sname} Today` : `${nm} Mandi Bhav Today`;
     const title = fitTitle(amb ? `${nm} Mandi Bhav ${sname} Today (${dEn})` : `${nm} Mandi Bhav Today (${dEn})`, [amb ? `${nm} Mandi Bhav ${sname} Today` : `${nm} Mandi Bhav Today`]);
-    const e = pair({ ...base, type: 'mandi-market', indexable: true, group: 'mandi-market', props: { key: mk.key },
+    const e = pair({ ...base, type: 'mandi-market', indexable: false, group: 'mandi-market', props: { key: mk.key },
       en: { url, title, h1, description: clip(`${mk.name} mandi bhav for ${dEn}: ${mk.rows.length} rows, ${sname}, ${mk.district} district. Per quintal and per kg.`), primary, secondary: [`${nm.toLowerCase()} mandi rate${qual}`], crumbs: [{ name: 'Mandi Bhav', url: '/mandi-bhav/' }, { name: sname, url: `/mandi-bhav/${mk.state}/` }, { name: mk.name, url }] },
       hi: null })[0];
     candidates.push({ url, kind: 'market', lang: 'en', mandis: 0, daysSeen: days });
@@ -108,7 +109,7 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
       const shi = stateHi(st);
       const hi = hiName ? { url: `/hi/mandi-bhav/crop/${c.slug}/${st}/`, title: `${shi} में ${hiName} का भाव (${dHi})`, h1: `${shi} में ${hiName} का भाव`, description: clip(`${shi} में ${hiName} का भाव, ${dHi}: ${rs(csf.median)} प्रति क्विंटल, ${csf.mandis} मंडियां।`), primary: `${shi} में ${hiName} का भाव`, secondary: [], crumbs: [{ name: 'मंडी भाव', url: '/hi/mandi-bhav/' }, { name: hiName, url: `/hi/mandi-bhav/crop/${c.slug}/` }, { name: shi, url: `/hi/mandi-bhav/crop/${c.slug}/${st}/` }] } : null;
       candidates.push({ url, kind: 'crop-state', lang: 'en', mandis: csf.mandis, daysSeen: 0, files: hi ? 2 : 1 });
-      out.push(...pair({ ...base, type: 'mandi-crop-state', indexable: true, group: 'mandi-crop-state', props: { crop: c.slug, state: st }, en, hi }));
+      out.push(...pair({ ...base, type: 'mandi-crop-state', indexable: csf.mandis >= CROP_STATE_MIN_MANDIS, group: 'mandi-crop-state', props: { crop: c.slug, state: st }, en, hi }));
     }
   }
 
@@ -134,7 +135,14 @@ export function buildEntries(m: Model, snaps: Snapshot[]): PageEntry[] {
   const res = applyBudget(candidates, fixed + 1 /* sitemap file */, snaps.length);
   budgetReport.value = { ...res, fixed, candidates: candidates.length };
   const keep = new Set(res.kept);
-  return out.filter((e) => !cutable.has(enOf(e)) || keep.has(enOf(e)));
+  const kept = out.filter((e) => !cutable.has(enOf(e)) || keep.has(enOf(e)));
+  if (MARKET_PAGES_INDEXED > 0) {
+    const days = new Map(candidates.filter((c) => c.kind === 'market').map((c) => [c.url, c.daysSeen]));
+    const best = [...days.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, MARKET_PAGES_INDEXED).map((x) => x[0]);
+    const top = new Set(best);
+    for (const e of kept) if (e.type === 'mandi-market' && top.has(e.url)) e.indexable = true;
+  }
+  return kept;
 }
 
 // Name helpers (state names from states.json; the model has names too)
