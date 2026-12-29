@@ -1,20 +1,20 @@
 {
- "updated_at": "2026-12-29T16:27:31.524+00:00",
- "date": "2026-12-29",
+ "updated_at": "2026-12-29T18:55:51.730+00:00",
+ "date": "2026-12-30",
  "source": "gold-api.com (spot) and Frankfurter / ECB (USDINR)",
- "xau_usd": 3561.790039,
- "xag_usd": 41.502499,
+ "xau_usd": 3546.469971,
+ "xag_usd": 41.182999,
  "usd_inr": 93.58,
  "usd_inr_date": "2026-12-29",
  "duty_gold_pct": 15,
  "duty_silver_pct": 15,
  "gst_pct": 3,
  "duty_source_url": "https://www.businesstoday.in/latest/economy/story/will-the-hike-in-customs-duty-on-gold-silver-reduce-indias-import-bill-531333-2026-05-13",
- "gold24_per_g": 12323.67,
- "silver_per_g": 143.6,
+ "gold24_per_g": 12270.66,
+ "silver_per_g": 142.49,
  "previous": {
-  "date": "2026-12-28",
-  "gold24_per_g": 12406.37,
-  "silver_per_g": 144.07
+  "date": "2026-12-29",
+  "gold24_per_g": 12323.67,
+  "silver_per_g": 143.6
  }
 }
