@@ -9,6 +9,11 @@ on:
     - cron: '17 2 * * *'   # 07:47 IST
     - cron: '43 3 * * *'   # 09:13 IST
     - cron: '11 6 * * *'   # 11:41 IST
+  # Primary trigger: runs right after a successful data refresh (event-driven, so no scheduler delay).
+  # The data refresh itself is started at ~04:00 IST by the cron-worker/ Cloudflare Worker.
+  workflow_run:
+    workflows: [daily-data]
+    types: [completed]
   workflow_dispatch:
     inputs:
       send:
@@ -19,18 +24,19 @@ concurrency: { group: telegram-daily, cancel-in-progress: false }
 permissions: { contents: read, actions: read }
 jobs:
   post:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Already posted today
         id: guard
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           today=$(TZ=Asia/Kolkata date +%F)
-          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/telegram-daily.yml/runs?event=schedule&status=success&per_page=30" \
-            --jq "[.workflow_runs[] | select(.id != ${GITHUB_RUN_ID}) | select(.run_started_at | fromdateiso8601 + 19800 | strftime(\"%F\") == \"$today\")] | length")
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/telegram-daily.yml/runs?status=success&per_page=30" \
+            --jq "[.workflow_runs[] | select(.event != \"workflow_dispatch\") | select(.id != ${GITHUB_RUN_ID}) | select(.run_started_at | fromdateiso8601 + 19800 | strftime(\"%F\") == \"$today\")] | length")
           echo "earlier successful scheduled runs today: $n"
           [ "$n" -gt 0 ] && echo "skip=true" >> "$GITHUB_OUTPUT" || echo "skip=false" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -44,7 +50,7 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHANNEL: '@bhavnama'
-          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+          SEND: ${{ github.event_name != 'workflow_dispatch' || inputs.send }}
         run: |
           if [ "$SEND" = "true" ]; then npx -y tsx@4 scripts/telegram-daily.ts --send; else npx -y tsx@4 scripts/telegram-daily.ts; fi
       - name: Alert on failure

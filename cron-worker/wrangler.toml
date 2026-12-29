@@ -1,0 +1,13 @@
+name = "bhavnama-cron"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 22:30 UTC = 04:00 IST. GitHub's own scheduler runs hours late on free repos; Cloudflare cron fires on time.
+[triggers]
+crons = ["30 22 * * *"]
+
+[vars]
+REPO = "durgesh3s/bhavnama"
+WORKFLOW = "daily-data.yml"
+REF = "main"
+# Secret (not stored here): GITHUB_TOKEN = fine-grained PAT, only this repo, permission "Actions: Read and write".
