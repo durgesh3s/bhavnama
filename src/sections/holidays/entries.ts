@@ -76,16 +76,19 @@ export function getEntries(): PageEntry[] {
       });
     }
 
-    // Today
+    // Today: answer-first title/description (GSC 29 Dec 2026: 11k impressions at position ~9 but 0.1% CTR, so the snippet must carry the answer)
+    const nat = todayStatus(null);
+    const natHi = nat.code === 'open' ? 'खुला है' : nat.code === 'check-branch' ? 'शाखा से पूछें' : 'बंद है';
+    const natEn = nat.code === 'open' ? 'OPEN' : nat.code === 'check-branch' ? 'check your branch' : 'CLOSED';
     out.push({
       url: lp(lang, '/is-bank-open-today/'), lang, type: 'holidays-today', section: 'holidays', group: 'holidays-today',
       primary: hi ? 'आज बैंक खुला है या नहीं' : 'is bank open today',
       secondary: hi ? ['आज बैंक बंद है', 'बैंक खुला है'] : ['bank closed today', 'is bank closed today'],
       intent: hi ? 'आज बैंक खुला है या नहीं, राज्यवार' : 'is bank open today, state-wise answer',
       alternate: alt('/is-bank-open-today/'),
-      title: hi ? `आज बैंक खुला है या नहीं? राज्यवार जवाब, ${dateHi}` : `Is Bank Open Today? State-wise Answer, ${dateEn}`,
+      title: hi ? `आज बैंक खुला है या नहीं? ${natHi}, ${dateHi}` : `Is Bank Open Today? ${natEn}, ${dateEn}`,
       h1: hi ? 'आज बैंक खुला है या नहीं' : 'Is bank open today?',
-      description: hi ? `आज (${dateHi}) बैंक खुला है या नहीं, हर राज्य के लिए। रविवार और दूसरा/चौथा शनिवार बंद रहते हैं।` : `Is the bank open today (${dateEn})? State-wise answer. Sundays and 2nd and 4th Saturdays are closed. Rechecked on page load.`,
+      description: hi ? `आज ${dateHi}: बैंक ${natHi}। UP, बिहार समेत हर राज्य, कल और अगले 7 दिन की स्थिति। Aaj bank khula hai ya band? रविवार, 2/4 शनिवार बंद।` : `${dateEn}: banks are ${natEn} (national rules). Pick your state, see tomorrow and the next 7 days. Sundays, 2nd/4th Saturdays closed.`,
       indexable: true, lastmod, sitemap: 'holidays', crumbs: [home(lang), { name: hi ? 'आज बैंक खुला है?' : 'Is bank open today?', url: lp(lang, '/is-bank-open-today/') }],
       props: {},
     });

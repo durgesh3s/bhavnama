@@ -12,6 +12,7 @@ import { model, l, todayStatus, statusWord } from '../model';
 import { todayProse, todayFaqs } from '../prose';
 import { allStates } from '../data';
 import { lp } from '../../../lib/i18n';
+import { addDays, fmtDate, fmtWeekday } from '../../../lib/format';
 import { absUrl } from '../../../config';
 import type { PageEntry } from '../../../seo/types';
 interface Props { entry: PageEntry }
@@ -20,6 +21,7 @@ const lang = entry.lang;
 const m = model();
 const faqs = todayFaqs(lang);
 const paras = todayProse(lang);
+const week = Array.from({ length: 8 }, (_, i) => { const d = addDays(m.today, i); const st = todayStatus(null, d); return { d, st, label: i === 0 ? l(lang, 'Today', 'आज') : i === 1 ? l(lang, 'Tomorrow', 'कल') : fmtWeekday(d, lang) }; });
 const rows = allStates().map((s) => ({ ...s, st: todayStatus(s.slug) }));
 ---
 <Base entry={entry} faqs={faqs}>
@@ -36,6 +38,16 @@ const rows = allStates().map((s) => ({ ...s, st: todayStatus(s.slug) }));
     <option value="">{l(lang, 'All India (national rules)', 'पूरा भारत (राष्ट्रीय नियम)')}</option>
     {allStates().map((s) => <option value={s.slug}>{lang === 'hi' ? s.name_hi : s.name}</option>)}
   </select></p>
+  <h2>{l(lang, 'Tomorrow and the next 7 days', 'कल और अगले 7 दिन')}</h2>
+  <div class="tbl-wrap">
+  <table>
+    <caption>{l(lang, 'Bank status for the coming days (all India, national rules)', 'आने वाले दिनों में बैंक की स्थिति (पूरे भारत, राष्ट्रीय नियम)')}</caption>
+    <thead><tr><th scope="col">{l(lang, 'Day', 'दिन')}</th><th scope="col">{l(lang, 'Date', 'तारीख')}</th><th scope="col">{l(lang, 'Status', 'स्थिति')}</th></tr></thead>
+    <tbody>
+      {week.map((w) => <tr><td>{w.label}</td><td>{fmtDate(w.d, lang)}</td><td>{statusWord(w.st, lang)}</td></tr>)}
+    </tbody>
+  </table>
+  </div>
   <AdSlot slot={1} />
   <h2>{l(lang, 'Today for every state and union territory', 'आज सभी राज्यों और केंद्र शासित प्रदेशों के लिए')}</h2>
   <div class="tbl-wrap">
