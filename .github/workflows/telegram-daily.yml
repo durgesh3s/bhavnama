@@ -35,6 +35,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           today=$(TZ=Asia/Kolkata date +%F)
+          # Never post before 04:00 IST: GitHub's own (late-running) data cron can fire at midnight,
+          # which would use up the daily post with stale data. The 04:00 Worker run is the real trigger.
+          hour=$(TZ=Asia/Kolkata date +%H)
+          if [ "$((10#$hour))" -lt 4 ]; then
+            echo "before 04:00 IST, skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/telegram-daily.yml/runs?status=success&per_page=30" \
             --jq "[.workflow_runs[] | select(.event != \"workflow_dispatch\") | select(.id != ${GITHUB_RUN_ID}) | select(.run_started_at | fromdateiso8601 + 19800 | strftime(\"%F\") == \"$today\")] | length")
           echo "earlier successful scheduled runs today: $n"
