@@ -53,9 +53,9 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.guard.outputs.skip != 'true'
         with: { node-version: 22, cache: npm }
-      - name: Install dependencies (sharp draws the daily card and video; ffmpeg is preinstalled on the runner)
+      - name: Install dependencies (sharp draws the daily card; ffmpeg makes the video)
         if: steps.guard.outputs.skip != 'true'
-        run: npm ci
+        run: npm ci && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Build and post
         if: steps.guard.outputs.skip != 'true'
         env:
