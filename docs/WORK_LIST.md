@@ -1,0 +1,70 @@
+# Bhavnama work list (traffic + features)
+
+Created 30 Dec 2026. Goal: give users a reason to visit and return, and get pages indexed.
+
+Why this list exists: the answer to most queries already shows in Google's snippet and in the Telegram post, so people have no reason to click. Every item below either gets pages indexed, or gives users something a snippet cannot.
+
+Rules for all items:
+- Every new page needs real, unique content (no thin templated pages; 70% of sampled pages are still not indexed).
+- Verify every figure or date from an official source before publishing (schemes, holidays, jobs).
+- Free hosting only. Client-side where possible. Follow the new-site hardening checklist.
+- Run `seo-lint`, tests and a build before each deploy.
+
+## Status key
+`[ ]` todo, `[~]` in progress, `[x]` done, `[owner]` needs the site owner's login or decision
+
+## A. Already live / done (30 Dec)
+- [x] GSC API access (service account), weekly report `docs/RANK_TARGETS.md`
+- [x] Sitemap cut to indexable pages only (4,645 -> 1,123 indexable); market-level mandi pages noindex
+- [x] Today page: answer-first title, 7-day table, Hinglish FAQ; 3 new bank pages (tomorrow / why closed / 26 January)
+- [x] Cloudflare cron 04:00 IST starts `daily-data`; Telegram post chained after it
+- [x] Telegram never posts before 04:00 IST (commit 2c7ff54)
+- [x] Daily "Request indexing" job (`uk.sites.index-day`) running, Brave setting on
+
+## B. Phase 1: reasons to return (do first)
+- [ ] **B1. "My gold" tracker.** User enters grams (22K/24K), saved in the browser (localStorage, no login). Shows today's value and the change since yesterday. Needs 30-day price history already in the data contract.
+- [ ] **B2. Telegram post becomes a summary.** Keep headline gold/silver/fuel numbers, add link to the city page with full list, chart and last 30 days. Today the post contains everything, so there is no click reason.
+- [ ] **B3. Remember my city.** Choose a city once, store it, and open that city's gold/fuel page by default on later visits.
+- [ ] **B4. Price alerts to Telegram.** "Tell me when gold crosses X". Set on the site, delivered by the bot. Needs a free store for alert rules (Cloudflare KV or D1) and a check step in `daily-data`.
+- [ ] **B5. Shareable daily card.** One image of today's rates with bhavnama.in on it, sized for WhatsApp. Generated in the daily build.
+- [ ] **B6. Daily 30-second Short/Reel** of the card using the PeakCut automation. `[owner]` for channel logins.
+
+## C. Phase 2: new sections (each needs unique content)
+- [ ] **C1. File tools (client-side, no upload to a server).** Image compress / resize / convert, PDF merge / split / compress, CSV to Excel and back, DOC to PDF if feasible in the browser. Reuse the VisaPhotoHub image know-how. Roman-Hindi and Hindi titles.
+- [ ] **C2. Weather.** City page with 7-day forecast and rain alert, from the free Open-Meteo API. Shares the "remember my city" setting from B3.
+- [ ] **C3. Schemes + eligibility checker.** Start with 10 well-known schemes. Every amount, date and rule verified against the official site and linked. No copy-paste from other blogs.
+- [ ] **C4. Tourist places by week.** "Where to go this week" per region: weather + season + festivals. Written by hand, not generated in bulk.
+- [ ] **C5. Calculators around existing data.** Gold making charge + GST, gold loan EMI, petrol vs CNG vs EV monthly cost, "highest price near me" for mandi.
+- [ ] **C6. IPO allotment-date reminders** (dates only, no GMP).
+
+## D. Later / decision needed
+- [owner] **D1. Sarkari jobs and job alerts.** Earlier decision (24 Dec) was "no sarkari naukri". Very crowded, and a wrong date hurts users. If revived: official notification link on every item, no scraping of competitors, start with 1 category.
+- [x-decided] **D2. News.** Not doing it (rights and scraping risk). Use short "why did the price move" explainers instead.
+
+## E. SEO and indexing (ongoing)
+- [ ] **E1.** Watch the Monday report: sampled indexed % (baseline 9 of 60 = 15%, target 70% by 31 Jan) and CTR (target 2%).
+- [ ] **E2.** Raise `MARKET_PAGES_INDEXED` in `src/sections/mandi/indexing.ts` by 100 only when the sampled index rate is above 70%.
+- [ ] **E3.** After ~7 days, re-request indexing for pages still "Crawled - not indexed" (the job does not re-send them). Example: `/hi/is-bank-open-today/`.
+- [ ] **E4.** Before Republic Day, Holi, Eid and Diwali, have the holiday pages ready 2 weeks earlier.
+- [ ] **E5.** State bank-holiday pages stay noindex until the RBI state-wise matrix is out; then index them with real per-state dates.
+- [ ] **E6.** Top 20 queries: rewrite titles, check CTR after 2 weeks in GSC.
+- [ ] **E7.** City-level gold and fuel pages (competitors cover only 6-14 metros; we have 55 cities). Only with real per-city data.
+- [ ] **E8.** `docs/COMPETITORS.md`: competitor sheet per cluster (Business Today, OneIndia, Angel One, India.com, HDFC Sky, IPO Watch, NiftyTrader, IPOMarket). Confirm real SERP positions from GSC top queries first.
+- [ ] **E9.** 9 Jan 2027: cannibalization check with `scripts/gsc-cannibalization.ts`.
+
+## F. Distribution (needs the owner's logins)
+- [owner] **F1.** Grow the Telegram channel; create a WhatsApp Channel.
+- [owner] **F2.** Backlinks: GitHub repo README, embeds, finance forums, Reddit.
+- [owner] **F3.** Optional: rotate the GitHub token pasted in chat on 29 Dec (the one used by the Cloudflare Worker secret `GITHUB_TOKEN`).
+
+## G. Checks to confirm
+- [ ] **G1.** Tomorrow (31 Dec) around 04:05 IST: the Telegram post arrives once, after the 04:00 Worker run. Last check (30 Dec) showed the post going out at 00:31 from the GitHub midnight cron; the 04:00-IST guard fix is meant to stop that.
+- [ ] **G2.** Fuel prices change at 06:00 IST, so a 04:00 post still shows the previous day's fuel rate. Decide whether that is acceptable or whether fuel should be dropped from the 04:00 post.
+
+## Suggested order
+1. B1 + B2 (tracker, Telegram summary with link)
+2. B3, then C2 (weather uses the saved city)
+3. C1 first batch (image compress, PDF merge)
+4. B4, B5
+5. C3, C4
+6. D1 only after the rest are indexed

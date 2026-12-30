@@ -23,3 +23,7 @@ export const OPERATOR = {
   telegram: get('TELEGRAM_CHANNEL_URL', ''),
 };
 export const absUrl = (path: string) => SITE_URL + path;
+
+/** Price-alert backend (Cloudflare Worker in cron-worker/) and the Telegram bot users open to confirm an alert. */
+export const ALERTS_API = get('ALERTS_API', 'https://bhavnama-cron.jobpilot-api.workers.dev');
+export const ALERT_BOT = get('ALERT_BOT', 'bhavnama_bot');

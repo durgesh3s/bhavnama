@@ -2,7 +2,8 @@ name = "bhavnama-cron"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# 22:30 UTC = 04:00 IST. GitHub's own scheduler runs hours late on free repos; Cloudflare cron fires on time.
+# 22:30 UTC = 04:00 IST: start the daily-data workflow. GitHub's own scheduler runs hours late on free repos; Cloudflare cron fires on time.
+# Price alerts are checked by POST /api/check, called from the daily-data workflow after each deploy (free plan: 5 cron triggers per account).
 [triggers]
 crons = ["30 22 * * *"]
 
@@ -10,4 +11,12 @@ crons = ["30 22 * * *"]
 REPO = "durgesh3s/bhavnama"
 WORKFLOW = "daily-data.yml"
 REF = "main"
-# Secret (not stored here): GITHUB_TOKEN = fine-grained PAT, only this repo, permission "Actions: Read and write".
+
+# KV id is filled in after `wrangler kv namespace create ALERTS` (see docs/ALERTS.md).
+[[kv_namespaces]]
+binding = "ALERTS"
+id = "0cdc3467535a43b59d5ed4a71d97ddb4"
+
+# Secrets (not stored here): GITHUB_TOKEN (fine-grained PAT, only this repo, "Actions: Read and write"),
+# BOT_TOKEN (bhavnama_bot), TG_SECRET (random string, also given to Telegram's setWebhook as secret_token),
+# CHECK_SECRET (random string, same value as the GitHub Actions secret ALERT_CHECK_SECRET).

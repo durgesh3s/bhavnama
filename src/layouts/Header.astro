@@ -18,7 +18,7 @@ const L = (en: string, h: string) => (hi ? h : en);
 type Item = [string, string];
 const groups: { key: string; label: string; sec: string; href: string; items: Item[] }[] = [
   { key: 'fuel', label: t(lang, 'fuel'), sec: 'fuel', href: '/petrol-price/', items: [['/petrol-price/', t(lang, 'petrol')], ['/diesel-price/', t(lang, 'diesel')], ['/cng-price/', t(lang, 'cng')], ['/lpg-price/', t(lang, 'lpg')]] },
-  { key: 'gold', label: L('Gold & Silver', 'सोना-चांदी'), sec: 'gold', href: '/gold-rate/', items: [['/gold-rate/', t(lang, 'gold')], ['/silver-rate/', t(lang, 'silver')], ['/gold-price-calculator/', L('Gold calculator', 'सोने का कैलकुलेटर')]] },
+  { key: 'gold', label: L('Gold & Silver', 'सोना-चांदी'), sec: 'gold', href: '/gold-rate/', items: [['/gold-rate/', t(lang, 'gold')], ['/silver-rate/', t(lang, 'silver')], ['/gold-price-calculator/', L('Gold calculator', 'सोने का कैलकुलेटर')], ['/my-gold/', L('My gold + alerts', 'मेरा सोना + अलर्ट')]] },
   { key: 'ipo', label: t(lang, 'ipo'), sec: 'ipo', href: '/ipo/', items: [['/ipo/', L('IPO calendar', 'आईपीओ कैलेंडर')], ['/ipo/allotment-status/', L('Allotment status', 'अलॉटमेंट स्टेटस')]] },
   { key: 'mandi', label: t(lang, 'mandi'), sec: 'mandi', href: '/mandi-bhav/', items: [['/mandi-bhav/', L('Mandi bhav', 'मंडी भाव')], ['/msp/', 'MSP']] },
   { key: 'holidays', label: t(lang, 'holidays'), sec: 'holidays', href: '/bank-holidays/', items: [['/bank-holidays/', L('Bank holidays', 'बैंक छुट्टियां')], ['/stock-market-holidays/', L('Stock market holidays', 'शेयर बाज़ार छुट्टियां')], ['/is-bank-open-today/', L('Is bank open today?', 'आज बैंक खुला है?')]] },

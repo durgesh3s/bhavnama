@@ -6,6 +6,7 @@ import SitemapPage from './SitemapPage.astro';
 import Widgets from './Widgets.astro';
 import EmbedGold from './EmbedGold.astro';
 import EmbedPetrol from './EmbedPetrol.astro';
+import MyGold from './MyGold.astro';
 
 /** Views for every site-level page type. Trust pages share one template; data sources has its own. */
 export const views: Record<string, any> = {
@@ -21,6 +22,7 @@ export const views: Record<string, any> = {
   'util-calculators': Calculators,
   'util-sitemap': SitemapPage,
   'util-widgets': Widgets,
+  'util-my-gold': MyGold,
   'embed-gold': EmbedGold,
   'embed-petrol': EmbedPetrol,
 };

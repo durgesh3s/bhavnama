@@ -81,6 +81,15 @@ jobs:
             [ $ok = 1 ] || fail=1
           done
           exit $fail
+      - name: Check price alerts (Telegram)
+        if: success()
+        continue-on-error: true
+        env:
+          ALERT_CHECK_SECRET: ${{ secrets.ALERT_CHECK_SECRET }}
+        run: |
+          [ -n "$ALERT_CHECK_SECRET" ] || { echo "no ALERT_CHECK_SECRET, skipping"; exit 0; }
+          # Runs after the deploy and smoke test, so the Worker reads the new prices from https://bhavnama.in/rates.json.
+          curl -s --max-time 60 -X POST -H "X-Check-Secret: $ALERT_CHECK_SECRET" https://bhavnama-cron.jobpilot-api.workers.dev/api/check; echo
       - name: Roll back to previous commit
         if: failure() && steps.smoke.outcome == 'failure'
         env:

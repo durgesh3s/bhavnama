@@ -6,7 +6,7 @@
   "scripts": {
     "data": "tsx scripts/data/run.ts",
     "dev": "astro dev",
-    "build": "TZ=Asia/Kolkata astro build && TZ=Asia/Kolkata tsx scripts/seo-lint.ts",
+    "build": "TZ=Asia/Kolkata astro build && TZ=Asia/Kolkata tsx scripts/card.ts dist/card && TZ=Asia/Kolkata tsx scripts/seo-lint.ts",
     "build:prod": "SITE_MODE=production npm run build",
     "lint:seo": "tsx scripts/seo-lint.ts",
     "index": "tsx scripts/page-index.ts",

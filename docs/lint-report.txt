@@ -1,3 +1,2 @@
-SEO lint: 3871 entries (3864 indexable), 3871 built pages, 4000 files, 0 errors, 1 warnings
+SEO lint: 5136 entries (1149 indexable), 5136 built pages, 5275 files, 0 errors, 0 warnings
 
-WARN  constant gst_making_pct has no value

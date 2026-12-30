@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import type { PageEntry, Lang } from '../../seo/types';
+import { gold, goldHistory } from '../../lib/data';
+import { absUrl, ALERTS_API, ALERT_BOT } from '../../config';
+import { fmtDate } from '../../lib/format';
+import { safe } from './safe';
+const { entry } = Astro.props as { entry: PageEntry };
+const lang: Lang = entry.lang;
+const hi = lang === 'hi';
+const L = (en: string, h: string) => (hi ? h : en);
+const g = safe('gold', () => gold());
+const hist = (safe('goldh', () => goldHistory()) ?? []).slice(-60).map((h: any) => [h.date, h.gold24_per_g, h.silver_per_g, h.approx ? 1 : 0]);
+const data = g ? { date: g.date, gold24: g.gold24_per_g, silver: g.silver_per_g, prev: g.previous ? { date: g.previous.date, gold24: g.previous.gold24_per_g, silver: g.previous.silver_per_g } : null, hist } : null;
+const cardUrl = absUrl('/card/today.png');
+const waText = hi ? `आज का सोना-चांदी भाव, bhavnama.in पर: ${absUrl('/hi/gold-rate/')}` : `Today's gold and silver rate on bhavnama.in: ${absUrl('/gold-rate/')}`;
+---
+<Base entry={entry}>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{entry.description}</p></div>
+
+  {!data && <p>{L('Rates are not available right now. Please try again later.', 'भाव अभी उपलब्ध नहीं हैं। कृपया बाद में कोशिश करें।')}</p>}
+  {data && (
+    <div id="mg" data-lang={lang} data-api={ALERTS_API} data-bot={ALERT_BOT}>
+      <script type="application/json" id="mg-data" set:html={JSON.stringify(data)}></script>
+
+      <section class="mg-sum" aria-labelledby="mg-sum-h">
+        <h2 id="mg-sum-h">{L('Your holdings today', 'आज आपके सोने-चांदी की कीमत')}</h2>
+        <p class="mg-empty" id="mg-empty">{L('Add what you own below. Everything stays in this browser.', 'नीचे अपना सोना-चांदी जोड़ें। सब कुछ सिर्फ इसी ब्राउज़र में रहता है।')}</p>
+        <div id="mg-total" hidden>
+          <p class="mg-big num" id="mg-val"></p>
+          <p class="mg-chg" id="mg-chg"></p>
+          <div id="mg-chart" class="mg-chart" aria-label={L('Value of your current holdings over the last 60 days', 'आपके मौजूदा सोने-चांदी की पिछले 60 दिन की कीमत')}></div>
+          <p class="small muted" id="mg-chart-note"></p>
+        </div>
+        <ul class="mg-list" id="mg-list"></ul>
+      </section>
+
+      <section aria-labelledby="mg-add-h">
+        <h2 id="mg-add-h">{L('Add gold or silver', 'सोना या चांदी जोड़ें')}</h2>
+        <form id="mg-form" class="mg-form" autocomplete="off">
+          <label>{L('What', 'क्या')}
+            <select id="mg-metal"><option value="gold">{L('Gold', 'सोना')}</option><option value="silver">{L('Silver', 'चांदी')}</option></select></label>
+          <label id="mg-karat-l">{L('Purity', 'कैरेट')}
+            <select id="mg-karat"><option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option><option value="14">14K</option></select></label>
+          <label>{L('Weight', 'वज़न')}
+            <input id="mg-w" type="number" inputmode="decimal" min="0.01" step="any" required placeholder="10" /></label>
+          <label>{L('Unit', 'इकाई')}
+            <select id="mg-unit"><option value="g">{L('grams', 'ग्राम')}</option><option value="tola">{L('tola', 'तोला')}</option><option value="kg">{L('kg', 'किलो')}</option></select></label>
+          <label>{L('Name (optional)', 'नाम (वैकल्पिक)')}
+            <input id="mg-name" type="text" maxlength="30" placeholder={L('e.g. Wedding set', 'जैसे शादी का सेट')} /></label>
+          <button class="btn" type="submit">{L('Add', 'जोड़ें')}</button>
+        </form>
+        <p class="small muted">{L('Value = weight × purity × today\'s indicative rate. It is before GST and making charges, so a jeweller\'s buy-back price will be lower.', 'कीमत = वज़न × शुद्धता × आज का संकेतात्मक भाव। यह GST और मेकिंग चार्ज से पहले की है, इसलिए ज्वेलर का खरीद भाव कम होगा।')}</p>
+        <p class="small"><button type="button" class="linkish" id="mg-clear">{L('Delete all my saved data', 'मेरा सारा सेव किया डेटा मिटाएं')}</button></p>
+      </section>
+
+      <section aria-labelledby="mg-al-h">
+        <h2 id="mg-al-h">{L('Price alert on Telegram', 'Telegram पर भाव का अलर्ट')}</h2>
+        <p>{L('Get a Telegram message when the rate crosses the level you choose. Rates are checked after every data update, a few times a day.', 'भाव आपकी चुनी सीमा पार करते ही Telegram पर मैसेज पाएं। हर डेटा अपडेट के बाद, दिन में कई बार जांच होती है।')}</p>
+        <form id="al-form" class="mg-form" autocomplete="off">
+          <label>{L('What', 'क्या')}
+            <select id="al-metal"><option value="gold24">{L('Gold 24K (per 10 g)', 'सोना 24K (10 ग्राम)')}</option><option value="gold22">{L('Gold 22K (per 10 g)', 'सोना 22K (10 ग्राम)')}</option><option value="silver">{L('Silver (per kg)', 'चांदी (किलो)')}</option></select></label>
+          <label>{L('When it goes', 'जब भाव')}
+            <select id="al-dir"><option value="above">{L('above', 'इससे ऊपर जाए')}</option><option value="below">{L('below', 'इससे नीचे आए')}</option></select></label>
+          <label>{L('Price (₹)', 'कीमत (₹)')}
+            <input id="al-price" type="number" inputmode="numeric" min="1" step="any" required /></label>
+          <button class="btn" type="submit" id="al-go">{L('Set alert on Telegram', 'Telegram पर अलर्ट लगाएं')}</button>
+        </form>
+        <p class="small muted" id="al-now"></p>
+        <p id="al-msg" class="small" role="status" aria-live="polite"></p>
+        <p class="small muted">{L('You will be taken to Telegram, where you press Start once to confirm. Send /list to see your alerts and /stop to remove them. Each alert is sent once, then removed. Up to 5 alerts per person.', 'आपको Telegram खुलेगा, जहां एक बार Start दबाकर पक्का करना है। /list से अलर्ट देखें और /stop से हटाएं। हर अलर्ट एक बार आता है, फिर हट जाता है। एक व्यक्ति के 5 अलर्ट तक।')}</p>
+      </section>
+
+      <section aria-labelledby="mg-card-h">
+        <h2 id="mg-card-h">{L('Today\'s rate card', 'आज का भाव कार्ड')}</h2>
+        <p>{L('One picture of today\'s rates, ready to forward on WhatsApp.', 'आज के भाव की एक तस्वीर, WhatsApp पर भेजने के लिए तैयार।')}</p>
+        <img src="/card/today.png" alt={L('Today\'s gold, silver, petrol and diesel rates', 'आज के सोने, चांदी, पेट्रोल और डीज़ल के भाव')} width="540" height="675" loading="lazy" class="mg-card" />
+        <p class="bar">
+          <a class="btn sm" href={`https://wa.me/?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener nofollow">{L('Share on WhatsApp', 'WhatsApp पर भेजें')}</a>
+          <a class="btn sec sm" href="/card/today.png" download={`bhavnama-${data.date}.png`}>{L('Download picture', 'तस्वीर डाउनलोड करें')}</a>
+          <a class="btn sec sm" href="/card/today.mp4" download={`bhavnama-${data.date}.mp4`}>{L('Download 15-second video', '15 सेकंड का वीडियो डाउनलोड करें')}</a>
+        </p>
+      </section>
+    </div>
+  )}
+
+  <section class="prose">
+    <h2>{L('How this page works', 'यह पेज कैसे काम करता है')}</h2>
+    <p>{L('Your holdings are saved only in this browser (local storage). We never receive them, and there is no sign-in. Clearing your browser data, or using another phone, starts from an empty list.', 'आपका सोना-चांदी सिर्फ इसी ब्राउज़र (लोकल स्टोरेज) में सेव होता है। हमें यह कभी नहीं मिलता, और साइन-इन भी नहीं है। ब्राउज़र का डेटा मिटाने या दूसरे फोन पर यह लिस्ट खाली मिलेगी।')}</p>
+    <p>{L('Rates are our indicative rates: the international spot price converted to rupees, plus import duty. See the data sources page for the exact method. Before 24 Dec 2026 the history is an approximation built from futures prices.', 'भाव हमारे संकेतात्मक भाव हैं: अंतरराष्ट्रीय स्पॉट भाव, रुपये में बदलकर, आयात शुल्क के साथ। सही तरीका डेटा स्रोत पेज पर है। 24 दिसंबर 2026 से पहले का इतिहास फ्यूचर्स भाव से बना अनुमान है।')}</p>
+    <p>{L('For an alert, only the price limit and your Telegram chat are stored on our Cloudflare account, until the alert fires or you send /stop. Nothing else is collected.', 'अलर्ट के लिए सिर्फ कीमत की सीमा और आपकी Telegram चैट हमारे Cloudflare खाते में रखी जाती है, अलर्ट आने या /stop भेजने तक। और कुछ जमा नहीं होता।')}</p>
+  </section>
+  <Disclaimer lang={lang} />
+</Base>
+<script>
+  import '../../scripts/mygold.ts';
+</script>

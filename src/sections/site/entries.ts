@@ -98,6 +98,20 @@ export function getEntries(): PageEntry[] {
     });
   }
 
+  // My gold tracker + Telegram price alerts: a return-visit tool, kept out of the index (no thin tool page in search).
+  for (const lang of ['en', 'hi'] as const) {
+    const pre = lang === 'hi' ? '/hi' : '';
+    util.push({
+      url: `${pre}/my-gold/`, lang, type: 'util-my-gold', section: 'util', intent: 'tool', alternate: lang === 'en' ? '/hi/my-gold/' : '/my-gold/',
+      primary: lang === 'en' ? 'my gold value tracker' : 'मेरा सोना ट्रैकर', secondary: [],
+      title: lang === 'en' ? 'My Gold: Value Tracker and Price Alerts' : 'मेरा सोना: कीमत ट्रैकर और भाव अलर्ट',
+      h1: lang === 'en' ? 'My gold: what your gold and silver are worth today' : 'मेरा सोना: आज आपके सोने-चांदी की कीमत',
+      description: lang === 'en' ? 'Save your gold and silver weight in your browser, see its value today and the change since yesterday, and set a free Telegram alert for a price level.' : 'अपने सोने-चांदी का वज़न ब्राउज़र में सेव करें, आज की कीमत और कल से बदलाव देखें, और भाव के लिए मुफ़्त Telegram अलर्ट लगाएं।',
+      indexable: false, lastmod, sitemap: 'util', crumbs: [lang === 'en' ? { name: 'Home', url: '/' } : { name: 'होम', url: '/hi/' }, { name: lang === 'en' ? 'My gold' : 'मेरा सोना', url: `${pre}/my-gold/` }],
+      props: {},
+    });
+  }
+
   // Embeds: noindex, English only, own minimal document. Built only when the matching data exists.
   const embeds: PageEntry[] = [
     { url: '/embed/gold-rate/', lang: 'en', type: 'embed-gold', section: 'util', primary: 'gold rate embed', secondary: [], intent: 'embed', title: 'Gold rate widget | Indicative', h1: 'Gold rate widget', description: 'Indicative gold rate widget.', indexable: false, lastmod, sitemap: 'embed', crumbs: [{ name: 'Widgets', url: '/widgets/' }], props: {} },

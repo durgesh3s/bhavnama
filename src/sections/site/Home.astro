@@ -148,6 +148,7 @@ const dateLong = fmtDate(today, lang, false);
       <p class="lede">{T.lede}</p>
       <button class="hero-search" type="button" data-search-toggle-alt><span>{hi ? "जैसे 'लखनऊ पेट्रोल', '22K सोना', 'गेहूं मंडी'" : "Try 'Lucknow petrol', '22K gold' or 'wheat mandi'"}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <p class="cta">{cta.map(([label, href], i) => <a class={i === 0 ? 'primary' : ''} href={link(href)}>{label}</a>)}</p>
+      <p class="mg-cta"><a href={link('/my-gold/')}>{hi ? '🪙 अपने सोने की कीमत देखें · भाव का मुफ़्त Telegram अलर्ट →' : '🪙 See what your gold is worth · free Telegram price alert →'}</a></p>
     </div>
     <div class="desk" aria-labelledby="desk-h">
       <div class="desk-top"><h2 id="desk-h">{hi ? 'आज की डेस्क' : 'Morning desk'} · {fmtDate(today, lang)}</h2>{bank && <span class={`pill ${bank.open ? 'ok' : 'closed'}`}>{bank.open ? (hi ? 'बैंक खुले' : 'Banks open') : (hi ? 'बैंक बंद' : 'Banks closed')}</span>}</div>

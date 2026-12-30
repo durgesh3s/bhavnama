@@ -63,6 +63,7 @@ const sparkLabel = metal === 'gold' ? L('24K indicative rate per gram, last 30 d
     ]}
     lang={lang}
   />
+  {!p.missing && <p class="mg-cta"><a class="btn sec sm" href={hi ? '/hi/my-gold/' : '/my-gold/'}>{L('Track my gold and set a price alert', 'मेरा सोना ट्रैक करें और भाव का अलर्ट लगाएं')}</a></p>}
   <AdSlot slot={1} />
   {p.missing && <p>{L('The indicative rate is not available right now. This page will show it again once the data is updated.', 'संकेतात्मक भाव अभी उपलब्ध नहीं है। डेटा अपडेट होते ही यह यहां दिखेगा।')}</p>}
   {!p.missing && (

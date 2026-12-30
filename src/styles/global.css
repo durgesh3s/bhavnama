@@ -404,3 +404,17 @@ th a,td a,.hbar a,.photo figcaption a,.body li>a,.totop,a.more,footer li>a,.desk
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 }
+
+/* My gold tracker */
+.mg-big{font-size:clamp(2rem,6vw,3rem);font-weight:800;margin:.2em 0 0;line-height:1.1}
+.mg-chg{margin:.2em 0 .8em;font-weight:700}.mg-chg.up{color:var(--ok,#0a7a4b)}.mg-chg.down{color:var(--bad,#b3261e)}
+.mg-chart{max-width:640px}.mg-range{display:flex;justify-content:space-between;gap:8px;margin:.2em 0}
+.mg-list{list-style:none;margin:1em 0 0;padding:0;max-width:640px}
+.mg-list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.mg-it{flex:1;min-width:0}
+.mg-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:.8em 0}
+.mg-form label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.mg-form input,.mg-form select{min-height:44px;padding:0 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;font-weight:400;min-width:110px}
+.linkish{background:none;border:0;padding:6px 2px;color:var(--brand);font:inherit;text-decoration:underline;cursor:pointer;min-height:40px}
+.mg-card{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.geo-pick{display:flex;gap:8px;flex:1 1 260px}.geo-pick input{flex:1;min-height:40px;padding:0 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0}.geo-pick button{min-height:40px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:600;cursor:pointer}
+.mg-cta{margin:.8em 0}

@@ -52,7 +52,10 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         if: steps.guard.outputs.skip != 'true'
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm }
+      - name: Install dependencies (sharp draws the daily card and video; ffmpeg is preinstalled on the runner)
+        if: steps.guard.outputs.skip != 'true'
+        run: npm ci
       - name: Build and post
         if: steps.guard.outputs.skip != 'true'
         env:

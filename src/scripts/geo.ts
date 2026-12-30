@@ -69,8 +69,19 @@ const renderCity = async (slug: string) => {
 };
 
 const ask = () => show(`<div class="wrap geo-in"><p class="geo-t"><span aria-hidden="true">📍</span> ${L('Show fuel rates, mandi bhav and bank holidays for your city?', 'अपने शहर का पेट्रोल-डीज़ल भाव, मंडी भाव और बैंक छुट्टियां देखें?')}</p>
-  <span class="geo-a"><button type="button" class="geo-go" data-geo-allow>${L('Allow location', 'लोकेशन की अनुमति दें')}</button><button type="button" data-geo-later>${L('Not now', 'अभी नहीं')}</button></span>
+  <span class="geo-a"><button type="button" class="geo-go" data-geo-allow>${L('Allow location', 'लोकेशन की अनुमति दें')}</button><button type="button" data-geo-pick>${L('Choose my city', 'शहर खुद चुनें')}</button><button type="button" data-geo-later>${L('Not now', 'अभी नहीं')}</button></span>
   <p class="geo-n">${L('Your location is used only in your browser and is never sent or saved on our server.', 'आपकी लोकेशन सिर्फ आपके ब्राउज़र में इस्तेमाल होती है, हमारे सर्वर पर नहीं भेजी या रखी जाती।')}</p></div>`);
+
+const pick = async () => {
+  const data = await load();
+  const opts = data.slice().sort((a, b) => a[1].localeCompare(b[1])).map((r) => `<option value="${esc(hi ? r[2] : r[1])}, ${esc(hi ? r[7] : r[6])}"></option>`).join('');
+  show(`<div class="wrap geo-in"><p class="geo-t"><span aria-hidden="true">📍</span> ${L('Your city', 'आपका शहर')}:</p>
+    <form class="geo-pick" data-geo-form><input list="geo-cities" data-geo-input type="text" autocomplete="off" placeholder="${L('Type a city, e.g. Lucknow', 'शहर लिखें, जैसे लखनऊ')}" aria-label="${L('City', 'शहर')}" required><datalist id="geo-cities">${opts}</datalist>
+    <button type="submit" class="geo-go">${L('Save', 'सेव करें')}</button></form>
+    <span class="geo-a"><button type="button" data-geo-allow>${L('Use my location', 'मेरी लोकेशन से')}</button><button type="button" data-geo-close aria-label="${L('Hide', 'छुपाएं')}">×</button></span>
+    <p class="geo-n">${L('Your city is saved only in this browser, so the next visit opens your rates directly.', 'आपका शहर सिर्फ इसी ब्राउज़र में सेव होता है, ताकि अगली बार आपका भाव सीधे खुले।')}</p></div>`);
+  $<HTMLInputElement>('[data-geo-input]')?.focus();
+};
 
 const locate = () => {
   if (!navigator.geolocation) return hide();
@@ -90,12 +101,33 @@ bar?.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
   if (t.closest('[data-geo-allow]')) locate();
   else if (t.closest('[data-geo-later]') || t.closest('[data-geo-close]')) { store.set('geo-later', String(Date.now())); hide(); }
-  else if (t.closest('[data-geo-change]')) { store.del('geo'); locate(); }
+  else if (t.closest('[data-geo-pick]') || t.closest('[data-geo-change]')) pick();
 });
+bar?.addEventListener('submit', async (e) => {
+  const f = (e.target as HTMLElement).closest('[data-geo-form]'); if (!f) return;
+  e.preventDefault();
+  const val = ($<HTMLInputElement>('[data-geo-input]')?.value ?? '').trim().toLowerCase(); if (!val) return;
+  const data = await load();
+  const key = (r: Row) => [r[1], r[2], `${r[1]}, ${r[6]}`, `${r[2]}, ${r[7]}`].map((x) => x.toLowerCase());
+  const hit = data.find((r) => key(r).includes(val)) ?? data.find((r) => key(r).some((k) => k.startsWith(val)));
+  if (!hit) { const n = bar!.querySelector('.geo-n'); if (n) n.textContent = L('City not found. Pick one from the list that appears as you type.', 'शहर नहीं मिला। टाइप करते समय आने वाली सूची से चुनें।'); return; }
+  store.set('geo', hit[0]); store.del('geo-later'); renderCity(hit[0]);
+});
+
+/* Returning visitors who saved a city skip the fuel hub and land on their city page (not bots; not when coming from our own pages or with ?all). */
+const hubRedirect = async (saved: string) => {
+  const path = location.pathname.replace(/^\/hi\//, '/');
+  if (path !== '/petrol-price/' || /[?&]all=/.test(location.search)) return false;
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin) return false; } catch { /* ignore */ }
+  if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview/i.test(navigator.userAgent)) return false;
+  const r = (await load()).find((x) => x[0] === saved); if (!r || !(r[12] & 1)) return false;
+  location.replace(lp(`/petrol-price/${saved}/`)); return true;
+};
 
 (async () => {
   if (!bar) return;
   const saved = store.get('geo');
+  if (saved && await hubRedirect(saved)) return;
   if (saved) { renderCity(saved); return; }
   const later = Number(store.get('geo-later') ?? 0);
   if (later && Date.now() - later < 7 * 864e5) return;
