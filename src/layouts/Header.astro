@@ -23,6 +23,7 @@ const groups: { key: string; label: string; sec: string; href: string; items: It
   { key: 'mandi', label: t(lang, 'mandi'), sec: 'mandi', href: '/mandi-bhav/', items: [['/mandi-bhav/', L('Mandi bhav', 'मंडी भाव')], ['/msp/', 'MSP']] },
   { key: 'holidays', label: t(lang, 'holidays'), sec: 'holidays', href: '/bank-holidays/', items: [['/bank-holidays/', L('Bank holidays', 'बैंक छुट्टियां')], ['/stock-market-holidays/', L('Stock market holidays', 'शेयर बाज़ार छुट्टियां')], ['/is-bank-open-today/', L('Is bank open today?', 'आज बैंक खुला है?')]] },
   { key: 'calc', label: t(lang, 'calculators'), sec: 'calc', href: '/calculators/', items: [['/calculators/', L('All calculators', 'सभी कैलकुलेटर')]] },
+  { key: 'more', label: L('More tools', 'और टूल'), sec: 'util', href: '/file-tools/', items: [['/file-tools/', L('File tools', 'फ़ाइल टूल')], ['/weather/', L('Weather', 'मौसम')], ['/government-schemes/', L('Government schemes', 'सरकारी योजनाएं')], ['/scheme-eligibility-checker/', L('Scheme checker', 'योजना पात्रता जांच')], ['/places-to-visit-this-month/', L('Places to visit', 'इस महीने कहां घूमें')], ['/best-mandi-price/', L('Best mandi price', 'सबसे अच्छा मंडी भाव')], ['/ipo-reminder/', L('IPO reminder', 'आईपीओ रिमाइंडर')]] },
   ].map((g) => ({ ...g, items: g.items.filter(([h]) => hasPage(lp(lang, h))) })).filter((g) => hasPage(lp(lang, g.href)));
 
 const popular: [string, string][] = ([

@@ -613,12 +613,12 @@ query,normalised,lang,owner_url,kind
 "drumstick price today","drumstick rate",en,/mandi-bhav/crop/drumstick/,primary
 "drumstick ka bhav","drumstick rate",en,/mandi-bhav/crop/drumstick/,secondary
 "सहजन का भाव","rate सहजन",hi,/hi/mandi-bhav/crop/drumstick/,primary
-"ash gourd price today","ash gourd rate",en,/mandi-bhav/crop/ash-gourd/,primary
-"ash gourd ka bhav","ash gourd rate",en,/mandi-bhav/crop/ash-gourd/,secondary
-"पेठा का भाव","rate पेठा",hi,/hi/mandi-bhav/crop/ash-gourd/,primary
 "cotton price today","cotton rate",en,/mandi-bhav/crop/cotton/,primary
 "cotton ka bhav","cotton rate",en,/mandi-bhav/crop/cotton/,secondary
 "कपास का भाव","rate कपास",hi,/hi/mandi-bhav/crop/cotton/,primary
+"ash gourd price today","ash gourd rate",en,/mandi-bhav/crop/ash-gourd/,primary
+"ash gourd ka bhav","ash gourd rate",en,/mandi-bhav/crop/ash-gourd/,secondary
+"पेठा का भाव","rate पेठा",hi,/hi/mandi-bhav/crop/ash-gourd/,primary
 "urad price today","rate urad",en,/mandi-bhav/crop/urad/,primary
 "urad ka bhav","rate urad",en,/mandi-bhav/crop/urad/,secondary
 "उड़द का भाव","rate उड़द",hi,/hi/mandi-bhav/crop/urad/,primary
@@ -631,12 +631,12 @@ query,normalised,lang,owner_url,kind
 "rice price today","rate rice",en,/mandi-bhav/crop/rice/,primary
 "rice ka bhav","rate rice",en,/mandi-bhav/crop/rice/,secondary
 "चावल का भाव","rate चावल",hi,/hi/mandi-bhav/crop/rice/,primary
-"spring onion price today","onion rate spring",en,/mandi-bhav/crop/spring-onion/,primary
-"spring onion ka bhav","onion rate spring",en,/mandi-bhav/crop/spring-onion/,secondary
-"हरा प्याज़ का भाव","rate प्याज़ हरा",hi,/hi/mandi-bhav/crop/spring-onion/,primary
 "bajra price today","bajra rate",en,/mandi-bhav/crop/bajra/,primary
 "bajra ka bhav","bajra rate",en,/mandi-bhav/crop/bajra/,secondary
 "बाजरा का भाव","rate बाजरा",hi,/hi/mandi-bhav/crop/bajra/,primary
+"spring onion price today","onion rate spring",en,/mandi-bhav/crop/spring-onion/,primary
+"spring onion ka bhav","onion rate spring",en,/mandi-bhav/crop/spring-onion/,secondary
+"हरा प्याज़ का भाव","rate प्याज़ हरा",hi,/hi/mandi-bhav/crop/spring-onion/,primary
 "apple price today","apple rate",en,/mandi-bhav/crop/apple/,primary
 "apple ka bhav","apple rate",en,/mandi-bhav/crop/apple/,secondary
 "सेब का भाव","rate सेब",hi,/hi/mandi-bhav/crop/apple/,primary
@@ -649,12 +649,12 @@ query,normalised,lang,owner_url,kind
 "sweet potato price today","potato rate sweet",en,/mandi-bhav/crop/sweet-potato/,primary
 "sweet potato ka bhav","potato rate sweet",en,/mandi-bhav/crop/sweet-potato/,secondary
 "शकरकंद का भाव","rate शकरकंद",hi,/hi/mandi-bhav/crop/sweet-potato/,primary
-"elephant yam price today","elephant rate yam",en,/mandi-bhav/crop/elephant-yam/,primary
-"elephant yam ka bhav","elephant rate yam",en,/mandi-bhav/crop/elephant-yam/,secondary
-"जमीकंद का भाव","rate जमीकंद",hi,/hi/mandi-bhav/crop/elephant-yam/,primary
 "ivy gourd price today","gourd ivy rate",en,/mandi-bhav/crop/ivy-gourd/,primary
 "ivy gourd ka bhav","gourd ivy rate",en,/mandi-bhav/crop/ivy-gourd/,secondary
 "कुंदरू का भाव","rate कुंदरू",hi,/hi/mandi-bhav/crop/ivy-gourd/,primary
+"elephant yam price today","elephant rate yam",en,/mandi-bhav/crop/elephant-yam/,primary
+"elephant yam ka bhav","elephant rate yam",en,/mandi-bhav/crop/elephant-yam/,secondary
+"जमीकंद का भाव","rate जमीकंद",hi,/hi/mandi-bhav/crop/elephant-yam/,primary
 "pomegranate price today","pomegranate rate",en,/mandi-bhav/crop/pomegranate/,primary
 "pomegranate ka bhav","pomegranate rate",en,/mandi-bhav/crop/pomegranate/,secondary
 "अनार का भाव","rate अनार",hi,/hi/mandi-bhav/crop/pomegranate/,primary
@@ -673,12 +673,12 @@ query,normalised,lang,owner_url,kind
 "chow chow price today","chow chow rate",en,/mandi-bhav/crop/chow-chow/,primary
 "chow chow ka bhav","chow chow rate",en,/mandi-bhav/crop/chow-chow/,secondary
 "चाऊ चाऊ का भाव","rate चाऊ चाऊ",hi,/hi/mandi-bhav/crop/chow-chow/,primary
-"colocasia price today","colocasia rate",en,/mandi-bhav/crop/colocasia/,primary
-"colocasia ka bhav","colocasia rate",en,/mandi-bhav/crop/colocasia/,secondary
-"अरबी का भाव","rate अरबी",hi,/hi/mandi-bhav/crop/colocasia/,primary
 "jowar price today","jowar rate",en,/mandi-bhav/crop/jowar/,primary
 "jowar ka bhav","jowar rate",en,/mandi-bhav/crop/jowar/,secondary
 "ज्वार का भाव","rate ज्वार",hi,/hi/mandi-bhav/crop/jowar/,primary
+"colocasia price today","colocasia rate",en,/mandi-bhav/crop/colocasia/,primary
+"colocasia ka bhav","colocasia rate",en,/mandi-bhav/crop/colocasia/,secondary
+"अरबी का भाव","rate अरबी",hi,/hi/mandi-bhav/crop/colocasia/,primary
 "spinach price today","rate spinach",en,/mandi-bhav/crop/spinach/,primary
 "spinach ka bhav","rate spinach",en,/mandi-bhav/crop/spinach/,secondary
 "पालक का भाव","rate पालक",hi,/hi/mandi-bhav/crop/spinach/,primary
@@ -760,23 +760,26 @@ query,normalised,lang,owner_url,kind
 "peas price today","peas rate",en,/mandi-bhav/crop/peas/,primary
 "peas ka bhav","peas rate",en,/mandi-bhav/crop/peas/,secondary
 "मटर (सूखी) का भाव","rate मटर सूखी",hi,/hi/mandi-bhav/crop/peas/,primary
-"pointed gourd price today","gourd pointed rate",en,/mandi-bhav/crop/pointed-gourd/,primary
-"pointed gourd ka bhav","gourd pointed rate",en,/mandi-bhav/crop/pointed-gourd/,secondary
-"परवल का भाव","rate परवल",hi,/hi/mandi-bhav/crop/pointed-gourd/,primary
 "muskmelon price today","muskmelon rate",en,/mandi-bhav/crop/muskmelon/,primary
 "muskmelon ka bhav","muskmelon rate",en,/mandi-bhav/crop/muskmelon/,secondary
 "खरबूजा का भाव","rate खरबूजा",hi,/hi/mandi-bhav/crop/muskmelon/,primary
-"black pepper price today","black pepper rate",en,/mandi-bhav/crop/black-pepper/,primary
-"black pepper ka bhav","black pepper rate",en,/mandi-bhav/crop/black-pepper/,secondary
-"काली मिर्च का भाव","rate काली मिर्च",hi,/hi/mandi-bhav/crop/black-pepper/,primary
+"pointed gourd price today","gourd pointed rate",en,/mandi-bhav/crop/pointed-gourd/,primary
+"pointed gourd ka bhav","gourd pointed rate",en,/mandi-bhav/crop/pointed-gourd/,secondary
+"परवल का भाव","rate परवल",hi,/hi/mandi-bhav/crop/pointed-gourd/,primary
 "linseed price today","linseed rate",en,/mandi-bhav/crop/linseed/,primary
 "linseed ka bhav","linseed rate",en,/mandi-bhav/crop/linseed/,secondary
 "अलसी का भाव","rate अलसी",hi,/hi/mandi-bhav/crop/linseed/,primary
+"black pepper price today","black pepper rate",en,/mandi-bhav/crop/black-pepper/,primary
+"black pepper ka bhav","black pepper rate",en,/mandi-bhav/crop/black-pepper/,secondary
+"काली मिर्च का भाव","rate काली मिर्च",hi,/hi/mandi-bhav/crop/black-pepper/,primary
 "sponge gourd price today","gourd rate sponge",en,/mandi-bhav/crop/sponge-gourd/,primary
 "sponge gourd ka bhav","gourd rate sponge",en,/mandi-bhav/crop/sponge-gourd/,secondary
 "नेनुआ का भाव","rate नेनुआ",hi,/hi/mandi-bhav/crop/sponge-gourd/,primary
 "kodo millet price today","kodo millet rate",en,/mandi-bhav/crop/kodo-millet/,primary
 "kodo millet ka bhav","kodo millet rate",en,/mandi-bhav/crop/kodo-millet/,secondary
+"ragi price today","ragi rate",en,/mandi-bhav/crop/ragi/,primary
+"ragi ka bhav","ragi rate",en,/mandi-bhav/crop/ragi/,secondary
+"रागी का भाव","rate रागी",hi,/hi/mandi-bhav/crop/ragi/,primary
 "tinda price today","rate tinda",en,/mandi-bhav/crop/tinda/,primary
 "tinda ka bhav","rate tinda",en,/mandi-bhav/crop/tinda/,secondary
 "टिंडा का भाव","rate टिंडा",hi,/hi/mandi-bhav/crop/tinda/,primary
@@ -789,9 +792,6 @@ query,normalised,lang,owner_url,kind
 "ber price today","ber rate",en,/mandi-bhav/crop/ber/,primary
 "ber ka bhav","ber rate",en,/mandi-bhav/crop/ber/,secondary
 "बेर का भाव","rate बेर",hi,/hi/mandi-bhav/crop/ber/,primary
-"ragi price today","ragi rate",en,/mandi-bhav/crop/ragi/,primary
-"ragi ka bhav","ragi rate",en,/mandi-bhav/crop/ragi/,secondary
-"रागी का भाव","rate रागी",hi,/hi/mandi-bhav/crop/ragi/,primary
 "squash price today","rate squash",en,/mandi-bhav/crop/squash/,primary
 "squash ka bhav","rate squash",en,/mandi-bhav/crop/squash/,secondary
 "चप्पल कद्दू का भाव","rate कद्दू चप्पल",hi,/hi/mandi-bhav/crop/squash/,primary
@@ -864,6 +864,8 @@ query,normalised,lang,owner_url,kind
 "persimon ka bhav","persimon rate",en,/mandi-bhav/crop/persimon/,secondary
 "poppy seeds price today","poppy rate seeds",en,/mandi-bhav/crop/poppy-seeds/,primary
 "poppy seeds ka bhav","poppy rate seeds",en,/mandi-bhav/crop/poppy-seeds/,secondary
+"seemebadnekai price today","rate seemebadnekai",en,/mandi-bhav/crop/seemebadnekai/,primary
+"seemebadnekai ka bhav","rate seemebadnekai",en,/mandi-bhav/crop/seemebadnekai/,secondary
 "sugar price today","rate sugar",en,/mandi-bhav/crop/sugar/,primary
 "sugar ka bhav","rate sugar",en,/mandi-bhav/crop/sugar/,secondary
 "चीनी का भाव","rate चीनी",hi,/hi/mandi-bhav/crop/sugar/,primary
@@ -889,12 +891,14 @@ query,normalised,lang,owner_url,kind
 "rubber price today","rate rubber",en,/mandi-bhav/crop/rubber/,primary
 "rubber ka bhav","rate rubber",en,/mandi-bhav/crop/rubber/,secondary
 "रबर का भाव","rate रबर",hi,/hi/mandi-bhav/crop/rubber/,primary
-"seemebadnekai price today","rate seemebadnekai",en,/mandi-bhav/crop/seemebadnekai/,primary
-"seemebadnekai ka bhav","rate seemebadnekai",en,/mandi-bhav/crop/seemebadnekai/,secondary
+"thogrikai price today","rate thogrikai",en,/mandi-bhav/crop/thogrikai/,primary
+"thogrikai ka bhav","rate thogrikai",en,/mandi-bhav/crop/thogrikai/,secondary
 "wild cucumber price today","cucumber rate wild",en,/mandi-bhav/crop/wild-cucumber/,primary
 "wild cucumber ka bhav","cucumber rate wild",en,/mandi-bhav/crop/wild-cucumber/,secondary
 "asalia price today","asalia rate",en,/mandi-bhav/crop/asalia/,primary
 "asalia ka bhav","asalia rate",en,/mandi-bhav/crop/asalia/,secondary
+"bunch beans price today","beans bunch rate",en,/mandi-bhav/crop/bunch-beans/,primary
+"bunch beans ka bhav","beans bunch rate",en,/mandi-bhav/crop/bunch-beans/,secondary
 "chapparad avare price today","avare chapparad rate",en,/mandi-bhav/crop/chapparad-avare/,primary
 "chapparad avare ka bhav","avare chapparad rate",en,/mandi-bhav/crop/chapparad-avare/,secondary
 "chrysanthemum price today","chrysanthemum rate",en,/mandi-bhav/crop/chrysanthemum/,primary
@@ -920,8 +924,6 @@ query,normalised,lang,owner_url,kind
 "plum ka bhav","plum rate",en,/mandi-bhav/crop/plum/,secondary
 "rambans price today","rambans rate",en,/mandi-bhav/crop/rambans/,primary
 "rambans ka bhav","rambans rate",en,/mandi-bhav/crop/rambans/,secondary
-"thogrikai price today","rate thogrikai",en,/mandi-bhav/crop/thogrikai/,primary
-"thogrikai ka bhav","rate thogrikai",en,/mandi-bhav/crop/thogrikai/,secondary
 "alsandikai price today","alsandikai rate",en,/mandi-bhav/crop/alsandikai/,primary
 "alsandikai ka bhav","alsandikai rate",en,/mandi-bhav/crop/alsandikai/,secondary
 "amranthas red price today","amranthas rate red",en,/mandi-bhav/crop/amranthas-red/,primary
@@ -930,8 +932,6 @@ query,normalised,lang,owner_url,kind
 "avare dal ka bhav","avare dal rate",en,/mandi-bhav/crop/avare-dal/,secondary
 "basil price today","basil rate",en,/mandi-bhav/crop/basil/,primary
 "basil ka bhav","basil rate",en,/mandi-bhav/crop/basil/,secondary
-"bunch beans price today","beans bunch rate",en,/mandi-bhav/crop/bunch-beans/,primary
-"bunch beans ka bhav","beans bunch rate",en,/mandi-bhav/crop/bunch-beans/,secondary
 "carnation price today","carnation rate",en,/mandi-bhav/crop/carnation/,primary
 "carnation ka bhav","carnation rate",en,/mandi-bhav/crop/carnation/,secondary
 "chennangi dal price today","chennangi dal rate",en,/mandi-bhav/crop/chennangi-dal/,primary
@@ -1111,132 +1111,134 @@ query,normalised,lang,owner_url,kind
 "ओडिशा में टमाटर का भाव","rate ओडिशा टमाटर",hi,/hi/mandi-bhav/crop/tomato/odisha/,primary
 "tomato price in haryana","haryana rate tomato",en,/mandi-bhav/crop/tomato/haryana/,primary
 "हरियाणा में टमाटर का भाव","rate टमाटर हरियाणा",hi,/hi/mandi-bhav/crop/tomato/haryana/,primary
-"tomato price in madhya pradesh","madhya pradesh rate tomato",en,/mandi-bhav/crop/tomato/madhya-pradesh/,primary
-"मध्य प्रदेश में टमाटर का भाव","rate टमाटर प्रदेश मध्य",hi,/hi/mandi-bhav/crop/tomato/madhya-pradesh/,primary
-"tomato price in punjab","punjab rate tomato",en,/mandi-bhav/crop/tomato/punjab/,primary
-"पंजाब में टमाटर का भाव","rate टमाटर पंजाब",hi,/hi/mandi-bhav/crop/tomato/punjab/,primary
 "tomato price in kerala","kerala rate tomato",en,/mandi-bhav/crop/tomato/kerala/,primary
 "केरल में टमाटर का भाव","rate केरल टमाटर",hi,/hi/mandi-bhav/crop/tomato/kerala/,primary
+"tomato price in madhya pradesh","madhya pradesh rate tomato",en,/mandi-bhav/crop/tomato/madhya-pradesh/,primary
+"मध्य प्रदेश में टमाटर का भाव","rate टमाटर प्रदेश मध्य",hi,/hi/mandi-bhav/crop/tomato/madhya-pradesh/,primary
 "tomato price in tamil nadu","nadu rate tamil tomato",en,/mandi-bhav/crop/tomato/tamil-nadu/,primary
 "तमिलनाडु में टमाटर का भाव","rate टमाटर तमिलनाडु",hi,/hi/mandi-bhav/crop/tomato/tamil-nadu/,primary
 "tomato price in maharashtra","maharashtra rate tomato",en,/mandi-bhav/crop/tomato/maharashtra/,primary
 "महाराष्ट्र में टमाटर का भाव","rate टमाटर महाराष्ट्र",hi,/hi/mandi-bhav/crop/tomato/maharashtra/,primary
-"tomato price in west bengal","bengal rate tomato west",en,/mandi-bhav/crop/tomato/west-bengal/,primary
-"पश्चिम बंगाल में टमाटर का भाव","rate टमाटर पश्चिम बंगाल",hi,/hi/mandi-bhav/crop/tomato/west-bengal/,primary
 "tomato price in uttar pradesh","pradesh rate tomato uttar",en,/mandi-bhav/crop/tomato/uttar-pradesh/,primary
 "उत्तर प्रदेश में टमाटर का भाव","rate उत्तर टमाटर प्रदेश",hi,/hi/mandi-bhav/crop/tomato/uttar-pradesh/,primary
+"tomato price in punjab","punjab rate tomato",en,/mandi-bhav/crop/tomato/punjab/,primary
+"पंजाब में टमाटर का भाव","rate टमाटर पंजाब",hi,/hi/mandi-bhav/crop/tomato/punjab/,primary
+"tomato price in west bengal","bengal rate tomato west",en,/mandi-bhav/crop/tomato/west-bengal/,primary
+"पश्चिम बंगाल में टमाटर का भाव","rate टमाटर पश्चिम बंगाल",hi,/hi/mandi-bhav/crop/tomato/west-bengal/,primary
 "potato price in kerala","kerala potato rate",en,/mandi-bhav/crop/potato/kerala/,primary
 "केरल में आलू का भाव","rate आलू केरल",hi,/hi/mandi-bhav/crop/potato/kerala/,primary
-"potato price in madhya pradesh","madhya potato pradesh rate",en,/mandi-bhav/crop/potato/madhya-pradesh/,primary
-"मध्य प्रदेश में आलू का भाव","rate आलू प्रदेश मध्य",hi,/hi/mandi-bhav/crop/potato/madhya-pradesh/,primary
+"potato price in west bengal","bengal potato rate west",en,/mandi-bhav/crop/potato/west-bengal/,primary
+"पश्चिम बंगाल में आलू का भाव","rate आलू पश्चिम बंगाल",hi,/hi/mandi-bhav/crop/potato/west-bengal/,primary
 "potato price in punjab","potato punjab rate",en,/mandi-bhav/crop/potato/punjab/,primary
 "पंजाब में आलू का भाव","rate आलू पंजाब",hi,/hi/mandi-bhav/crop/potato/punjab/,primary
 "potato price in tamil nadu","nadu potato rate tamil",en,/mandi-bhav/crop/potato/tamil-nadu/,primary
 "तमिलनाडु में आलू का भाव","rate आलू तमिलनाडु",hi,/hi/mandi-bhav/crop/potato/tamil-nadu/,primary
 "potato price in uttar pradesh","potato pradesh rate uttar",en,/mandi-bhav/crop/potato/uttar-pradesh/,primary
 "उत्तर प्रदेश में आलू का भाव","rate आलू उत्तर प्रदेश",hi,/hi/mandi-bhav/crop/potato/uttar-pradesh/,primary
-"potato price in west bengal","bengal potato rate west",en,/mandi-bhav/crop/potato/west-bengal/,primary
-"पश्चिम बंगाल में आलू का भाव","rate आलू पश्चिम बंगाल",hi,/hi/mandi-bhav/crop/potato/west-bengal/,primary
+"potato price in madhya pradesh","madhya potato pradesh rate",en,/mandi-bhav/crop/potato/madhya-pradesh/,primary
+"मध्य प्रदेश में आलू का भाव","rate आलू प्रदेश मध्य",hi,/hi/mandi-bhav/crop/potato/madhya-pradesh/,primary
 "potato price in haryana","haryana potato rate",en,/mandi-bhav/crop/potato/haryana/,primary
 "हरियाणा में आलू का भाव","rate आलू हरियाणा",hi,/hi/mandi-bhav/crop/potato/haryana/,primary
+"onion price in madhya pradesh","madhya onion pradesh rate",en,/mandi-bhav/crop/onion/madhya-pradesh/,primary
+"मध्य प्रदेश में प्याज़ का भाव","rate प्याज़ प्रदेश मध्य",hi,/hi/mandi-bhav/crop/onion/madhya-pradesh/,primary
 "onion price in haryana","haryana onion rate",en,/mandi-bhav/crop/onion/haryana/,primary
 "हरियाणा में प्याज़ का भाव","rate प्याज़ हरियाणा",hi,/hi/mandi-bhav/crop/onion/haryana/,primary
 "onion price in punjab","onion punjab rate",en,/mandi-bhav/crop/onion/punjab/,primary
 "पंजाब में प्याज़ का भाव","rate पंजाब प्याज़",hi,/hi/mandi-bhav/crop/onion/punjab/,primary
 "onion price in tamil nadu","nadu onion rate tamil",en,/mandi-bhav/crop/onion/tamil-nadu/,primary
 "तमिलनाडु में प्याज़ का भाव","rate तमिलनाडु प्याज़",hi,/hi/mandi-bhav/crop/onion/tamil-nadu/,primary
-"onion price in maharashtra","maharashtra onion rate",en,/mandi-bhav/crop/onion/maharashtra/,primary
-"महाराष्ट्र में प्याज़ का भाव","rate प्याज़ महाराष्ट्र",hi,/hi/mandi-bhav/crop/onion/maharashtra/,primary
-"onion price in kerala","kerala onion rate",en,/mandi-bhav/crop/onion/kerala/,primary
-"केरल में प्याज़ का भाव","rate केरल प्याज़",hi,/hi/mandi-bhav/crop/onion/kerala/,primary
-"onion price in uttar pradesh","onion pradesh rate uttar",en,/mandi-bhav/crop/onion/uttar-pradesh/,primary
-"उत्तर प्रदेश में प्याज़ का भाव","rate उत्तर प्याज़ प्रदेश",hi,/hi/mandi-bhav/crop/onion/uttar-pradesh/,primary
-"onion price in madhya pradesh","madhya onion pradesh rate",en,/mandi-bhav/crop/onion/madhya-pradesh/,primary
-"मध्य प्रदेश में प्याज़ का भाव","rate प्याज़ प्रदेश मध्य",hi,/hi/mandi-bhav/crop/onion/madhya-pradesh/,primary
 "onion price in west bengal","bengal onion rate west",en,/mandi-bhav/crop/onion/west-bengal/,primary
 "पश्चिम बंगाल में प्याज़ का भाव","rate पश्चिम प्याज़ बंगाल",hi,/hi/mandi-bhav/crop/onion/west-bengal/,primary
+"onion price in maharashtra","maharashtra onion rate",en,/mandi-bhav/crop/onion/maharashtra/,primary
+"महाराष्ट्र में प्याज़ का भाव","rate प्याज़ महाराष्ट्र",hi,/hi/mandi-bhav/crop/onion/maharashtra/,primary
+"onion price in uttar pradesh","onion pradesh rate uttar",en,/mandi-bhav/crop/onion/uttar-pradesh/,primary
+"उत्तर प्रदेश में प्याज़ का भाव","rate उत्तर प्याज़ प्रदेश",hi,/hi/mandi-bhav/crop/onion/uttar-pradesh/,primary
+"onion price in kerala","kerala onion rate",en,/mandi-bhav/crop/onion/kerala/,primary
+"केरल में प्याज़ का भाव","rate केरल प्याज़",hi,/hi/mandi-bhav/crop/onion/kerala/,primary
 "brinjal price in madhya pradesh","brinjal madhya pradesh rate",en,/mandi-bhav/crop/brinjal/madhya-pradesh/,primary
 "मध्य प्रदेश में बैंगन का भाव","rate प्रदेश बैंगन मध्य",hi,/hi/mandi-bhav/crop/brinjal/madhya-pradesh/,primary
-"brinjal price in punjab","brinjal punjab rate",en,/mandi-bhav/crop/brinjal/punjab/,primary
-"पंजाब में बैंगन का भाव","rate पंजाब बैंगन",hi,/hi/mandi-bhav/crop/brinjal/punjab/,primary
-"brinjal price in west bengal","bengal brinjal rate west",en,/mandi-bhav/crop/brinjal/west-bengal/,primary
-"पश्चिम बंगाल में बैंगन का भाव","rate पश्चिम बंगाल बैंगन",hi,/hi/mandi-bhav/crop/brinjal/west-bengal/,primary
-"brinjal price in tamil nadu","brinjal nadu rate tamil",en,/mandi-bhav/crop/brinjal/tamil-nadu/,primary
-"तमिलनाडु में बैंगन का भाव","rate तमिलनाडु बैंगन",hi,/hi/mandi-bhav/crop/brinjal/tamil-nadu/,primary
-"brinjal price in maharashtra","brinjal maharashtra rate",en,/mandi-bhav/crop/brinjal/maharashtra/,primary
-"महाराष्ट्र में बैंगन का भाव","rate बैंगन महाराष्ट्र",hi,/hi/mandi-bhav/crop/brinjal/maharashtra/,primary
-"brinjal price in kerala","brinjal kerala rate",en,/mandi-bhav/crop/brinjal/kerala/,primary
-"केरल में बैंगन का भाव","rate केरल बैंगन",hi,/hi/mandi-bhav/crop/brinjal/kerala/,primary
 "brinjal price in haryana","brinjal haryana rate",en,/mandi-bhav/crop/brinjal/haryana/,primary
 "हरियाणा में बैंगन का भाव","rate बैंगन हरियाणा",hi,/hi/mandi-bhav/crop/brinjal/haryana/,primary
+"brinjal price in tamil nadu","brinjal nadu rate tamil",en,/mandi-bhav/crop/brinjal/tamil-nadu/,primary
+"तमिलनाडु में बैंगन का भाव","rate तमिलनाडु बैंगन",hi,/hi/mandi-bhav/crop/brinjal/tamil-nadu/,primary
+"brinjal price in punjab","brinjal punjab rate",en,/mandi-bhav/crop/brinjal/punjab/,primary
+"पंजाब में बैंगन का भाव","rate पंजाब बैंगन",hi,/hi/mandi-bhav/crop/brinjal/punjab/,primary
+"brinjal price in kerala","brinjal kerala rate",en,/mandi-bhav/crop/brinjal/kerala/,primary
+"केरल में बैंगन का भाव","rate केरल बैंगन",hi,/hi/mandi-bhav/crop/brinjal/kerala/,primary
+"brinjal price in maharashtra","brinjal maharashtra rate",en,/mandi-bhav/crop/brinjal/maharashtra/,primary
+"महाराष्ट्र में बैंगन का भाव","rate बैंगन महाराष्ट्र",hi,/hi/mandi-bhav/crop/brinjal/maharashtra/,primary
 "brinjal price in odisha","brinjal odisha rate",en,/mandi-bhav/crop/brinjal/odisha/,primary
 "ओडिशा में बैंगन का भाव","rate ओडिशा बैंगन",hi,/hi/mandi-bhav/crop/brinjal/odisha/,primary
+"brinjal price in west bengal","bengal brinjal rate west",en,/mandi-bhav/crop/brinjal/west-bengal/,primary
+"पश्चिम बंगाल में बैंगन का भाव","rate पश्चिम बंगाल बैंगन",hi,/hi/mandi-bhav/crop/brinjal/west-bengal/,primary
 "green chilli price in punjab","chilli green punjab rate",en,/mandi-bhav/crop/green-chilli/punjab/,primary
 "पंजाब में हरी मिर्च का भाव","rate पंजाब मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/punjab/,primary
-"green chilli price in kerala","chilli green kerala rate",en,/mandi-bhav/crop/green-chilli/kerala/,primary
-"केरल में हरी मिर्च का भाव","rate केरल मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/kerala/,primary
-"green chilli price in tamil nadu","chilli green nadu rate tamil",en,/mandi-bhav/crop/green-chilli/tamil-nadu/,primary
-"तमिलनाडु में हरी मिर्च का भाव","rate तमिलनाडु मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/tamil-nadu/,primary
+"green chilli price in madhya pradesh","chilli green madhya pradesh rate",en,/mandi-bhav/crop/green-chilli/madhya-pradesh/,primary
+"मध्य प्रदेश में हरी मिर्च का भाव","rate प्रदेश मध्य मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/madhya-pradesh/,primary
 "green chilli price in west bengal","bengal chilli green rate west",en,/mandi-bhav/crop/green-chilli/west-bengal/,primary
 "पश्चिम बंगाल में हरी मिर्च का भाव","rate पश्चिम बंगाल मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/west-bengal/,primary
+"green chilli price in tamil nadu","chilli green nadu rate tamil",en,/mandi-bhav/crop/green-chilli/tamil-nadu/,primary
+"तमिलनाडु में हरी मिर्च का भाव","rate तमिलनाडु मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/tamil-nadu/,primary
 "green chilli price in maharashtra","chilli green maharashtra rate",en,/mandi-bhav/crop/green-chilli/maharashtra/,primary
 "महाराष्ट्र में हरी मिर्च का भाव","rate महाराष्ट्र मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/maharashtra/,primary
 "green chilli price in uttar pradesh","chilli green pradesh rate uttar",en,/mandi-bhav/crop/green-chilli/uttar-pradesh/,primary
 "उत्तर प्रदेश में हरी मिर्च का भाव","rate उत्तर प्रदेश मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/uttar-pradesh/,primary
-"paddy price in andhra pradesh","andhra paddy pradesh rate",en,/mandi-bhav/crop/paddy/andhra-pradesh/,primary
-"आंध्र प्रदेश में धान का भाव","rate आंध्र धान प्रदेश",hi,/hi/mandi-bhav/crop/paddy/andhra-pradesh/,primary
+"green chilli price in kerala","chilli green kerala rate",en,/mandi-bhav/crop/green-chilli/kerala/,primary
+"केरल में हरी मिर्च का भाव","rate केरल मिर्च हरी",hi,/hi/mandi-bhav/crop/green-chilli/kerala/,primary
 "paddy price in madhya pradesh","madhya paddy pradesh rate",en,/mandi-bhav/crop/paddy/madhya-pradesh/,primary
 "मध्य प्रदेश में धान का भाव","rate धान प्रदेश मध्य",hi,/hi/mandi-bhav/crop/paddy/madhya-pradesh/,primary
-"paddy price in uttar pradesh","paddy pradesh rate uttar",en,/mandi-bhav/crop/paddy/uttar-pradesh/,primary
-"उत्तर प्रदेश में धान का भाव","rate उत्तर धान प्रदेश",hi,/hi/mandi-bhav/crop/paddy/uttar-pradesh/,primary
 "paddy price in telangana","paddy rate telangana",en,/mandi-bhav/crop/paddy/telangana/,primary
 "तेलंगाना में धान का भाव","rate तेलंगाना धान",hi,/hi/mandi-bhav/crop/paddy/telangana/,primary
+"paddy price in uttar pradesh","paddy pradesh rate uttar",en,/mandi-bhav/crop/paddy/uttar-pradesh/,primary
+"उत्तर प्रदेश में धान का भाव","rate उत्तर धान प्रदेश",hi,/hi/mandi-bhav/crop/paddy/uttar-pradesh/,primary
+"paddy price in andhra pradesh","andhra paddy pradesh rate",en,/mandi-bhav/crop/paddy/andhra-pradesh/,primary
+"आंध्र प्रदेश में धान का भाव","rate आंध्र धान प्रदेश",hi,/hi/mandi-bhav/crop/paddy/andhra-pradesh/,primary
 "paddy price in chhattisgarh","chhattisgarh paddy rate",en,/mandi-bhav/crop/paddy/chhattisgarh/,primary
 "छत्तीसगढ़ में धान का भाव","rate छत्तीसगढ़ धान",hi,/hi/mandi-bhav/crop/paddy/chhattisgarh/,primary
 "wheat price in rajasthan","rajasthan rate wheat",en,/mandi-bhav/crop/wheat/rajasthan/,primary
 "राजस्थान में गेहूं का भाव","rate गेहूं राजस्थान",hi,/hi/mandi-bhav/crop/wheat/rajasthan/,primary
-"wheat price in madhya pradesh","madhya pradesh rate wheat",en,/mandi-bhav/crop/wheat/madhya-pradesh/,primary
-"मध्य प्रदेश में गेहूं का भाव","rate गेहूं प्रदेश मध्य",hi,/hi/mandi-bhav/crop/wheat/madhya-pradesh/,primary
 "wheat price in maharashtra","maharashtra rate wheat",en,/mandi-bhav/crop/wheat/maharashtra/,primary
 "महाराष्ट्र में गेहूं का भाव","rate गेहूं महाराष्ट्र",hi,/hi/mandi-bhav/crop/wheat/maharashtra/,primary
 "wheat price in gujarat","gujarat rate wheat",en,/mandi-bhav/crop/wheat/gujarat/,primary
 "गुजरात में गेहूं का भाव","rate गुजरात गेहूं",hi,/hi/mandi-bhav/crop/wheat/gujarat/,primary
 "wheat price in uttar pradesh","pradesh rate uttar wheat",en,/mandi-bhav/crop/wheat/uttar-pradesh/,primary
 "उत्तर प्रदेश में गेहूं का भाव","rate उत्तर गेहूं प्रदेश",hi,/hi/mandi-bhav/crop/wheat/uttar-pradesh/,primary
+"wheat price in madhya pradesh","madhya pradesh rate wheat",en,/mandi-bhav/crop/wheat/madhya-pradesh/,primary
+"मध्य प्रदेश में गेहूं का भाव","rate गेहूं प्रदेश मध्य",hi,/hi/mandi-bhav/crop/wheat/madhya-pradesh/,primary
+"cauliflower price in haryana","cauliflower haryana rate",en,/mandi-bhav/crop/cauliflower/haryana/,primary
+"हरियाणा में फूलगोभी का भाव","rate फूलगोभी हरियाणा",hi,/hi/mandi-bhav/crop/cauliflower/haryana/,primary
 "cauliflower price in punjab","cauliflower punjab rate",en,/mandi-bhav/crop/cauliflower/punjab/,primary
 "पंजाब में फूलगोभी का भाव","rate पंजाब फूलगोभी",hi,/hi/mandi-bhav/crop/cauliflower/punjab/,primary
-"cauliflower price in kerala","cauliflower kerala rate",en,/mandi-bhav/crop/cauliflower/kerala/,primary
-"केरल में फूलगोभी का भाव","rate केरल फूलगोभी",hi,/hi/mandi-bhav/crop/cauliflower/kerala/,primary
-"cauliflower price in tamil nadu","cauliflower nadu rate tamil",en,/mandi-bhav/crop/cauliflower/tamil-nadu/,primary
-"तमिलनाडु में फूलगोभी का भाव","rate तमिलनाडु फूलगोभी",hi,/hi/mandi-bhav/crop/cauliflower/tamil-nadu/,primary
 "cauliflower price in madhya pradesh","cauliflower madhya pradesh rate",en,/mandi-bhav/crop/cauliflower/madhya-pradesh/,primary
 "मध्य प्रदेश में फूलगोभी का भाव","rate प्रदेश फूलगोभी मध्य",hi,/hi/mandi-bhav/crop/cauliflower/madhya-pradesh/,primary
+"cauliflower price in tamil nadu","cauliflower nadu rate tamil",en,/mandi-bhav/crop/cauliflower/tamil-nadu/,primary
+"तमिलनाडु में फूलगोभी का भाव","rate तमिलनाडु फूलगोभी",hi,/hi/mandi-bhav/crop/cauliflower/tamil-nadu/,primary
 "cauliflower price in maharashtra","cauliflower maharashtra rate",en,/mandi-bhav/crop/cauliflower/maharashtra/,primary
 "महाराष्ट्र में फूलगोभी का भाव","rate फूलगोभी महाराष्ट्र",hi,/hi/mandi-bhav/crop/cauliflower/maharashtra/,primary
 "cauliflower price in odisha","cauliflower odisha rate",en,/mandi-bhav/crop/cauliflower/odisha/,primary
 "ओडिशा में फूलगोभी का भाव","rate ओडिशा फूलगोभी",hi,/hi/mandi-bhav/crop/cauliflower/odisha/,primary
-"cauliflower price in haryana","cauliflower haryana rate",en,/mandi-bhav/crop/cauliflower/haryana/,primary
-"हरियाणा में फूलगोभी का भाव","rate फूलगोभी हरियाणा",hi,/hi/mandi-bhav/crop/cauliflower/haryana/,primary
+"cauliflower price in kerala","cauliflower kerala rate",en,/mandi-bhav/crop/cauliflower/kerala/,primary
+"केरल में फूलगोभी का भाव","rate केरल फूलगोभी",hi,/hi/mandi-bhav/crop/cauliflower/kerala/,primary
 "banana price in kerala","banana kerala rate",en,/mandi-bhav/crop/banana/kerala/,primary
 "केरल में केला का भाव","rate केरल केला",hi,/hi/mandi-bhav/crop/banana/kerala/,primary
-"banana price in punjab","banana punjab rate",en,/mandi-bhav/crop/banana/punjab/,primary
-"पंजाब में केला का भाव","rate केला पंजाब",hi,/hi/mandi-bhav/crop/banana/punjab/,primary
 "banana price in tamil nadu","banana nadu rate tamil",en,/mandi-bhav/crop/banana/tamil-nadu/,primary
 "तमिलनाडु में केला का भाव","rate केला तमिलनाडु",hi,/hi/mandi-bhav/crop/banana/tamil-nadu/,primary
+"banana price in punjab","banana punjab rate",en,/mandi-bhav/crop/banana/punjab/,primary
+"पंजाब में केला का भाव","rate केला पंजाब",hi,/hi/mandi-bhav/crop/banana/punjab/,primary
 "banana price in haryana","banana haryana rate",en,/mandi-bhav/crop/banana/haryana/,primary
 "हरियाणा में केला का भाव","rate केला हरियाणा",hi,/hi/mandi-bhav/crop/banana/haryana/,primary
 "cabbage price in kerala","cabbage kerala rate",en,/mandi-bhav/crop/cabbage/kerala/,primary
 "केरल में पत्तागोभी का भाव","rate केरल पत्तागोभी",hi,/hi/mandi-bhav/crop/cabbage/kerala/,primary
 "cabbage price in madhya pradesh","cabbage madhya pradesh rate",en,/mandi-bhav/crop/cabbage/madhya-pradesh/,primary
 "मध्य प्रदेश में पत्तागोभी का भाव","rate पत्तागोभी प्रदेश मध्य",hi,/hi/mandi-bhav/crop/cabbage/madhya-pradesh/,primary
-"cabbage price in punjab","cabbage punjab rate",en,/mandi-bhav/crop/cabbage/punjab/,primary
-"पंजाब में पत्तागोभी का भाव","rate पंजाब पत्तागोभी",hi,/hi/mandi-bhav/crop/cabbage/punjab/,primary
 "cabbage price in tamil nadu","cabbage nadu rate tamil",en,/mandi-bhav/crop/cabbage/tamil-nadu/,primary
 "तमिलनाडु में पत्तागोभी का भाव","rate तमिलनाडु पत्तागोभी",hi,/hi/mandi-bhav/crop/cabbage/tamil-nadu/,primary
-"cabbage price in odisha","cabbage odisha rate",en,/mandi-bhav/crop/cabbage/odisha/,primary
-"ओडिशा में पत्तागोभी का भाव","rate ओडिशा पत्तागोभी",hi,/hi/mandi-bhav/crop/cabbage/odisha/,primary
 "cabbage price in maharashtra","cabbage maharashtra rate",en,/mandi-bhav/crop/cabbage/maharashtra/,primary
 "महाराष्ट्र में पत्तागोभी का भाव","rate पत्तागोभी महाराष्ट्र",hi,/hi/mandi-bhav/crop/cabbage/maharashtra/,primary
+"cabbage price in odisha","cabbage odisha rate",en,/mandi-bhav/crop/cabbage/odisha/,primary
+"ओडिशा में पत्तागोभी का भाव","rate ओडिशा पत्तागोभी",hi,/hi/mandi-bhav/crop/cabbage/odisha/,primary
+"cabbage price in punjab","cabbage punjab rate",en,/mandi-bhav/crop/cabbage/punjab/,primary
+"पंजाब में पत्तागोभी का भाव","rate पंजाब पत्तागोभी",hi,/hi/mandi-bhav/crop/cabbage/punjab/,primary
 "okra price in kerala","kerala okra rate",en,/mandi-bhav/crop/okra/kerala/,primary
 "केरल में भिंडी का भाव","rate केरल भिंडी",hi,/hi/mandi-bhav/crop/okra/kerala/,primary
 "okra price in tamil nadu","nadu okra rate tamil",en,/mandi-bhav/crop/okra/tamil-nadu/,primary
@@ -1245,20 +1247,20 @@ query,normalised,lang,owner_url,kind
 "महाराष्ट्र में भिंडी का भाव","rate भिंडी महाराष्ट्र",hi,/hi/mandi-bhav/crop/okra/maharashtra/,primary
 "okra price in odisha","odisha okra rate",en,/mandi-bhav/crop/okra/odisha/,primary
 "ओडिशा में भिंडी का भाव","rate ओडिशा भिंडी",hi,/hi/mandi-bhav/crop/okra/odisha/,primary
-"carrot price in haryana","carrot haryana rate",en,/mandi-bhav/crop/carrot/haryana/,primary
-"हरियाणा में गाजर का भाव","rate गाजर हरियाणा",hi,/hi/mandi-bhav/crop/carrot/haryana/,primary
+"carrot price in kerala","carrot kerala rate",en,/mandi-bhav/crop/carrot/kerala/,primary
+"केरल में गाजर का भाव","rate केरल गाजर",hi,/hi/mandi-bhav/crop/carrot/kerala/,primary
 "carrot price in tamil nadu","carrot nadu rate tamil",en,/mandi-bhav/crop/carrot/tamil-nadu/,primary
 "तमिलनाडु में गाजर का भाव","rate गाजर तमिलनाडु",hi,/hi/mandi-bhav/crop/carrot/tamil-nadu/,primary
 "carrot price in punjab","carrot punjab rate",en,/mandi-bhav/crop/carrot/punjab/,primary
 "पंजाब में गाजर का भाव","rate गाजर पंजाब",hi,/hi/mandi-bhav/crop/carrot/punjab/,primary
-"carrot price in kerala","carrot kerala rate",en,/mandi-bhav/crop/carrot/kerala/,primary
-"केरल में गाजर का भाव","rate केरल गाजर",hi,/hi/mandi-bhav/crop/carrot/kerala/,primary
-"pumpkin price in odisha","odisha pumpkin rate",en,/mandi-bhav/crop/pumpkin/odisha/,primary
-"ओडिशा में कद्दू का भाव","rate ओडिशा कद्दू",hi,/hi/mandi-bhav/crop/pumpkin/odisha/,primary
-"pumpkin price in tamil nadu","nadu pumpkin rate tamil",en,/mandi-bhav/crop/pumpkin/tamil-nadu/,primary
-"तमिलनाडु में कद्दू का भाव","rate कद्दू तमिलनाडु",hi,/hi/mandi-bhav/crop/pumpkin/tamil-nadu/,primary
+"carrot price in haryana","carrot haryana rate",en,/mandi-bhav/crop/carrot/haryana/,primary
+"हरियाणा में गाजर का भाव","rate गाजर हरियाणा",hi,/hi/mandi-bhav/crop/carrot/haryana/,primary
 "pumpkin price in kerala","kerala pumpkin rate",en,/mandi-bhav/crop/pumpkin/kerala/,primary
 "केरल में कद्दू का भाव","rate कद्दू केरल",hi,/hi/mandi-bhav/crop/pumpkin/kerala/,primary
+"pumpkin price in tamil nadu","nadu pumpkin rate tamil",en,/mandi-bhav/crop/pumpkin/tamil-nadu/,primary
+"तमिलनाडु में कद्दू का भाव","rate कद्दू तमिलनाडु",hi,/hi/mandi-bhav/crop/pumpkin/tamil-nadu/,primary
+"pumpkin price in odisha","odisha pumpkin rate",en,/mandi-bhav/crop/pumpkin/odisha/,primary
+"ओडिशा में कद्दू का भाव","rate ओडिशा कद्दू",hi,/hi/mandi-bhav/crop/pumpkin/odisha/,primary
 "bitter gourd price in kerala","bitter gourd kerala rate",en,/mandi-bhav/crop/bitter-gourd/kerala/,primary
 "केरल में करेला का भाव","rate करेला केरल",hi,/hi/mandi-bhav/crop/bitter-gourd/kerala/,primary
 "bitter gourd price in tamil nadu","bitter gourd nadu rate tamil",en,/mandi-bhav/crop/bitter-gourd/tamil-nadu/,primary
@@ -1269,10 +1271,10 @@ query,normalised,lang,owner_url,kind
 "ओडिशा में करेला का भाव","rate ओडिशा करेला",hi,/hi/mandi-bhav/crop/bitter-gourd/odisha/,primary
 "ginger price in kerala","ginger kerala rate",en,/mandi-bhav/crop/ginger/kerala/,primary
 "केरल में अदरक का भाव","rate अदरक केरल",hi,/hi/mandi-bhav/crop/ginger/kerala/,primary
-"ginger price in tamil nadu","ginger nadu rate tamil",en,/mandi-bhav/crop/ginger/tamil-nadu/,primary
-"तमिलनाडु में अदरक का भाव","rate अदरक तमिलनाडु",hi,/hi/mandi-bhav/crop/ginger/tamil-nadu/,primary
 "ginger price in punjab","ginger punjab rate",en,/mandi-bhav/crop/ginger/punjab/,primary
 "पंजाब में अदरक का भाव","rate अदरक पंजाब",hi,/hi/mandi-bhav/crop/ginger/punjab/,primary
+"ginger price in tamil nadu","ginger nadu rate tamil",en,/mandi-bhav/crop/ginger/tamil-nadu/,primary
+"तमिलनाडु में अदरक का भाव","rate अदरक तमिलनाडु",hi,/hi/mandi-bhav/crop/ginger/tamil-nadu/,primary
 "ginger price in uttar pradesh","ginger pradesh rate uttar",en,/mandi-bhav/crop/ginger/uttar-pradesh/,primary
 "उत्तर प्रदेश में अदरक का भाव","rate अदरक उत्तर प्रदेश",hi,/hi/mandi-bhav/crop/ginger/uttar-pradesh/,primary
 "radish price in punjab","punjab radish rate",en,/mandi-bhav/crop/radish/punjab/,primary
@@ -1283,34 +1285,34 @@ query,normalised,lang,owner_url,kind
 "हरियाणा में मूली का भाव","rate मूली हरियाणा",hi,/hi/mandi-bhav/crop/radish/haryana/,primary
 "radish price in odisha","odisha radish rate",en,/mandi-bhav/crop/radish/odisha/,primary
 "ओडिशा में मूली का भाव","rate ओडिशा मूली",hi,/hi/mandi-bhav/crop/radish/odisha/,primary
-"cucumber price in haryana","cucumber haryana rate",en,/mandi-bhav/crop/cucumber/haryana/,primary
-"हरियाणा में खीरा का भाव","rate खीरा हरियाणा",hi,/hi/mandi-bhav/crop/cucumber/haryana/,primary
-"cucumber price in punjab","cucumber punjab rate",en,/mandi-bhav/crop/cucumber/punjab/,primary
-"पंजाब में खीरा का भाव","rate खीरा पंजाब",hi,/hi/mandi-bhav/crop/cucumber/punjab/,primary
 "cucumber price in kerala","cucumber kerala rate",en,/mandi-bhav/crop/cucumber/kerala/,primary
 "केरल में खीरा का भाव","rate केरल खीरा",hi,/hi/mandi-bhav/crop/cucumber/kerala/,primary
 "cucumber price in tamil nadu","cucumber nadu rate tamil",en,/mandi-bhav/crop/cucumber/tamil-nadu/,primary
 "तमिलनाडु में खीरा का भाव","rate खीरा तमिलनाडु",hi,/hi/mandi-bhav/crop/cucumber/tamil-nadu/,primary
 "cucumber price in maharashtra","cucumber maharashtra rate",en,/mandi-bhav/crop/cucumber/maharashtra/,primary
 "महाराष्ट्र में खीरा का भाव","rate खीरा महाराष्ट्र",hi,/hi/mandi-bhav/crop/cucumber/maharashtra/,primary
+"cucumber price in haryana","cucumber haryana rate",en,/mandi-bhav/crop/cucumber/haryana/,primary
+"हरियाणा में खीरा का भाव","rate खीरा हरियाणा",hi,/hi/mandi-bhav/crop/cucumber/haryana/,primary
+"cucumber price in punjab","cucumber punjab rate",en,/mandi-bhav/crop/cucumber/punjab/,primary
+"पंजाब में खीरा का भाव","rate खीरा पंजाब",hi,/hi/mandi-bhav/crop/cucumber/punjab/,primary
 "cucumber price in odisha","cucumber odisha rate",en,/mandi-bhav/crop/cucumber/odisha/,primary
 "ओडिशा में खीरा का भाव","rate ओडिशा खीरा",hi,/hi/mandi-bhav/crop/cucumber/odisha/,primary
 "bottle gourd price in kerala","bottle gourd kerala rate",en,/mandi-bhav/crop/bottle-gourd/kerala/,primary
 "केरल में लौकी का भाव","rate केरल लौकी",hi,/hi/mandi-bhav/crop/bottle-gourd/kerala/,primary
 "bottle gourd price in tamil nadu","bottle gourd nadu rate tamil",en,/mandi-bhav/crop/bottle-gourd/tamil-nadu/,primary
 "तमिलनाडु में लौकी का भाव","rate तमिलनाडु लौकी",hi,/hi/mandi-bhav/crop/bottle-gourd/tamil-nadu/,primary
-"maize price in madhya pradesh","madhya maize pradesh rate",en,/mandi-bhav/crop/maize/madhya-pradesh/,primary
-"मध्य प्रदेश में मक्का का भाव","rate प्रदेश मक्का मध्य",hi,/hi/mandi-bhav/crop/maize/madhya-pradesh/,primary
-"maize price in maharashtra","maharashtra maize rate",en,/mandi-bhav/crop/maize/maharashtra/,primary
-"महाराष्ट्र में मक्का का भाव","rate मक्का महाराष्ट्र",hi,/hi/mandi-bhav/crop/maize/maharashtra/,primary
 "maize price in andhra pradesh","andhra maize pradesh rate",en,/mandi-bhav/crop/maize/andhra-pradesh/,primary
 "आंध्र प्रदेश में मक्का का भाव","rate आंध्र प्रदेश मक्का",hi,/hi/mandi-bhav/crop/maize/andhra-pradesh/,primary
+"maize price in maharashtra","maharashtra maize rate",en,/mandi-bhav/crop/maize/maharashtra/,primary
+"महाराष्ट्र में मक्का का भाव","rate मक्का महाराष्ट्र",hi,/hi/mandi-bhav/crop/maize/maharashtra/,primary
+"maize price in madhya pradesh","madhya maize pradesh rate",en,/mandi-bhav/crop/maize/madhya-pradesh/,primary
+"मध्य प्रदेश में मक्का का भाव","rate प्रदेश मक्का मध्य",hi,/hi/mandi-bhav/crop/maize/madhya-pradesh/,primary
 "maize price in uttar pradesh","maize pradesh rate uttar",en,/mandi-bhav/crop/maize/uttar-pradesh/,primary
 "उत्तर प्रदेश में मक्का का भाव","rate उत्तर प्रदेश मक्का",hi,/hi/mandi-bhav/crop/maize/uttar-pradesh/,primary
-"soyabean price in maharashtra","maharashtra rate soyabean",en,/mandi-bhav/crop/soyabean/maharashtra/,primary
-"महाराष्ट्र में सोयाबीन का भाव","rate महाराष्ट्र सोयाबीन",hi,/hi/mandi-bhav/crop/soyabean/maharashtra/,primary
 "soyabean price in madhya pradesh","madhya pradesh rate soyabean",en,/mandi-bhav/crop/soyabean/madhya-pradesh/,primary
 "मध्य प्रदेश में सोयाबीन का भाव","rate प्रदेश मध्य सोयाबीन",hi,/hi/mandi-bhav/crop/soyabean/madhya-pradesh/,primary
+"soyabean price in maharashtra","maharashtra rate soyabean",en,/mandi-bhav/crop/soyabean/maharashtra/,primary
+"महाराष्ट्र में सोयाबीन का भाव","rate महाराष्ट्र सोयाबीन",hi,/hi/mandi-bhav/crop/soyabean/maharashtra/,primary
 "lemon price in tamil nadu","lemon nadu rate tamil",en,/mandi-bhav/crop/lemon/tamil-nadu/,primary
 "तमिलनाडु में नींबू का भाव","rate तमिलनाडु नींबू",hi,/hi/mandi-bhav/crop/lemon/tamil-nadu/,primary
 "lemon price in uttar pradesh","lemon pradesh rate uttar",en,/mandi-bhav/crop/lemon/uttar-pradesh/,primary
@@ -1331,26 +1333,28 @@ query,normalised,lang,owner_url,kind
 "उत्तर प्रदेश में अरहर का भाव","rate अरहर उत्तर प्रदेश",hi,/hi/mandi-bhav/crop/arhar/uttar-pradesh/,primary
 "coriander price in tamil nadu","coriander nadu rate tamil",en,/mandi-bhav/crop/coriander/tamil-nadu/,primary
 "तमिलनाडु में धनिया का भाव","rate तमिलनाडु धनिया",hi,/hi/mandi-bhav/crop/coriander/tamil-nadu/,primary
-"green peas price in punjab","green peas punjab rate",en,/mandi-bhav/crop/green-peas/punjab/,primary
-"पंजाब में हरी मटर का भाव","rate पंजाब मटर हरी",hi,/hi/mandi-bhav/crop/green-peas/punjab/,primary
+"coriander price in madhya pradesh","coriander madhya pradesh rate",en,/mandi-bhav/crop/coriander/madhya-pradesh/,primary
+"मध्य प्रदेश में धनिया का भाव","rate धनिया प्रदेश मध्य",hi,/hi/mandi-bhav/crop/coriander/madhya-pradesh/,primary
 "green peas price in tamil nadu","green nadu peas rate tamil",en,/mandi-bhav/crop/green-peas/tamil-nadu/,primary
 "तमिलनाडु में हरी मटर का भाव","rate तमिलनाडु मटर हरी",hi,/hi/mandi-bhav/crop/green-peas/tamil-nadu/,primary
+"green peas price in punjab","green peas punjab rate",en,/mandi-bhav/crop/green-peas/punjab/,primary
+"पंजाब में हरी मटर का भाव","rate पंजाब मटर हरी",hi,/hi/mandi-bhav/crop/green-peas/punjab/,primary
 "green peas price in madhya pradesh","green madhya peas pradesh rate",en,/mandi-bhav/crop/green-peas/madhya-pradesh/,primary
 "मध्य प्रदेश में हरी मटर का भाव","rate प्रदेश मटर मध्य हरी",hi,/hi/mandi-bhav/crop/green-peas/madhya-pradesh/,primary
+"gram price in gujarat","gram gujarat rate",en,/mandi-bhav/crop/gram/gujarat/,primary
+"गुजरात में चना का भाव","rate गुजरात चना",hi,/hi/mandi-bhav/crop/gram/gujarat/,primary
 "gram price in maharashtra","gram maharashtra rate",en,/mandi-bhav/crop/gram/maharashtra/,primary
 "महाराष्ट्र में चना का भाव","rate चना महाराष्ट्र",hi,/hi/mandi-bhav/crop/gram/maharashtra/,primary
 "gram price in madhya pradesh","gram madhya pradesh rate",en,/mandi-bhav/crop/gram/madhya-pradesh/,primary
 "मध्य प्रदेश में चना का भाव","rate चना प्रदेश मध्य",hi,/hi/mandi-bhav/crop/gram/madhya-pradesh/,primary
-"gram price in gujarat","gram gujarat rate",en,/mandi-bhav/crop/gram/gujarat/,primary
-"गुजरात में चना का भाव","rate गुजरात चना",hi,/hi/mandi-bhav/crop/gram/gujarat/,primary
 "garlic price in punjab","garlic punjab rate",en,/mandi-bhav/crop/garlic/punjab/,primary
 "पंजाब में लहसुन का भाव","rate पंजाब लहसुन",hi,/hi/mandi-bhav/crop/garlic/punjab/,primary
 "garlic price in tamil nadu","garlic nadu rate tamil",en,/mandi-bhav/crop/garlic/tamil-nadu/,primary
 "तमिलनाडु में लहसुन का भाव","rate तमिलनाडु लहसुन",hi,/hi/mandi-bhav/crop/garlic/tamil-nadu/,primary
-"garlic price in uttar pradesh","garlic pradesh rate uttar",en,/mandi-bhav/crop/garlic/uttar-pradesh/,primary
-"उत्तर प्रदेश में लहसुन का भाव","rate उत्तर प्रदेश लहसुन",hi,/hi/mandi-bhav/crop/garlic/uttar-pradesh/,primary
 "garlic price in madhya pradesh","garlic madhya pradesh rate",en,/mandi-bhav/crop/garlic/madhya-pradesh/,primary
 "मध्य प्रदेश में लहसुन का भाव","rate प्रदेश मध्य लहसुन",hi,/hi/mandi-bhav/crop/garlic/madhya-pradesh/,primary
+"garlic price in uttar pradesh","garlic pradesh rate uttar",en,/mandi-bhav/crop/garlic/uttar-pradesh/,primary
+"उत्तर प्रदेश में लहसुन का भाव","rate उत्तर प्रदेश लहसुन",hi,/hi/mandi-bhav/crop/garlic/uttar-pradesh/,primary
 "papaya price in tamil nadu","nadu papaya rate tamil",en,/mandi-bhav/crop/papaya/tamil-nadu/,primary
 "तमिलनाडु में पपीता का भाव","rate तमिलनाडु पपीता",hi,/hi/mandi-bhav/crop/papaya/tamil-nadu/,primary
 "capsicum price in tamil nadu","capsicum nadu rate tamil",en,/mandi-bhav/crop/capsicum/tamil-nadu/,primary
@@ -1369,10 +1373,10 @@ query,normalised,lang,owner_url,kind
 "तमिलनाडु में फ्रेंच बीन्स का भाव","rate तमिलनाडु फ्रेंच बीन्स",hi,/hi/mandi-bhav/crop/french-beans/tamil-nadu/,primary
 "groundnut price in tamil nadu","groundnut nadu rate tamil",en,/mandi-bhav/crop/groundnut/tamil-nadu/,primary
 "तमिलनाडु में मूंगफली का भाव","rate तमिलनाडु मूंगफली",hi,/hi/mandi-bhav/crop/groundnut/tamil-nadu/,primary
-"groundnut price in madhya pradesh","groundnut madhya pradesh rate",en,/mandi-bhav/crop/groundnut/madhya-pradesh/,primary
-"मध्य प्रदेश में मूंगफली का भाव","rate प्रदेश मध्य मूंगफली",hi,/hi/mandi-bhav/crop/groundnut/madhya-pradesh/,primary
 "groundnut price in gujarat","groundnut gujarat rate",en,/mandi-bhav/crop/groundnut/gujarat/,primary
 "गुजरात में मूंगफली का भाव","rate गुजरात मूंगफली",hi,/hi/mandi-bhav/crop/groundnut/gujarat/,primary
+"groundnut price in madhya pradesh","groundnut madhya pradesh rate",en,/mandi-bhav/crop/groundnut/madhya-pradesh/,primary
+"मध्य प्रदेश में मूंगफली का भाव","rate प्रदेश मध्य मूंगफली",hi,/hi/mandi-bhav/crop/groundnut/madhya-pradesh/,primary
 "groundnut price in uttar pradesh","groundnut pradesh rate uttar",en,/mandi-bhav/crop/groundnut/uttar-pradesh/,primary
 "उत्तर प्रदेश में मूंगफली का भाव","rate उत्तर प्रदेश मूंगफली",hi,/hi/mandi-bhav/crop/groundnut/uttar-pradesh/,primary
 "coconut price in tamil nadu","coconut nadu rate tamil",en,/mandi-bhav/crop/coconut/tamil-nadu/,primary
@@ -1389,10 +1393,6 @@ query,normalised,lang,owner_url,kind
 "तमिलनाडु में सहजन का भाव","rate तमिलनाडु सहजन",hi,/hi/mandi-bhav/crop/drumstick/tamil-nadu/,primary
 "drumstick price in kerala","drumstick kerala rate",en,/mandi-bhav/crop/drumstick/kerala/,primary
 "केरल में सहजन का भाव","rate केरल सहजन",hi,/hi/mandi-bhav/crop/drumstick/kerala/,primary
-"ash gourd price in kerala","ash gourd kerala rate",en,/mandi-bhav/crop/ash-gourd/kerala/,primary
-"केरल में पेठा का भाव","rate केरल पेठा",hi,/hi/mandi-bhav/crop/ash-gourd/kerala/,primary
-"ash gourd price in tamil nadu","ash gourd nadu rate tamil",en,/mandi-bhav/crop/ash-gourd/tamil-nadu/,primary
-"तमिलनाडु में पेठा का भाव","rate तमिलनाडु पेठा",hi,/hi/mandi-bhav/crop/ash-gourd/tamil-nadu/,primary
 "cotton price in gujarat","cotton gujarat rate",en,/mandi-bhav/crop/cotton/gujarat/,primary
 "गुजरात में कपास का भाव","rate कपास गुजरात",hi,/hi/mandi-bhav/crop/cotton/gujarat/,primary
 "cotton price in telangana","cotton rate telangana",en,/mandi-bhav/crop/cotton/telangana/,primary
@@ -1401,6 +1401,10 @@ query,normalised,lang,owner_url,kind
 "महाराष्ट्र में कपास का भाव","rate कपास महाराष्ट्र",hi,/hi/mandi-bhav/crop/cotton/maharashtra/,primary
 "cotton price in madhya pradesh","cotton madhya pradesh rate",en,/mandi-bhav/crop/cotton/madhya-pradesh/,primary
 "मध्य प्रदेश में कपास का भाव","rate कपास प्रदेश मध्य",hi,/hi/mandi-bhav/crop/cotton/madhya-pradesh/,primary
+"ash gourd price in kerala","ash gourd kerala rate",en,/mandi-bhav/crop/ash-gourd/kerala/,primary
+"केरल में पेठा का भाव","rate केरल पेठा",hi,/hi/mandi-bhav/crop/ash-gourd/kerala/,primary
+"ash gourd price in tamil nadu","ash gourd nadu rate tamil",en,/mandi-bhav/crop/ash-gourd/tamil-nadu/,primary
+"तमिलनाडु में पेठा का भाव","rate तमिलनाडु पेठा",hi,/hi/mandi-bhav/crop/ash-gourd/tamil-nadu/,primary
 "urad price in gujarat","gujarat rate urad",en,/mandi-bhav/crop/urad/gujarat/,primary
 "गुजरात में उड़द का भाव","rate उड़द गुजरात",hi,/hi/mandi-bhav/crop/urad/gujarat/,primary
 "urad price in madhya pradesh","madhya pradesh rate urad",en,/mandi-bhav/crop/urad/madhya-pradesh/,primary
@@ -1413,22 +1417,22 @@ query,normalised,lang,owner_url,kind
 "केरल में लोबिया का भाव","rate केरल लोबिया",hi,/hi/mandi-bhav/crop/cowpea/kerala/,primary
 "cowpea price in tamil nadu","cowpea nadu rate tamil",en,/mandi-bhav/crop/cowpea/tamil-nadu/,primary
 "तमिलनाडु में लोबिया का भाव","rate तमिलनाडु लोबिया",hi,/hi/mandi-bhav/crop/cowpea/tamil-nadu/,primary
-"rice price in west bengal","bengal rate rice west",en,/mandi-bhav/crop/rice/west-bengal/,primary
-"पश्चिम बंगाल में चावल का भाव","rate चावल पश्चिम बंगाल",hi,/hi/mandi-bhav/crop/rice/west-bengal/,primary
 "rice price in uttar pradesh","pradesh rate rice uttar",en,/mandi-bhav/crop/rice/uttar-pradesh/,primary
 "उत्तर प्रदेश में चावल का भाव","rate उत्तर चावल प्रदेश",hi,/hi/mandi-bhav/crop/rice/uttar-pradesh/,primary
-"spring onion price in tamil nadu","nadu onion rate spring tamil",en,/mandi-bhav/crop/spring-onion/tamil-nadu/,primary
-"तमिलनाडु में हरा प्याज़ का भाव","rate तमिलनाडु प्याज़ हरा",hi,/hi/mandi-bhav/crop/spring-onion/tamil-nadu/,primary
+"rice price in west bengal","bengal rate rice west",en,/mandi-bhav/crop/rice/west-bengal/,primary
+"पश्चिम बंगाल में चावल का भाव","rate चावल पश्चिम बंगाल",hi,/hi/mandi-bhav/crop/rice/west-bengal/,primary
 "bajra price in maharashtra","bajra maharashtra rate",en,/mandi-bhav/crop/bajra/maharashtra/,primary
 "महाराष्ट्र में बाजरा का भाव","rate बाजरा महाराष्ट्र",hi,/hi/mandi-bhav/crop/bajra/maharashtra/,primary
 "bajra price in gujarat","bajra gujarat rate",en,/mandi-bhav/crop/bajra/gujarat/,primary
 "गुजरात में बाजरा का भाव","rate गुजरात बाजरा",hi,/hi/mandi-bhav/crop/bajra/gujarat/,primary
 "bajra price in uttar pradesh","bajra pradesh rate uttar",en,/mandi-bhav/crop/bajra/uttar-pradesh/,primary
 "उत्तर प्रदेश में बाजरा का भाव","rate उत्तर प्रदेश बाजरा",hi,/hi/mandi-bhav/crop/bajra/uttar-pradesh/,primary
-"apple price in haryana","apple haryana rate",en,/mandi-bhav/crop/apple/haryana/,primary
-"हरियाणा में सेब का भाव","rate सेब हरियाणा",hi,/hi/mandi-bhav/crop/apple/haryana/,primary
+"spring onion price in tamil nadu","nadu onion rate spring tamil",en,/mandi-bhav/crop/spring-onion/tamil-nadu/,primary
+"तमिलनाडु में हरा प्याज़ का भाव","rate तमिलनाडु प्याज़ हरा",hi,/hi/mandi-bhav/crop/spring-onion/tamil-nadu/,primary
 "apple price in punjab","apple punjab rate",en,/mandi-bhav/crop/apple/punjab/,primary
 "पंजाब में सेब का भाव","rate पंजाब सेब",hi,/hi/mandi-bhav/crop/apple/punjab/,primary
+"apple price in haryana","apple haryana rate",en,/mandi-bhav/crop/apple/haryana/,primary
+"हरियाणा में सेब का भाव","rate सेब हरियाणा",hi,/hi/mandi-bhav/crop/apple/haryana/,primary
 "mustard price in rajasthan","mustard rajasthan rate",en,/mandi-bhav/crop/mustard/rajasthan/,primary
 "राजस्थान में सरसों का भाव","rate राजस्थान सरसों",hi,/hi/mandi-bhav/crop/mustard/rajasthan/,primary
 "mustard price in madhya pradesh","madhya mustard pradesh rate",en,/mandi-bhav/crop/mustard/madhya-pradesh/,primary
@@ -1439,12 +1443,12 @@ query,normalised,lang,owner_url,kind
 "तमिलनाडु में पुदीना का भाव","rate तमिलनाडु पुदीना",hi,/hi/mandi-bhav/crop/mint/tamil-nadu/,primary
 "sweet potato price in tamil nadu","nadu potato rate sweet tamil",en,/mandi-bhav/crop/sweet-potato/tamil-nadu/,primary
 "तमिलनाडु में शकरकंद का भाव","rate तमिलनाडु शकरकंद",hi,/hi/mandi-bhav/crop/sweet-potato/tamil-nadu/,primary
-"elephant yam price in kerala","elephant kerala rate yam",en,/mandi-bhav/crop/elephant-yam/kerala/,primary
-"केरल में जमीकंद का भाव","rate केरल जमीकंद",hi,/hi/mandi-bhav/crop/elephant-yam/kerala/,primary
-"elephant yam price in tamil nadu","elephant nadu rate tamil yam",en,/mandi-bhav/crop/elephant-yam/tamil-nadu/,primary
-"तमिलनाडु में जमीकंद का भाव","rate जमीकंद तमिलनाडु",hi,/hi/mandi-bhav/crop/elephant-yam/tamil-nadu/,primary
 "ivy gourd price in tamil nadu","gourd ivy nadu rate tamil",en,/mandi-bhav/crop/ivy-gourd/tamil-nadu/,primary
 "तमिलनाडु में कुंदरू का भाव","rate कुंदरू तमिलनाडु",hi,/hi/mandi-bhav/crop/ivy-gourd/tamil-nadu/,primary
+"elephant yam price in tamil nadu","elephant nadu rate tamil yam",en,/mandi-bhav/crop/elephant-yam/tamil-nadu/,primary
+"तमिलनाडु में जमीकंद का भाव","rate जमीकंद तमिलनाडु",hi,/hi/mandi-bhav/crop/elephant-yam/tamil-nadu/,primary
+"elephant yam price in kerala","elephant kerala rate yam",en,/mandi-bhav/crop/elephant-yam/kerala/,primary
+"केरल में जमीकंद का भाव","rate केरल जमीकंद",hi,/hi/mandi-bhav/crop/elephant-yam/kerala/,primary
 "pomegranate price in tamil nadu","nadu pomegranate rate tamil",en,/mandi-bhav/crop/pomegranate/tamil-nadu/,primary
 "तमिलनाडु में अनार का भाव","rate अनार तमिलनाडु",hi,/hi/mandi-bhav/crop/pomegranate/tamil-nadu/,primary
 "sapota price in tamil nadu","nadu rate sapota tamil",en,/mandi-bhav/crop/sapota/tamil-nadu/,primary
@@ -1459,12 +1463,12 @@ query,normalised,lang,owner_url,kind
 "तमिलनाडु में कसावा का भाव","rate कसावा तमिलनाडु",hi,/hi/mandi-bhav/crop/tapioca/tamil-nadu/,primary
 "chow chow price in tamil nadu","chow chow nadu rate tamil",en,/mandi-bhav/crop/chow-chow/tamil-nadu/,primary
 "तमिलनाडु में चाऊ चाऊ का भाव","rate चाऊ चाऊ तमिलनाडु",hi,/hi/mandi-bhav/crop/chow-chow/tamil-nadu/,primary
+"jowar price in maharashtra","jowar maharashtra rate",en,/mandi-bhav/crop/jowar/maharashtra/,primary
+"महाराष्ट्र में ज्वार का भाव","rate ज्वार महाराष्ट्र",hi,/hi/mandi-bhav/crop/jowar/maharashtra/,primary
 "colocasia price in tamil nadu","colocasia nadu rate tamil",en,/mandi-bhav/crop/colocasia/tamil-nadu/,primary
 "तमिलनाडु में अरबी का भाव","rate अरबी तमिलनाडु",hi,/hi/mandi-bhav/crop/colocasia/tamil-nadu/,primary
 "colocasia price in kerala","colocasia kerala rate",en,/mandi-bhav/crop/colocasia/kerala/,primary
 "केरल में अरबी का भाव","rate अरबी केरल",hi,/hi/mandi-bhav/crop/colocasia/kerala/,primary
-"jowar price in maharashtra","jowar maharashtra rate",en,/mandi-bhav/crop/jowar/maharashtra/,primary
-"महाराष्ट्र में ज्वार का भाव","rate ज्वार महाराष्ट्र",hi,/hi/mandi-bhav/crop/jowar/maharashtra/,primary
 "spinach price in punjab","punjab rate spinach",en,/mandi-bhav/crop/spinach/punjab/,primary
 "पंजाब में पालक का भाव","rate पंजाब पालक",hi,/hi/mandi-bhav/crop/spinach/punjab/,primary
 "mosambi price in tamil nadu","mosambi nadu rate tamil",en,/mandi-bhav/crop/mosambi/tamil-nadu/,primary
@@ -1580,3 +1584,89 @@ query,normalised,lang,owner_url,kind
 "BSE छुट्टियां 2027","2027 bse holiday",hi,/hi/stock-market-holidays/,secondary
 "बैंक कार्य दिवस कैलकुलेटर","bank calculator कार्य दिवस",hi,/hi/working-days-calculator/,primary
 "कार्य दिवस गिनती","कार्य गिनती दिवस",hi,/hi/working-days-calculator/,secondary
+"free file tools online","file free online tools",en,/file-tools/,primary
+"online pdf and image tools","image online pdf tools",en,/file-tools/,secondary
+"compress image online","compress image online",en,/image-compressor/,primary
+"reduce photo size in kb","kb photo reduce size",en,/image-compressor/,secondary
+"image compressor","compressor image",en,/image-compressor/,secondary
+"resize image online","image online resize",en,/image-resizer/,primary
+"change photo size in pixels","change photo pixels size",en,/image-resizer/,secondary
+"image resizer","image resizer",en,/image-resizer/,secondary
+"image converter","converter image",en,/image-converter/,primary
+"jpg to png converter","converter jpg png",en,/image-converter/,secondary
+"png to jpg converter","converter jpg png",en,/image-converter/,secondary
+"merge pdf files","files merge pdf",en,/merge-pdf/,primary
+"combine pdf online","combine online pdf",en,/merge-pdf/,secondary
+"join pdf","join pdf",en,/merge-pdf/,secondary
+"split pdf","pdf split",en,/split-pdf/,primary
+"extract pages from pdf","extract from pages pdf",en,/split-pdf/,secondary
+"separate pdf pages","pages pdf separate",en,/split-pdf/,secondary
+"jpg to pdf converter","converter jpg pdf",en,/jpg-to-pdf/,primary
+"photo to pdf","pdf photo",en,/jpg-to-pdf/,secondary
+"convert image to pdf","convert image pdf",en,/jpg-to-pdf/,secondary
+"csv to excel converter","converter csv excel",en,/csv-to-excel/,primary
+"csv to xlsx file","csv file xlsx",en,/csv-to-excel/,secondary
+"open csv in excel","csv excel open",en,/csv-to-excel/,secondary
+"save excel as csv","as csv excel save",en,/excel-to-csv/,primary
+"xlsx file to csv online","csv file online xlsx",en,/excel-to-csv/,secondary
+"export excel sheet to csv","csv excel export sheet",en,/excel-to-csv/,secondary
+"city weather forecast","city forecast weather",en,/weather/,primary
+"weather today india","india weather",en,/weather/,secondary
+"places to visit this month in india","india month places this visit",en,/places-to-visit-this-month/,primary
+"best time to visit india","best india time visit",en,/places-to-visit-this-month/,secondary
+"best mandi price today","best mandi rate",en,/best-mandi-price/,primary
+"highest mandi rate today","highest mandi rate",en,/best-mandi-price/,secondary
+"ipo date reminder","date ipo reminder",en,/ipo-reminder/,primary
+"ipo allotment reminder","allotment ipo reminder",en,/ipo-reminder/,secondary
+"government schemes list","government list schemes",en,/government-schemes/,primary
+"sarkari yojana","sarkari yojana",en,/government-schemes/,secondary
+"scheme eligibility checker","checker eligibility scheme",en,/scheme-eligibility-checker/,primary
+"am i eligible for government schemes","am eligible government i schemes",en,/scheme-eligibility-checker/,secondary
+"pm-kisan","kisan pm",en,/government-schemes/pm-kisan/,primary
+"pm ujjwala yojana","pm ujjwala yojana",en,/government-schemes/pm-ujjwala-yojana/,primary
+"atal pension yojana","atal pension yojana",en,/government-schemes/atal-pension-yojana/,primary
+"pm mudra yojana","mudra pm yojana",en,/government-schemes/pm-mudra-yojana/,primary
+"pm vishwakarma","pm vishwakarma",en,/government-schemes/pm-vishwakarma/,primary
+"मुफ़्त फ़ाइल टूल ऑनलाइन","ऑनलाइन टूल फ़ाइल मुफ़्त",hi,/hi/file-tools/,primary
+"पीडीएफ और इमेज टूल","इमेज टूल पीडीएफ",hi,/hi/file-tools/,secondary
+"फोटो का साइज़ कम करें","कम करें फोटो साइज़",hi,/hi/image-compressor/,primary
+"इमेज कंप्रेस ऑनलाइन","इमेज ऑनलाइन कंप्रेस",hi,/hi/image-compressor/,secondary
+"फोटो kb में छोटी करें","kb करें छोटी फोटो",hi,/hi/image-compressor/,secondary
+"फोटो का साइज़ बदलें","फोटो बदलें साइज़",hi,/hi/image-resizer/,primary
+"फोटो पिक्सल में बदलें","पिक्सल फोटो बदलें",hi,/hi/image-resizer/,secondary
+"इमेज रीसाइज़ ऑनलाइन","इमेज ऑनलाइन रीसाइज़",hi,/hi/image-resizer/,secondary
+"इमेज कन्वर्टर","इमेज कन्वर्टर",hi,/hi/image-converter/,primary
+"jpg से png","jpg png",hi,/hi/image-converter/,secondary
+"png से jpg कन्वर्टर","jpg png कन्वर्टर",hi,/hi/image-converter/,secondary
+"पीडीएफ जोड़ें","जोड़ें पीडीएफ",hi,/hi/merge-pdf/,primary
+"पीडीएफ मर्ज ऑनलाइन","ऑनलाइन पीडीएफ मर्ज",hi,/hi/merge-pdf/,secondary
+"कई पीडीएफ एक में","एक कई पीडीएफ",hi,/hi/merge-pdf/,secondary
+"पीडीएफ के पेज अलग करें","अलग करें पीडीएफ पेज",hi,/hi/split-pdf/,primary
+"पीडीएफ से पेज निकालें","निकालें पीडीएफ पेज",hi,/hi/split-pdf/,secondary
+"पीडीएफ स्प्लिट","पीडीएफ स्प्लिट",hi,/hi/split-pdf/,secondary
+"फोटो से पीडीएफ बनाएं","पीडीएफ फोटो बनाएं",hi,/hi/jpg-to-pdf/,primary
+"jpg to pdf","jpg pdf",hi,/hi/jpg-to-pdf/,secondary
+"इमेज को पीडीएफ में बदलें","इमेज पीडीएफ बदलें",hi,/hi/jpg-to-pdf/,secondary
+"सीएसवी से एक्सेल बनाएं","एक्सेल बनाएं सीएसवी",hi,/hi/csv-to-excel/,primary
+"csv फ़ाइल से एक्सेल वर्कबुक","csv एक्सेल फ़ाइल वर्कबुक",hi,/hi/csv-to-excel/,secondary
+"csv फ़ाइल एक्सेल में खोलें","csv एक्सेल खोलें फ़ाइल",hi,/hi/csv-to-excel/,secondary
+"एक्सेल को सीएसवी में बदलें","एक्सेल बदलें सीएसवी",hi,/hi/excel-to-csv/,primary
+"xlsx फ़ाइल csv में","csv xlsx फ़ाइल",hi,/hi/excel-to-csv/,secondary
+"एक्सेल फ़ाइल csv में बदलें","csv एक्सेल फ़ाइल बदलें",hi,/hi/excel-to-csv/,secondary
+"मौसम का पूर्वानुमान","पूर्वानुमान मौसम",hi,/hi/weather/,primary
+"आज का मौसम","मौसम",hi,/hi/weather/,secondary
+"इस महीने कहां घूमें","इस कहां घूमें महीने",hi,/hi/places-to-visit-this-month/,primary
+"घूमने का सबसे अच्छा समय","अच्छा घूमने सबसे समय",hi,/hi/places-to-visit-this-month/,secondary
+"सबसे अच्छा मंडी भाव","mandi rate अच्छा सबसे",hi,/hi/best-mandi-price/,primary
+"आज का सबसे ऊंचा मंडी भाव","mandi rate ऊंचा सबसे",hi,/hi/best-mandi-price/,secondary
+"आईपीओ तारीख रिमाइंडर","ipo तारीख रिमाइंडर",hi,/hi/ipo-reminder/,primary
+"आईपीओ अलॉटमेंट रिमाइंडर","ipo अलॉटमेंट रिमाइंडर",hi,/hi/ipo-reminder/,secondary
+"सरकारी योजनाएं","योजनाएं सरकारी",hi,/hi/government-schemes/,primary
+"सरकारी योजना सूची","योजना सरकारी सूची",hi,/hi/government-schemes/,secondary
+"योजना पात्रता जांच","जांच पात्रता योजना",hi,/hi/scheme-eligibility-checker/,primary
+"क्या मैं सरकारी योजना के लिए पात्र हूं","पात्र मैं योजना लिए सरकारी हूं",hi,/hi/scheme-eligibility-checker/,secondary
+"पीएम-किसान सम्मान निधि","किसान निधि पीएम सम्मान",hi,/hi/government-schemes/pm-kisan/,primary
+"प्रधानमंत्री उज्ज्वला योजना","उज्ज्वला प्रधानमंत्री योजना",hi,/hi/government-schemes/pm-ujjwala-yojana/,primary
+"अटल पेंशन योजना","अटल पेंशन योजना",hi,/hi/government-schemes/atal-pension-yojana/,primary
+"प्रधानमंत्री मुद्रा योजना","प्रधानमंत्री मुद्रा योजना",hi,/hi/government-schemes/pm-mudra-yojana/,primary
+"पीएम विश्वकर्मा योजना","पीएम योजना विश्वकर्मा",hi,/hi/government-schemes/pm-vishwakarma/,primary

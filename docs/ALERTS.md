@@ -24,3 +24,8 @@
 
 ## Posting the video to YouTube Shorts or Instagram
 The video file is public at `https://bhavnama.in/card/today.mp4` after every deploy. Uploading it to a YouTube or Instagram channel needs that channel's own login, so it is not automated. The Telegram channel gets it automatically.
+
+## Rain and IPO alerts (added 30 Dec 2026)
+- `kind: rain` (name, lat, lng) persists. When the check runs, the Worker asks Open-Meteo for today's and tomorrow's rain chance and messages the chat if either is 60% or more, at most once per IST day (`lastFired`).
+- `kind: ipo` (name, event open/close/allotment/listing, date) fires on that IST date and is then deleted. The date cannot be in the past.
+- Limit is 8 alerts per chat across all kinds. Pages: `/weather/` and `/ipo-reminder/`.

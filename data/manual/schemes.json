@@ -1,0 +1,379 @@
+{
+  "checked_on": "2026-12-30",
+  "schemes": [
+    {
+      "slug": "pm-kisan",
+      "name": "PM-KISAN",
+      "name_hi": "पीएम-किसान सम्मान निधि",
+      "category": "farmer",
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "benefit_en": "Income support of ₹6,000 per year, paid in three equal instalments, to land-holding farmer families.",
+      "benefit_hi": "भूमिधारक किसान परिवारों को हर साल ₹6,000 की आय सहायता, तीन बराबर किस्तों में।",
+      "benefit_amount_inr": 6000,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "any",
+        "max_income_inr": null,
+        "occupations": [
+          "farmer"
+        ],
+        "needs_bank_account": true,
+        "notes_en": "The scheme has an exclusion list for certain categories; it is published on the official site. eKYC is mandatory for registered farmers.",
+        "notes_hi": "योजना में कुछ श्रेणियों के लिए बहिष्करण सूची है, जो आधिकारिक साइट पर है। पंजीकृत किसानों के लिए eKYC अनिवार्य है।"
+      },
+      "who_en": [
+        "A land-holding farmer family. For this scheme a family means husband, wife and minor children.",
+        "The family must not fall under the exclusion criteria published by the scheme."
+      ],
+      "who_hi": [
+        "भूमिधारक किसान परिवार। इस योजना में परिवार का मतलब पति, पत्नी और नाबालिग बच्चे हैं।",
+        "परिवार योजना की बहिष्करण शर्तों में नहीं आना चाहिए।"
+      ],
+      "documents_en": [
+        "Aadhaar",
+        "Land ownership record",
+        "Bank account details"
+      ],
+      "documents_hi": [
+        "आधार",
+        "ज़मीन के मालिकाना हक का रिकॉर्ड",
+        "बैंक खाते की जानकारी"
+      ],
+      "how_to_apply_en": "Register as a new farmer on the PM-KISAN portal, or through a Common Service Centre, and complete eKYC. You can check your status on the same portal.",
+      "how_to_apply_hi": "PM-KISAN पोर्टल पर नए किसान के रूप में, या कॉमन सर्विस सेंटर से, पंजीकरण करें और eKYC पूरा करें। स्थिति उसी पोर्टल पर देखी जा सकती है।",
+      "official_url": "https://pmkisan.gov.in/",
+      "apply_url": "https://pmkisan.gov.in/",
+      "last_date": null,
+      "source_url": "https://pmkisan.gov.in/",
+      "source_note": "Home page read 30 Dec 2026: ₹6,000/year in three equal instalments, land-holding farmer families, family = husband, wife, minor children, eKYC mandatory. Document list is the standard registration set and is not itemised on the home page; the exclusion list is on the site's Scheme Exclusion page and is not copied here."
+    },
+    {
+      "slug": "ayushman-bharat-pm-jay",
+      "name": "Ayushman Bharat PM-JAY",
+      "name_hi": "प्रधानमंत्री जन आरोग्य योजना (आयुष्मान भारत)",
+      "category": "health",
+      "ministry": null,
+      "benefit_en": null,
+      "benefit_hi": null,
+      "benefit_amount_inr": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": null,
+        "notes_en": null,
+        "notes_hi": null
+      },
+      "who_en": [],
+      "who_hi": [],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": null,
+      "how_to_apply_hi": null,
+      "official_url": "https://pmjay.gov.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": null,
+      "source_note": "NOT VERIFIED. pmjay.gov.in failed (certificate error, then 30s timeout); mera.pmjay.gov.in failed (DNS); nha.gov.in/PM-JAY loaded but returned only the title 'Integrated Portal' with no scheme text. Search snippets mention Rs 5 lakh per family per year, but those are secondary pages and are not used. All fields left null."
+    },
+    {
+      "slug": "pm-awas-yojana-gramin",
+      "name": "PM Awas Yojana (Gramin)",
+      "name_hi": "प्रधानमंत्री आवास योजना (ग्रामीण)",
+      "category": "housing",
+      "ministry": null,
+      "benefit_en": null,
+      "benefit_hi": null,
+      "benefit_amount_inr": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": null,
+        "notes_en": null,
+        "notes_hi": null
+      },
+      "who_en": [],
+      "who_hi": [],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": null,
+      "how_to_apply_hi": null,
+      "official_url": "https://pmayg.nic.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": null,
+      "source_note": "NOT VERIFIED. pmayg.nic.in failed (DNS not found on the first and second tries); the /netiay path also failed (DNS). No value taken from memory. All fields left null."
+    },
+    {
+      "slug": "pm-ujjwala-yojana",
+      "name": "PM Ujjwala Yojana",
+      "name_hi": "प्रधानमंत्री उज्ज्वला योजना",
+      "category": "women",
+      "ministry": null,
+      "benefit_en": "Government gives cash assistance of Rs 2,050 for a 14.2 kg LPG connection, or Rs 1,300 for a 5 kg connection.",
+      "benefit_hi": "14.2 किलो एलपीजी कनेक्शन पर सरकार ₹2,050 और 5 किलो कनेक्शन पर ₹1,300 नकद सहायता देती है।",
+      "benefit_amount_inr": 2050,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "gender": "female",
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": true,
+        "notes_en": "No other LPG connection from any OMC may exist in the household. The household must be poor, shown by a deprivation declaration. No income limit is stated on the page.",
+        "notes_hi": "घर में किसी और ओएमसी का एलपीजी कनेक्शन नहीं होना चाहिए। परिवार गरीब हो, यह वंचना घोषणा-पत्र से दिखाना होगा। पेज पर आय सीमा नहीं लिखी है।"
+      },
+      "who_en": [
+        "Adult woman, 18 years or older",
+        "No other LPG connection in the household",
+        "Poor household, shown by the deprivation declaration"
+      ],
+      "who_hi": [
+        "18 वर्ष या उससे अधिक आयु की वयस्क महिला",
+        "घर में किसी और एलपीजी कनेक्शन का न होना",
+        "गरीब परिवार, जो वंचना घोषणा-पत्र से दिखे"
+      ],
+      "documents_en": [
+        "KYC application form",
+        "Aadhaar of the applicant",
+        "Proof of address (only if the Aadhaar address is different from the current residence)",
+        "Ration card or state document for family composition (or self-declaration for migrants)",
+        "Aadhaar of adult family members listed in the ration card or state document",
+        "Bank passbook copy or cancelled cheque",
+        "Deprivation declaration"
+      ],
+      "documents_hi": [
+        "केवाईसी आवेदन फॉर्म",
+        "आवेदक का आधार",
+        "पते का प्रमाण (केवल तब, जब आधार का पता वर्तमान निवास से अलग हो)",
+        "राशन कार्ड या परिवार की संरचना का राज्य सरकार का दस्तावेज़ (प्रवासियों के लिए स्व-घोषणा)",
+        "राशन कार्ड या राज्य दस्तावेज़ में दर्ज वयस्क परिवार सदस्यों के आधार",
+        "बैंक पासबुक की कॉपी या रद्द चेक",
+        "वंचना घोषणा-पत्र"
+      ],
+      "how_to_apply_en": "Apply on the portal of your LPG company: Indane (cx.indianoil.in), Bharat Gas (my.ebharatgas.com) or HP Gas (myhpgas.in). You can also submit the KYC form and deprivation declaration to your nearest LPG distributor.",
+      "how_to_apply_hi": "अपनी एलपीजी कंपनी के पोर्टल पर आवेदन करें: इंडेन (cx.indianoil.in), भारत गैस (my.ebharatgas.com) या एचपी गैस (myhpgas.in)। या केवाईसी फॉर्म और वंचना घोषणा-पत्र अपने नज़दीकी एलपीजी वितरक को जमा करें।",
+      "official_url": "https://www.pmuy.gov.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": "https://www.pmuy.gov.in/",
+      "source_note": "pmuy.gov.in home page, sections 'Eligibility Criteria', 'PMUY Benefits', 'Documents Required', 'How to Apply'. Read via WebFetch. Not verified: ministry name (not on the page read), last_date (none stated). apply_url null because three OMC portals apply. Page says the free first refill and stove come from OMCs, not from government cash."
+    },
+    {
+      "slug": "atal-pension-yojana",
+      "name": "Atal Pension Yojana",
+      "name_hi": "अटल पेंशन योजना",
+      "category": "pension",
+      "ministry": null,
+      "benefit_en": "Guaranteed monthly pension of Rs 1,000 to Rs 5,000 after age 60, based on the contribution chosen.",
+      "benefit_hi": "60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 प्रति माह तक की गारंटीड पेंशन, जमा किए गए योगदान के अनुसार।",
+      "benefit_amount_inr": 5000,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 40,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": true,
+        "notes_en": "Indian citizens with a savings bank account in a bank or Department of Posts. Anyone who is or has been an income-tax payer cannot join (from 1 October 2022). No income limit as such is stated.",
+        "notes_hi": "भारत के नागरिक, जिनका बैंक या डाकघर में बचत खाता हो। जो व्यक्ति आयकर दाता है या रहा है, वह इस योजना में शामिल नहीं हो सकता (1 अक्टूबर 2022 से)। कोई आय सीमा अलग से नहीं लिखी है।"
+      },
+      "who_en": [
+        "Indian citizens aged 18 to 40",
+        "Holders of a savings bank account",
+        "Not an income-tax payer (current or past)"
+      ],
+      "who_hi": [
+        "18 से 40 वर्ष के भारतीय नागरिक",
+        "बचत बैंक खाते वाले व्यक्ति",
+        "आयकर दाता (वर्तमान या पूर्व) न हों"
+      ],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": "Join at a bank branch or post office by filling the APY registration form and submitting it there. You can also join online through eAPY.",
+      "how_to_apply_hi": "बैंक शाखा या डाकघर में APY पंजीकरण फॉर्म भरकर जमा करें। ऑनलाइन जुड़ने के लिए eAPY का उपयोग करें।",
+      "official_url": "https://www.pfrda.org.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": "https://www.pfrda.org.in/schemes/atal-pension-yojana-apy",
+      "source_note": "pfrda.org.in APY scheme page, section 'Features of APY' (pension slabs Rs 1,000 to 5,000 per month, payable after 60), 'Eligibility & Administration' (age 18 to 40, bank account, income-tax exclusion from 1 Oct 2022), 'Join APY' (offline and eAPY). benefit_amount_inr = 5000 is the maximum slab. Documents not listed on the page, so the arrays are empty. Ministry not stated on the page read, so null. The eAPY/NSDL page could not be read (DNS failure), so apply_url is null."
+    },
+    {
+      "slug": "pm-mudra-yojana",
+      "name": "PM Mudra Yojana",
+      "name_hi": "प्रधानमंत्री मुद्रा योजना",
+      "category": "business",
+      "ministry": "Ministry of Finance (MUDRA)",
+      "benefit_en": "Small business loans up to ₹10 lakh (₹20 lakh for those who repaid a previous Tarun loan) in four stages: Shishu up to ₹50,000, Kishor ₹50,000 to ₹5 lakh, Tarun ₹5 to ₹10 lakh, TarunPlus ₹10 to ₹20 lakh.",
+      "benefit_hi": "छोटे कारोबार के लिए ₹10 लाख तक का ऋण (पिछला तरुण ऋण चुकाने वालों के लिए ₹20 लाख तक), चार चरणों में: शिशु ₹50,000 तक, किशोर ₹50,000 से ₹5 लाख, तरुण ₹5 से ₹10 लाख, तरुणप्लस ₹10 से ₹20 लाख।",
+      "benefit_amount_inr": 2000000,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "any",
+        "max_income_inr": null,
+        "occupations": [
+          "business"
+        ],
+        "needs_bank_account": null,
+        "notes_en": "For non-corporate, non-farm small and micro enterprises. MUDRA is a refinancing institution and does not lend directly to individuals; loans come from banks, NBFCs and MFIs.",
+        "notes_hi": "गैर-कॉर्पोरेट, गैर-कृषि छोटे और सूक्ष्म उद्यमों के लिए। MUDRA सीधे लोगों को ऋण नहीं देता; ऋण बैंक, NBFC और MFI देते हैं।"
+      },
+      "who_en": [
+        "Owners of non-corporate, non-farm micro and small enterprises, such as shops, small manufacturing, services and food units."
+      ],
+      "who_hi": [
+        "गैर-कॉर्पोरेट, गैर-कृषि सूक्ष्म और छोटे उद्यमों के मालिक, जैसे दुकान, छोटा उत्पादन, सेवा और खाने-पीने की इकाइयां।"
+      ],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": "Apply with a bank, NBFC or microfinance institution that offers the scheme, or online on the Udyami Mitra portal.",
+      "how_to_apply_hi": "योजना देने वाले बैंक, NBFC या माइक्रोफाइनेंस संस्था में, या उद्यमी मित्र पोर्टल पर ऑनलाइन आवेदन करें।",
+      "official_url": "https://www.mudra.org.in/",
+      "apply_url": "https://www.udyamimitra.in/",
+      "last_date": null,
+      "source_url": "https://www.mudra.org.in/",
+      "source_note": "Home page read 30 Dec 2026: loan stages and limits, non-corporate non-farm micro/small enterprises, refinancing role, application through lenders or udyamimitra.in. Document list and age limits are not on the home page, so they are left empty/null."
+    },
+    {
+      "slug": "sukanya-samriddhi-yojana",
+      "name": "Sukanya Samriddhi Yojana",
+      "name_hi": "सुकन्या समृद्धि योजना",
+      "category": "women",
+      "ministry": null,
+      "benefit_en": null,
+      "benefit_hi": null,
+      "benefit_amount_inr": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": null,
+        "notes_en": null,
+        "notes_hi": null
+      },
+      "who_en": [],
+      "who_hi": [],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": null,
+      "how_to_apply_hi": null,
+      "official_url": "https://www.indiapost.gov.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": null,
+      "source_note": "PARTIALLY CHECKED, NOT USABLE. indiapost.gov.in/banking-services/savings loaded and shows the SSA rate as 8.2% per annum, yearly compounded, 'Last Updated On 28.12.2026', but the page does not name the quarter. The rate is not a field in this schema, so nothing is filled. Eligibility, deposit limits and maturity rules could not be read: the NSIIndia rules PDF and the NSIIndia page failed on certificate error, and the India Post SSA page returned 404. Search snippets gave age 0-10 to open, Rs 250 minimum and Rs 1,50,000 maximum per year, and 21 years maturity, but those are not official pages read, so they are not used."
+    },
+    {
+      "slug": "pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana",
+      "name_hi": "प्रधानमंत्री सुरक्षा बीमा योजना",
+      "category": "insurance",
+      "ministry": null,
+      "benefit_en": null,
+      "benefit_hi": null,
+      "benefit_amount_inr": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": null,
+        "notes_en": null,
+        "notes_hi": null
+      },
+      "who_en": [],
+      "who_hi": [],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": null,
+      "how_to_apply_hi": null,
+      "official_url": "https://jansuraksha.gov.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": null,
+      "source_note": "NOT VERIFIED. jansuraksha.gov.in failed (certificate error), and the PMSBY rules PDF and FAQ PDF on jansuraksha.gov.in also failed with the same error. Search snippets gave Rs 20 per year and Rs 2 lakh cover, age 18 to 70, but those are not official pages read, so they are not used. All fields left null."
+    },
+    {
+      "slug": "pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+      "name_hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+      "category": "insurance",
+      "ministry": null,
+      "benefit_en": null,
+      "benefit_hi": null,
+      "benefit_amount_inr": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": null,
+        "needs_bank_account": null,
+        "notes_en": null,
+        "notes_hi": null
+      },
+      "who_en": [],
+      "who_hi": [],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": null,
+      "how_to_apply_hi": null,
+      "official_url": "https://jansuraksha.gov.in/",
+      "apply_url": null,
+      "last_date": null,
+      "source_url": null,
+      "source_note": "NOT VERIFIED. jansuraksha.gov.in failed (certificate error on every try). No official page for PMJJBY was read. All fields left null."
+    },
+    {
+      "slug": "pm-vishwakarma",
+      "name": "PM Vishwakarma",
+      "name_hi": "पीएम विश्वकर्मा योजना",
+      "category": "artisan",
+      "ministry": null,
+      "benefit_en": "Artisans get a Rs 15,000 toolkit grant and collateral-free loans in two tranches: Rs 1 lakh for 18 months and Rs 2 lakh for 30 months.",
+      "benefit_hi": "कारीगरों को ₹15,000 का टूलकिट अनुदान और बिना गारंटी के दो चरणों में ₹1 लाख (18 महीने) और ₹2 लाख (30 महीने) तक का ऋण मिलता है।",
+      "benefit_amount_inr": 15000,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "gender": null,
+        "max_income_inr": null,
+        "occupations": [
+          "artisan"
+        ],
+        "needs_bank_account": null,
+        "notes_en": "Only one member per family (husband, wife and unmarried children) can benefit. Persons in government service and their families are not eligible. Anyone who took a similar credit scheme loan in the past 5 years (examples: PMEGP, PM SVANidhi, Mudra) is excluded. Must be engaged in one of the 18 listed trades on the registration date.",
+        "notes_hi": "हर परिवार (पति, पत्नी और अविवाहित बच्चे) से केवल एक सदस्य को लाभ मिलेगा। सरकारी सेवा में कार्यरत व्यक्ति और उसका परिवार पात्र नहीं है। पिछले 5 वर्षों में इसी तरह की ऋण योजना (जैसे PMEGP, PM SVANidhi, Mudra) का ऋण लिया हो तो पात्र नहीं। पंजीकरण की तारीख पर 18 सूचीबद्ध पारंपरिक व्यवसायों में से किसी में काम करना होगा।"
+      },
+      "who_en": [
+        "Artisans and craftspeople in 18 listed family-based trades, working with hands and tools",
+        "Aged 18 or above on the registration date",
+        "Self-employed, in the unorganised sector"
+      ],
+      "who_hi": [
+        "18 सूचीबद्ध पारिवारिक पारंपरिक व्यवसायों के कारीगर, जो हाथ और औज़ारों से काम करते हैं",
+        "पंजीकरण की तारीख पर 18 वर्ष या उससे अधिक आयु",
+        "असंगठित क्षेत्र में स्व-रोज़गार करने वाले"
+      ],
+      "documents_en": [],
+      "documents_hi": [],
+      "how_to_apply_en": "Register on the official portal pmvishwakarma.gov.in. The portal has a 'How to Register' section with the steps. Documents are not listed on the page read.",
+      "how_to_apply_hi": "आधिकारिक पोर्टल pmvishwakarma.gov.in पर पंजीकरण करें। पोर्टल पर 'How to Register' खंड में चरण दिए गए हैं। पेज पर दस्तावेज़ों की सूची नहीं है।",
+      "official_url": "https://pmvishwakarma.gov.in/",
+      "apply_url": "https://pmvishwakarma.gov.in/",
+      "last_date": null,
+      "source_url": "https://pmvishwakarma.gov.in/",
+      "source_note": "pmvishwakarma.gov.in home page, read via WebFetch: benefits (certificate and ID card, toolkit grant Rs 15,000, loans Rs 1 lakh/18 months and Rs 2 lakh/30 months, 5% concessional rate), 'Eligibility Criteria' and 'Exclusions' sections, 'Eligible Trades'. Documents not on the page, so empty arrays. Ministry not stated on the page read, so null. Search snippets saying 'loan up to Rs 3 lakh' were rejected because the official page does not say that. gov.in/myscheme pages were not used."
+    }
+  ]
+}

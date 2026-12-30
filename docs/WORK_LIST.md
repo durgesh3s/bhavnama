@@ -30,12 +30,18 @@ Rules for all items:
 - [x] **B6. Daily 15-second video**, built every deploy at `/card/today.mp4` and posted to the Telegram channel automatically. `[owner]` uploading it to YouTube Shorts or Instagram needs those channels' own logins (not automated).
 
 ## C. Phase 2: new sections (each needs unique content)
-- [ ] **C1. File tools (client-side, no upload to a server).** Image compress / resize / convert, PDF merge / split / compress, CSV to Excel and back, DOC to PDF if feasible in the browser. Reuse the VisaPhotoHub image know-how. Roman-Hindi and Hindi titles.
-- [ ] **C2. Weather.** City page with 7-day forecast and rain alert, from the free Open-Meteo API. Shares the "remember my city" setting from B3.
-- [ ] **C3. Schemes + eligibility checker.** Start with 10 well-known schemes. Every amount, date and rule verified against the official site and linked. No copy-paste from other blogs.
-- [ ] **C4. Tourist places by week.** "Where to go this week" per region: weather + season + festivals. Written by hand, not generated in bulk.
-- [ ] **C5. Calculators around existing data.** Gold making charge + GST, gold loan EMI, petrol vs CNG vs EV monthly cost, "highest price near me" for mandi.
-- [ ] **C6. IPO allotment-date reminders** (dates only, no GMP).
+- [x] **C1. File tools (client-side, no upload to a server).** Image compress / resize / convert, PDF merge / split / compress, CSV to Excel and back, DOC to PDF if feasible in the browser. Reuse the VisaPhotoHub image know-how. Roman-Hindi and Hindi titles.
+  - DONE 30 Dec. 8 browser-only tools at /file-tools/ (image compress/resize/convert, PDF merge/split, photos to PDF, CSV<->Excel). Not offered, on purpose: DOC to PDF and PDF compression (cannot be done reliably in a browser).
+- [x] **C2. Weather.** City page with 7-day forecast and rain alert, from the free Open-Meteo API. Shares the "remember my city" setting from B3.
+  - DONE 30 Dec. /weather/ with 7-day forecast, remembered city and a Telegram rain alert (fires when rain chance >= 60% today or tomorrow, at most once a day per chat).
+- [x] **C3. Schemes + eligibility checker.** Start with 10 well-known schemes. Every amount, date and rule verified against the official site and linked. No copy-paste from other blogs.
+  - DONE 30 Dec for the 5 schemes verified on official pages (PM-KISAN, PM Mudra, PM Vishwakarma, Atal Pension, PM Ujjwala) plus the eligibility checker. PM-JAY, PMAY-G, Sukanya Samriddhi, PMSBY and PMJJBY are left out until their official pages can be read; add them in data/manual/schemes.json and they appear automatically.
+- [x] **C4. Tourist places by week.** "Where to go this week" per region: weather + season + festivals. Written by hand, not generated in bulk.
+  - DONE 30 Dec as month-level seasons (16 hand-written places, with live weekly forecast for the current month), not dated festivals.
+- [x] **C5. Calculators around existing data.** Gold making charge + GST, gold loan EMI, petrol vs CNG vs EV monthly cost, "highest price near me" for mandi.
+  - DONE 30 Dec. Gold making charge + GST, gold loan EMI and petrol vs CNG vs EV already existed; the new tool is /best-mandi-price/.
+- [x] **C6. IPO allotment-date reminders** (dates only, no GMP).
+  - DONE 30 Dec. /ipo-reminder/: Telegram reminder on the morning of the open, close, allotment or listing date, plus a calendar (.ics) file. Dates only.
 
 ## D. Later / decision needed
 - [owner] **D1. Sarkari jobs and job alerts.** Earlier decision (24 Dec) was "no sarkari naukri". Very crowded, and a wrong date hurts users. If revived: official notification link on every item, no scraping of competitors, start with 1 category.

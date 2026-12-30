@@ -4,4 +4,5 @@ import { views as gold } from './gold/views';
 import { views as ipo } from './ipo/views';
 import { views as mandi } from './mandi/views';
 import { views as holidays } from './holidays/views';
-export const views: Record<string, any> = { ...site, ...fuel, ...gold, ...ipo, ...mandi, ...holidays };
+import { views as more } from './more/views';
+export const views: Record<string, any> = { ...site, ...fuel, ...gold, ...ipo, ...mandi, ...holidays, ...more };

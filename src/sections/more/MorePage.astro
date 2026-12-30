@@ -1,0 +1,188 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import ShareBar from '../../components/ShareBar.astro';
+import type { PageEntry, Lang } from '../../seo/types';
+import { absUrl, ALERTS_API, ALERT_BOT } from '../../config';
+import { webAppLd } from '../../seo/jsonld';
+interface Props { entry: PageEntry }
+const { entry } = Astro.props;
+const p = entry.props as any;
+const lang: Lang = entry.lang;
+const hi = lang === 'hi';
+const L = (en: string, h: string) => (hi ? h : en);
+const kind: string = p.kind;
+const e2 = kind === 'tool' || kind === 'weather' || kind === 'best-mandi' || kind === 'ipo-reminder' || kind === 'checker'
+  ? { ...entry, jsonld: [...(entry.jsonld ?? []), webAppLd(entry, 'UtilitiesApplication')] } : entry;
+const t = p.tool as { slug: string; kind: string; accept: string } | undefined;
+const tk = t?.kind ?? '';
+const sections: { h: string; p?: string[]; ul?: string[]; ol?: string[] }[] = p.sections ?? [];
+const src = p.source as { url: string; official: string | null; apply: string | null; checked: string } | undefined;
+const SEP = [['auto', L('Detect automatically', 'अपने आप पहचानें')], ['comma', L('Comma (,)', 'कॉमा (,)')], ['semi', L('Semicolon (;)', 'सेमीकोलन (;)')], ['tab', L('Tab', 'टैब')]];
+---
+<Base entry={e2}>
+  <div class="page-head" slot="head"><h1>{entry.h1}</h1><p class="lede">{p.intro}</p></div>
+
+  {kind === 'tools-hub' && (
+    <section aria-labelledby="th-h"><h2 id="th-h">{L('All file tools', 'सभी फ़ाइल टूल')}</h2>
+      <ul class="tool-grid">{p.tools.map((x: any) => <li><a href={x.href}><strong>{x.name}</strong></a><span class="small muted">{x.text}</span></li>)}</ul>
+    </section>
+  )}
+
+  {kind === 'tool' && t && (
+    <section id="tool" class="tool-box" data-kind={tk} data-lang={lang} aria-label={entry.h1}>
+      <label id="t-drop" class="dropzone" for="t-file">
+        <strong>{tk === 'pdf-split' || tk === 'csv-to-xlsx' || tk === 'xlsx-to-csv' ? L('Choose a file', 'फ़ाइल चुनें') : L('Choose files', 'फ़ाइलें चुनें')}</strong>
+        <span class="small muted">{L('or drop them here. Nothing is uploaded.', 'या यहां छोड़ें। कुछ अपलोड नहीं होता।')}</span>
+      </label>
+      <input id="t-file" class="sr" type="file" accept={t.accept} multiple={!(tk === 'pdf-split' || tk === 'csv-to-xlsx' || tk === 'xlsx-to-csv')} />
+      <ul id="t-list" class="tl-list"></ul>
+
+      {tk === 'img-compress' && (
+        <div class="tl-opts">
+          <label>{L('Quality', 'क्वालिटी')}: <output id="t-qv">70</output>%<input id="t-q" type="range" min="10" max="95" value="70" /></label>
+          <label>{L('Limit width to (px, optional)', 'चौड़ाई सीमा (px, वैकल्पिक)')}<input id="t-maxw" type="number" inputmode="numeric" min="16" placeholder="1600" /></label>
+          <label>{L('Output format', 'आउटपुट फ़ॉर्मेट')}<select id="t-fmt"><option value="jpeg">JPEG</option><option value="webp">WebP</option></select></label>
+        </div>
+      )}
+      {tk === 'img-resize' && (
+        <div class="tl-opts">
+          <label>{L('Resize by', 'ऐसे बदलें')}<select id="t-mode"><option value="px">{L('Exact pixels', 'सटीक पिक्सल')}</option><option value="pct">{L('Percent', 'प्रतिशत')}</option></select></label>
+          <div data-mode="px"><label>{L('Width (px)', 'चौड़ाई (px)')}<input id="t-w" type="number" inputmode="numeric" min="1" /></label>
+            <label>{L('Height (px)', 'ऊंचाई (px)')}<input id="t-h" type="number" inputmode="numeric" min="1" /></label>
+            <label class="chk"><input id="t-lock" type="checkbox" checked /> {L('Lock aspect ratio', 'अनुपात बनाए रखें')}</label></div>
+          <div data-mode="pct" hidden><label>{L('Percent of original', 'मूल का प्रतिशत')}<input id="t-pct" type="number" inputmode="numeric" min="1" max="400" value="50" /></label></div>
+          <label>{L('Output format', 'आउटपुट फ़ॉर्मेट')}<select id="t-fmt"><option value="same">{L('Same as original', 'मूल जैसा')}</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+        </div>
+      )}
+      {tk === 'img-convert' && (
+        <div class="tl-opts">
+          <label>{L('Convert to', 'इसमें बदलें')}<select id="t-fmt"><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+          <label>{L('Quality', 'क्वालिटी')}: <output id="t-qv">90</output>%<input id="t-q" type="range" min="10" max="100" value="90" /></label>
+        </div>
+      )}
+      {tk === 'pdf-split' && (
+        <div class="tl-opts">
+          <p id="t-pages" class="small muted"></p>
+          <label>{L('Split', 'अलग करें')}<select id="t-mode"><option value="each">{L('Every page as its own PDF', 'हर पेज अलग PDF')}</option><option value="range">{L('Pick pages', 'पेज चुनें')}</option></select></label>
+          <div data-mode="range" hidden><label>{L('Pages (for example 1-3, 7)', 'पेज (जैसे 1-3, 7)')}<input id="t-range" type="text" placeholder="1-3, 7" /></label></div>
+          <div data-mode="each"></div>
+        </div>
+      )}
+      {tk === 'img-to-pdf' && (
+        <div class="tl-opts"><label>{L('Page size', 'पेज साइज़')}<select id="t-page"><option value="a4">A4</option><option value="fit">{L('Fit each photo', 'हर फोटो के नाप का')}</option></select></label></div>
+      )}
+      {tk === 'csv-to-xlsx' && (
+        <div class="tl-opts"><label>{L('Separator', 'अलग करने का चिह्न')}<select id="t-sep">{SEP.map((s) => <option value={s[0]}>{s[1]}</option>)}</select></label><p id="t-sepnote" class="small muted"></p></div>
+      )}
+      {tk === 'xlsx-to-csv' && (
+        <div class="tl-opts"><label>{L('Separator', 'अलग करने का चिह्न')}<select id="t-sep">{SEP.slice(1).map((s) => <option value={s[0]}>{s[1]}</option>)}</select></label></div>
+      )}
+      {(tk === 'csv-to-xlsx' || tk === 'xlsx-to-csv') && <div id="t-prev" class="tl-prevbox"></div>}
+
+      <p><button id="t-go" class="btn" type="button" disabled>{tk === 'img-compress' ? L('Compress', 'छोटा करें') : tk === 'img-resize' ? L('Resize', 'रीसाइज़ करें') : tk === 'img-convert' ? L('Convert', 'बदलें') : tk === 'pdf-merge' ? L('Merge PDFs', 'PDF जोड़ें') : tk === 'pdf-split' ? L('Split PDF', 'PDF अलग करें') : tk === 'img-to-pdf' ? L('Make PDF', 'PDF बनाएं') : L('Convert', 'बदलें')}</button></p>
+      <p id="t-msg" class="small" role="status" aria-live="polite"></p>
+      <ul id="t-out" class="tl-out"></ul>
+      <p class="small muted">{L('Your files stay on this device. They are not uploaded to our server.', 'आपकी फ़ाइलें इसी डिवाइस पर रहती हैं। वे हमारे सर्वर पर अपलोड नहीं होतीं।')}</p>
+    </section>
+  )}
+
+  {kind === 'weather' && (
+    <section id="wx" class="wx" data-lang={lang} data-api={ALERTS_API} data-bot={ALERT_BOT} aria-label={entry.h1}>
+      <form id="wx-form" class="mg-form" autocomplete="off">
+        <label>{L('City', 'शहर')}<input id="wx-input" type="text" list="wx-list" placeholder={L('Type a city, e.g. Lucknow', 'शहर लिखें, जैसे लखनऊ')} required /></label>
+        <datalist id="wx-list"></datalist>
+        <button class="btn" type="submit">{L('Show forecast', 'मौसम दिखाएं')}</button>
+      </form>
+      <p id="wx-msg" class="small" role="status"></p>
+      <h2 id="wx-city" class="wx-city"></h2>
+      <div id="wx-body" class="wx-body">{L('Loading…', 'लोड हो रहा है…')}</div>
+      <p><button id="wx-alert" type="button" class="btn sec">{L('Rain alert on Telegram', 'Telegram पर बारिश अलर्ट')}</button></p>
+      <p id="wx-amsg" class="small" role="status" aria-live="polite"></p>
+      <p class="small muted">{L('Forecast by Open-Meteo. For official warnings follow the India Meteorological Department.', 'पूर्वानुमान Open-Meteo का। आधिकारिक चेतावनी के लिए भारतीय मौसम विज्ञान विभाग देखें।')}</p>
+    </section>
+  )}
+
+  {kind === 'tourist' && (
+    <section id="tr" class="tr" data-lang={lang} aria-label={entry.h1}>
+      <script type="application/json" id="tr-data" set:html={JSON.stringify(p.places)}></script>
+      <label>{L('Month', 'महीना')} <select id="tr-month"></select></label>
+      <ul id="tr-list" class="tr-list"></ul>
+      <p class="small muted">{L('Seasons are the usual pattern, not a forecast for this year. Live forecast shown for the current month.', 'मौसम आम पैटर्न हैं, इस साल का पूर्वानुमान नहीं। मौजूदा महीने के लिए लाइव पूर्वानुमान दिखता है।')}</p>
+    </section>
+  )}
+
+  {kind === 'best-mandi' && (
+    <section id="bm" class="bm" data-lang={lang} aria-label={entry.h1}>
+      <div class="mg-form">
+        <label>{L('Crop', 'फसल')}<select id="bm-crop"></select></label>
+        <label>{L('State', 'राज्य')}<select id="bm-state"></select></label>
+      </div>
+      <div id="bm-out">{L('Loading…', 'लोड हो रहा है…')}</div>
+    </section>
+  )}
+
+  {kind === 'ipo-reminder' && (
+    <section id="ir" class="ir" data-lang={lang} data-api={ALERTS_API} data-bot={ALERT_BOT} aria-label={entry.h1}>
+      <div id="ir-list">{L('Loading…', 'लोड हो रहा है…')}</div>
+      <p id="ir-msg" class="small" role="status" aria-live="polite"></p>
+    </section>
+  )}
+
+  {kind === 'schemes-hub' && (
+    <section aria-labelledby="sh-h"><h2 id="sh-h">{L('Schemes', 'योजनाएं')}</h2>
+      <ul class="tool-grid">{p.list.map((x: any) => <li><a href={x.href}><strong>{x.name}</strong></a><span class="small muted">{x.text}</span></li>)}</ul>
+      <p><a class="btn sec sm" href={hi ? '/hi/scheme-eligibility-checker/' : '/scheme-eligibility-checker/'}>{L('Check which ones fit you', 'देखें कौन-सी आपके लिए हैं')}</a></p>
+    </section>
+  )}
+
+  {kind === 'checker' && (
+    <section id="sc" class="sc" data-lang={lang} aria-label={entry.h1}>
+      <script type="application/json" id="sc-data" set:html={JSON.stringify(p.schemes)}></script>
+      <form id="sc-form" class="mg-form" autocomplete="off">
+        <label>{L('Age', 'आयु')}<input id="sc-age" type="number" inputmode="numeric" min="0" max="120" required /></label>
+        <label>{L('Gender', 'लिंग')}<select id="sc-gender"><option value="male">{L('Male', 'पुरुष')}</option><option value="female">{L('Female', 'महिला')}</option><option value="other">{L('Other', 'अन्य')}</option></select></label>
+        <label>{L('Work', 'काम')}<select id="sc-job"><option value="farmer">{L('Farmer with land', 'ज़मीन वाला किसान')}</option><option value="artisan">{L('Artisan / craftsperson', 'कारीगर')}</option><option value="business">{L('Own small business', 'अपना छोटा कारोबार')}</option><option value="salaried">{L('Job / salaried', 'नौकरी')}</option><option value="other">{L('Other', 'अन्य')}</option></select></label>
+        <label>{L('Bank or post office account', 'बैंक/डाकघर खाता')}<select id="sc-bank"><option value="yes">{L('Yes', 'हां')}</option><option value="no">{L('No', 'नहीं')}</option></select></label>
+        <label>{L('Income-tax payer (now or before)', 'आयकर दाता (अभी या पहले)')}<select id="sc-tax"><option value="no">{L('No', 'नहीं')}</option><option value="yes">{L('Yes', 'हां')}</option></select></label>
+        <label>{L('You or family in government service', 'आप या परिवार सरकारी सेवा में')}<select id="sc-govt"><option value="no">{L('No', 'नहीं')}</option><option value="yes">{L('Yes', 'हां')}</option></select></label>
+        <label>{L('LPG connection already at home', 'घर में एलपीजी कनेक्शन पहले से')}<select id="sc-lpg"><option value="no">{L('No', 'नहीं')}</option><option value="yes">{L('Yes', 'हां')}</option></select></label>
+        <button class="btn" type="submit">{L('Check', 'जांचें')}</button>
+      </form>
+      <div id="sc-out" aria-live="polite"></div>
+    </section>
+  )}
+
+  {kind === 'scheme' && src && (
+    <p class="note"><strong>{L('Source', 'स्रोत')}:</strong> <a href={src.url} rel="noopener nofollow" target="_blank">{L('Official page read for this summary', 'इस सार के लिए पढ़ा गया आधिकारिक पेज')}</a>
+      {src.apply && <> · <a href={src.apply} rel="noopener nofollow" target="_blank">{L('Apply', 'आवेदन')}</a></>}
+      {src.official && <> · <a href={src.official} rel="noopener nofollow" target="_blank">{L('Official website', 'आधिकारिक वेबसाइट')}</a></>}
+      . {L('Checked on', 'जांचा गया')} {src.checked}.</p>
+  )}
+
+  <section class="prose">
+    {sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p?.map((x) => <p>{x}</p>)}
+        {s.ul && <ul>{s.ul.map((x) => <li>{x}</li>)}</ul>}
+        {s.ol && <ol>{s.ol.map((x) => <li>{x}</li>)}</ol>}
+      </>
+    ))}
+  </section>
+
+  <FAQ items={p.faqs ?? []} lang={lang} />
+  <RelatedLinks links={p.related ?? []} lang={lang} />
+  <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
+  <Disclaimer lang={lang} />
+</Base>
+<script>
+  import '../../scripts/tools.ts';
+  import '../../scripts/weather.ts';
+  import '../../scripts/tourist.ts';
+  import '../../scripts/best-mandi.ts';
+  import '../../scripts/ipo-reminder.ts';
+  import '../../scripts/schemes.ts';
+</script>
