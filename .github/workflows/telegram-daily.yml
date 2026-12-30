@@ -10,7 +10,7 @@ on:
     - cron: '43 3 * * *'   # 09:13 IST
     - cron: '11 6 * * *'   # 11:41 IST
   # Primary trigger: runs right after a successful data refresh (event-driven, so no scheduler delay).
-  # The data refresh itself is started at ~04:00 IST by the cron-worker/ Cloudflare Worker.
+  # The data refresh itself is started at ~06:30 IST by the cron-worker/ Cloudflare Worker.
   workflow_run:
     workflows: [daily-data]
     types: [completed]
@@ -35,11 +35,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           today=$(TZ=Asia/Kolkata date +%F)
-          # Never post before 04:00 IST: GitHub's own (late-running) data cron can fire at midnight,
-          # which would use up the daily post with stale data. The 04:00 Worker run is the real trigger.
+          # Never post before 06:20 IST (fuel rates change at 06:00): GitHub's own (late-running) data cron can fire at midnight,
+          # which would use up the daily post with stale data. The 06:30 Worker run is the real trigger.
           hour=$(TZ=Asia/Kolkata date +%H)
-          if [ "$((10#$hour))" -lt 4 ]; then
-            echo "before 04:00 IST, skipping"
+          mins=$(TZ=Asia/Kolkata date +%M)
+          if [ "$((10#$hour * 60 + 10#$mins))" -lt 380 ]; then
+            echo "before 06:20 IST, skipping"
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi

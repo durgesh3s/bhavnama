@@ -17,8 +17,8 @@ Rules for all items:
 - [x] GSC API access (service account), weekly report `docs/RANK_TARGETS.md`
 - [x] Sitemap cut to indexable pages only (4,645 -> 1,123 indexable); market-level mandi pages noindex
 - [x] Today page: answer-first title, 7-day table, Hinglish FAQ; 3 new bank pages (tomorrow / why closed / 26 January)
-- [x] Cloudflare cron 04:00 IST starts `daily-data`; Telegram post chained after it
-- [x] Telegram never posts before 04:00 IST (commit 2c7ff54)
+- [x] Cloudflare cron 06:30 IST (moved from 04:00 on 30 Dec, so the post carries the fresh 06:00 fuel rates) starts `daily-data`; Telegram post chained after it
+- [x] Telegram never posts before 06:20 IST (guard first added in 2c7ff54 as 04:00, moved 30 Dec)
 - [x] Daily "Request indexing" job (`uk.sites.index-day`) running, Brave setting on
 
 ## B. Phase 1: reasons to return (DONE 30 Dec 2026, see docs/ALERTS.md)
@@ -64,8 +64,8 @@ Rules for all items:
 - [owner] **F3.** Optional: rotate the GitHub token pasted in chat on 29 Dec (the one used by the Cloudflare Worker secret `GITHUB_TOKEN`).
 
 ## G. Checks to confirm
-- [ ] **G1.** (first real run of the new video post too) Tomorrow (31 Dec) around 04:05 IST: the Telegram post arrives once, after the 04:00 Worker run. Last check (30 Dec) showed the post going out at 00:31 from the GitHub midnight cron; the 04:00-IST guard fix is meant to stop that.
-- [ ] **G2.** Fuel prices change at 06:00 IST, so a 04:00 post still shows the previous day's fuel rate. Decide whether that is acceptable or whether fuel should be dropped from the 04:00 post.
+- [ ] **G1.** (first real run of the new video post too) Tomorrow (31 Dec) around 06:35 IST: the Telegram post arrives once, after the 06:30 Worker run. Last check (30 Dec) showed the post going out at 00:31 from the GitHub midnight cron; the (now 06:20-IST) guard fix is meant to stop that.
+- [x] **G2.** Decided 30 Dec by the owner: release after 06:00 IST. The Worker cron now runs at 06:30 IST, so the Telegram post (about 06:35-06:40) carries the new fuel rate. This replaces the earlier 05:00 target.
 
 ## Suggested order
 1. B1 + B2 (tracker, Telegram summary with link)

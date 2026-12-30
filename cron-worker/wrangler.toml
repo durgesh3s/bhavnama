@@ -2,10 +2,10 @@ name = "bhavnama-cron"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# 22:30 UTC = 04:00 IST: start the daily-data workflow. GitHub's own scheduler runs hours late on free repos; Cloudflare cron fires on time.
+# 01:00 UTC = 06:30 IST (after the 06:00 fuel price change): start the daily-data workflow. GitHub's own scheduler runs hours late on free repos; Cloudflare cron fires on time.
 # Price alerts are checked by POST /api/check, called from the daily-data workflow after each deploy (free plan: 5 cron triggers per account).
 [triggers]
-crons = ["30 22 * * *"]
+crons = ["0 1 * * *"]
 
 [vars]
 REPO = "durgesh3s/bhavnama"

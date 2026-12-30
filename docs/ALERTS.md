@@ -19,7 +19,7 @@
 - GitHub secret `ALERT_CHECK_SECRET` = the same value as the Worker's `CHECK_SECRET`.
 - Deploy the Worker: `cd cron-worker && CLOUDFLARE_ACCOUNT_ID=6316009d27c21ff20b77538067ceb821 npx wrangler@4 deploy`.
 - Webhook: `curl https://api.telegram.org/bot<token>/setWebhook -d url=https://bhavnama-cron.jobpilot-api.workers.dev/tg -d secret_token=<TG_SECRET> -d 'allowed_updates=["message"]'`.
-- The free Workers plan allows 5 cron triggers per account, so the Worker keeps one cron (04:00 IST dispatch) and alerts are triggered by the workflow call instead.
+- The free Workers plan allows 5 cron triggers per account, so the Worker keeps one cron (06:30 IST dispatch) and alerts are triggered by the workflow call instead.
 - Free KV limits: 1,000 writes and 100,000 reads per day. Each alert costs about 3 writes.
 
 ## Posting the video to YouTube Shorts or Instagram

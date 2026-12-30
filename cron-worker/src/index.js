@@ -1,4 +1,4 @@
-// bhavnama-cron: (1) starts the daily-data workflow at 04:00 IST, (2) price alerts for the site's "My gold" page.
+// bhavnama-cron: (1) starts the daily-data workflow at 06:30 IST, (2) price alerts for the site's "My gold" page.
 //
 // Alerts flow: the page POSTs a pending alert (/api/alert) with a random code, then opens t.me/bhavnama_bot?start=<code>.
 // Telegram calls /tg (webhook) with "/start <code>", we bind the alert to that chat. After every data refresh the daily-data workflow calls POST /api/check, which reads
@@ -18,7 +18,7 @@ const istToday = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0
 const EVENT_HI = { open: 'खुलने', close: 'बंद होने', allotment: 'अलॉटमेंट', listing: 'लिस्टिंग' };
 const inr = (n, dp = 0) => Number(n).toLocaleString('en-IN', { minimumFractionDigits: dp, maximumFractionDigits: dp });
 
-/* ---------------- GitHub dispatch (daily-data at 04:00 IST) ---------------- */
+/* ---------------- GitHub dispatch (daily-data at 06:30 IST) ---------------- */
 async function dispatch(env) {
   const r = await fetch(`https://api.github.com/repos/${env.REPO}/actions/workflows/${env.WORKFLOW}/dispatches`, {
     method: 'POST',
@@ -147,7 +147,7 @@ const cors = (req) => {
 const json = (req, obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...cors(req) } });
 
 export default {
-  // The only cron: 04:00 IST dispatch of daily-data (the free plan allows 5 cron triggers per account, so alerts are not on a cron).
+  // The only cron: 06:30 IST dispatch of daily-data (the free plan allows 5 cron triggers per account, so alerts are not on a cron).
   async scheduled(_event, env, ctx) {
     ctx.waitUntil((async () => {
       for (let i = 0; i < 3; i++) {
