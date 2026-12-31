@@ -44,8 +44,11 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Only runs that started after 06:20 IST today count: a run before that skips without posting but still ends "success",
+          # and counting it blocked the whole day's post on 31 Dec 2026.
+          cutoff=$(date -d "${today}T06:20:00+05:30" +%s)
           n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/telegram-daily.yml/runs?status=success&per_page=30" \
-            --jq "[.workflow_runs[] | select(.event != \"workflow_dispatch\") | select(.id != ${GITHUB_RUN_ID}) | select(.run_started_at | fromdateiso8601 + 19800 | strftime(\"%F\") == \"$today\")] | length")
+            --jq "[.workflow_runs[] | select(.event != \"workflow_dispatch\") | select(.id != ${GITHUB_RUN_ID}) | select(.run_started_at | fromdateiso8601 + 19800 | strftime(\"%F\") == \"$today\") | select((.run_started_at | fromdateiso8601) >= $cutoff)] | length")
           echo "earlier successful scheduled runs today: $n"
           [ "$n" -gt 0 ] && echo "skip=true" >> "$GITHUB_OUTPUT" || echo "skip=false" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
