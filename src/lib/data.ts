@@ -1,7 +1,7 @@
 /** Typed, validated data loaders. A schema error fails the build. Pages read data only through this module. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { StateSchema, PlaceSchema, FuelSchema, GoldSchema, GoldHistorySchema, MandiSchema, IpoFileSchema, RegistrarSchema, BankHolidaySchema, MarketHolidaySchema, ConstantSchema, type Place, type State, type Constant } from './schemas';
+import { StateSchema, PlaceSchema, FuelSchema, GoldSchema, GoldHistorySchema, MandiSchema, IpoFileSchema, RegistrarSchema, BankHolidaySchema, RbiStateSchema, MarketHolidaySchema, ConstantSchema, type Place, type State, type Constant } from './schemas';
 import { z } from 'zod';
 
 const ROOT = process.cwd();
@@ -25,6 +25,7 @@ export const mandi = () => memo('mandi', () => { const j = readJson('src/data/ma
 export const ipoFile = () => memo('ipo', () => IpoFileSchema.parse(readJson('data/manual/ipo.json')));
 export const registrars = () => memo('reg', () => RegistrarSchema.parse(readJson('data/manual/registrars.json')));
 export const bankHolidays = () => memo('bh', () => BankHolidaySchema.parse(readJson('data/manual/bank-holidays-2027.json')));
+export const rbiStateHolidays = () => memo('rbis', () => RbiStateSchema.parse(readJson('data/manual/rbi-state-2027.json')));
 export const marketHolidays = () => memo('mh', () => MarketHolidaySchema.parse(readJson('data/manual/market-holidays-2027.json')));
 
 export const constants = (): Record<string, Constant> => memo('constants', () => {

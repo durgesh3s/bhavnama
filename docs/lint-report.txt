@@ -1,3 +1,3 @@
-SEO lint: 5199 entries (1193 indexable), 5199 built pages, 5345 files, 0 errors, 1 warnings
+SEO lint: 5199 entries (1209 indexable), 5199 built pages, 5345 files, 0 errors, 1 warnings
 
 WARN  es.CTeWOaUm.js: JS 170.7 KB gz (budget 30, framework chunks excepted)

@@ -4,7 +4,8 @@ import { pick, listJoin } from '../../lib/text';
 import { fmtDate } from '../../lib/format';
 import { model, l, yearClosures, monthClosures, dayLabel, monthName, todayStatus, statusWord, nextFor, YEAR } from './model';
 import type { StateInfo } from './data';
-import { WEEKLY_LABEL, weekdayOf, isoOf, daysInMonth, weeklyDatesInMonth, type LongWeekend } from './logic';
+import { rbiStates, rbiMeta } from './data';
+import { appliesTo, WEEKLY_LABEL, weekdayOf, isoOf, daysInMonth, weeklyDatesInMonth, type LongWeekend } from './logic';
 
 const fmtRange = (lw: LongWeekend, lang: Lang) => `${fmtDate(lw.start, lang)} to ${fmtDate(lw.end, lang)} (${lw.days} days)`;
 
@@ -155,6 +156,7 @@ function statusReasonEn(st: ReturnType<typeof todayStatus>): string {
     case 'open': return 'No listed holiday applies today, and it is not a Sunday or a 2nd or 4th Saturday.';
     case 'closed-weekly': return `${st.name} is a weekly closure for banks.`;
     case 'closed-national': return `${st.name} is a national bank holiday.`;
+    case 'closed-state': return `${st.name} is on the official RBI holiday list for this state.`;
     case 'check-branch': return `${st.name} is a regional date that our source does not map to a state yet, so check with your branch.`;
     default: return '';
   }
@@ -164,6 +166,7 @@ function statusReasonHi(st: ReturnType<typeof todayStatus>): string {
     case 'open': return 'आज कोई सूचीबद्ध छुट्टी लागू नहीं होती और यह रविवार या दूसरा/चौथा शनिवार भी नहीं है।';
     case 'closed-weekly': return `${st.name_hi} बैंकों की साप्ताहिक छुट्टी है।`;
     case 'closed-national': return `${st.name_hi} बैंकों की राष्ट्रीय छुट्टी है।`;
+    case 'closed-state': return `${st.name_hi} इस राज्य की RBI की आधिकारिक छुट्टी सूची में है।`;
     case 'check-branch': return `${st.name_hi} एक क्षेत्रीय तारीख है जिसे हमारा स्रोत अभी किसी राज्य से नहीं जोड़ता, इसलिए शाखा से पूछें।`;
     default: return '';
   }
@@ -381,3 +384,60 @@ export const calcCopy = {
 };
 
 export { WEEKLY_LABEL, isoOf };
+
+
+// ---------- States with an official RBI list ----------
+export const hasOfficialList = (slug: string) => rbiStates().some((r) => r.slug === slug);
+const officialRows = (slug: string) => rbiStates().find((r) => r.slug === slug)!;
+/** The next holidays (national or on the state's official list) after today, one per date. */
+export function nextOfficial(slug: string, n = 3): { date: string; name: string; name_hi: string }[] {
+  const m = model(); const seen = new Set<string>(); const out: { date: string; name: string; name_hi: string }[] = [];
+  for (const h of m.holidays.slice().sort((a, b) => (a.date < b.date ? -1 : 1))) {
+    if (h.date <= m.today || seen.has(h.date)) continue;
+    if (!(h.kind === 'national' || h.states.includes(slug))) continue;
+    seen.add(h.date); out.push({ date: h.date, name: h.name, name_hi: h.name_hi ?? h.name });
+    if (out.length >= n) break;
+  }
+  return out;
+}
+export function officialStateProse(s: StateInfo, lang: Lang): string[] {
+  const m = model(); const r = officialRows(s.slug); const meta = rbiMeta();
+  const st = todayStatus(s.slug); const nx = nextOfficial(s.slug);
+  const nm = lang === 'hi' ? s.name_hi : s.name;
+  const list = nx.map((h) => `${lang === 'hi' ? h.name_hi : h.name} (${dayLabel(h.date, lang)})`);
+  const regional = r.holidays.filter((h) => !m.national2027.some((x) => x.date === h.date));
+  const onWeekend = r.holidays.filter((h) => { const d = weekdayOf(h.date); return d === 0; }).length;
+  const short = (n: string) => { const f = n.replace(/\s*\/\s*/g, ' / '); return f.length > 70 ? f.slice(0, 67).trimEnd() + '…' : f; };
+  const hiOf = (date: string, fb: string) => m.holidays.find((x) => x.date === date && x.states.includes(s.slug))?.name_hi ?? short(fb);
+  const ex = regional.slice(0, 3).map((h) => `${lang === 'hi' ? hiOf(h.date, h.name) : short(h.name)} (${fmtDate(h.date, lang)})`);
+  if (lang === 'hi') return [
+    `${nm} के लिए नीचे की सूची भारतीय रिज़र्व बैंक (RBI) की आधिकारिक अवकाश तालिका से ली गई है। RBI ने इसे ${r.office} क्षेत्रीय कार्यालय के लिए प्रकाशित किया है। हमने इसे ${fmtDate(meta.checked_on, 'hi')} को RBI की साइट पर पढ़ा, और इसमें 2027 की ${r.holidays.length} बैंक छुट्टियां हैं।`,
+    `आज (${fmtDate(m.today, 'hi')}) ${nm} में बैंक: ${statusWord(st, 'hi')}। ${statusReasonHi(st)}`,
+    list.length ? `${nm} की अगली बैंक छुट्टियां: ${list.join('; ')}। इनमें रविवार और दूसरे-चौथे शनिवार शामिल नहीं हैं, वे हर राज्य में बंद रहते हैं।` : `सूची में अभी कोई अगली छुट्टी बाकी नहीं है।`,
+    ex.length ? `राज्य की अपनी तारीख़ें राष्ट्रीय छुट्टियों से अलग हैं, जैसे ${ex.join(', ')}। RBI हर तारीख़ के लिए एक संयुक्त विवरण छापता है, इसलिए नाम में दूसरे राज्यों के त्योहार भी दिख सकते हैं।` : '',
+    `इस सूची में सिर्फ़ वे दिन हैं जिन्हें RBI "परक्राम्य लिखत अधिनियम के तहत छुट्टी" मानता है। 1 अप्रैल को बैंकों का वार्षिक खाता बंद होता है, वह यहां शामिल नहीं है। शाखा के अपने नोटिस हमेशा सबसे ऊपर हैं।`,
+  ].filter(Boolean);
+  return [
+    `The list below for ${nm} comes from the Reserve Bank of India's official holiday matrix, published for the ${r.office} regional office. We read it on the RBI site on ${fmtDate(meta.checked_on, 'en')}. It has ${r.holidays.length} bank holidays for 2027.`,
+    `Today (${fmtDate(m.today, 'en')}) banks in ${nm}: ${statusWord(st, 'en').toLowerCase()}. ${statusReasonEn(st)}`,
+    list.length ? `The next bank holidays in ${nm}: ${list.join('; ')}. Sundays and the 2nd and 4th Saturdays are not repeated here, because they close banks in every state.` : 'No further holiday is left on the list.',
+    ex.length ? `The state's own dates differ from the national ones, for example ${ex.join(', ')}. RBI prints one combined description per date, so the name can include festivals of other states that share the description.` : '',
+    `Only days that RBI treats as a holiday under the Negotiable Instruments Act are listed. The 1 April closing of annual accounts is left out. A branch notice always has the last word.`,
+  ].filter(Boolean);
+}
+export function officialStateFaqs(s: StateInfo, lang: Lang): FaqItem[] {
+  const m = model(); const st = todayStatus(s.slug); const nx = nextOfficial(s.slug, 1)[0]; const r = officialRows(s.slug);
+  const nm = lang === 'hi' ? s.name_hi : s.name;
+  if (lang === 'hi') return [
+    { q: `${nm} में आज बैंक खुला है?`, a: `${statusWord(st, 'hi')}। ${statusReasonHi(st)}` },
+    { q: `${nm} में अगली बैंक छुट्टी कब है?`, a: nx ? `${nx.name_hi}, ${dayLabel(nx.date, 'hi')}। यह RBI की ${nm} की आधिकारिक सूची के अनुसार है।` : 'सूची में अब कोई छुट्टी बाकी नहीं है।' },
+    { q: `2027 में ${nm} में कितनी बैंक छुट्टियां हैं?`, a: `RBI की सूची में ${r.holidays.length} दिन हैं, रविवार और दूसरे-चौथे शनिवार के अलावा।` },
+    { q: 'यह जानकारी कहां से है?', a: `RBI की साइट की अवकाश तालिका से, ${r.office} क्षेत्रीय कार्यालय की सूची। शाखा का नोटिस हमेशा सबसे ऊपर है।` },
+  ];
+  return [
+    { q: `Is the bank open today in ${nm}?`, a: `${statusWord(st, 'en')}. ${statusReasonEn(st)}` },
+    { q: `When is the next bank holiday in ${nm}?`, a: nx ? `${nx.name}, ${dayLabel(nx.date, 'en')}, per the RBI list for ${nm}.` : 'No further holiday is left on the list.' },
+    { q: `How many bank holidays does ${nm} have in 2027?`, a: `The RBI list has ${r.holidays.length} days, on top of Sundays and the 2nd and 4th Saturdays.` },
+    { q: 'Where does this list come from?', a: `The Reserve Bank of India's holiday matrix, the ${r.office} regional office list. A branch notice always has the last word.` },
+  ];
+}

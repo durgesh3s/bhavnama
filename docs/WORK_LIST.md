@@ -74,3 +74,8 @@ Rules for all items:
 4. B4, B5
 5. C3, C4
 6. D1 only after the rest are indexed
+
+## H. State bank-holiday pages (31 Dec 2026)
+- [x] RBI published its 2027 holiday matrix. Read per regional office into `data/manual/rbi-state-2027.json` (UP/Lucknow, Bihar/Patna, Rajasthan/Jaipur, Gujarat/Ahmedabad, MP/Bhopal, Himachal/Shimla, Delhi/New Delhi, Andhra Pradesh/Vijayawada). These 8 states (16 pages) are indexable again, with their own list, next holidays and a definite "open today" answer.
+- [ ] Haryana, Punjab, Chandigarh: RBI's Chandigarh office returned no 2027 list, so they stay noindex. Re-read the matrix later (`rbi.org.in/Scripts/HolidayMatrixDisplay.aspx`, office Chandigarh, year 2027).
+- [ ] Other states (Maharashtra has three offices, Kerala two, and so on) can be added the same way once each state's list is checked.

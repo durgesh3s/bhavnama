@@ -50,6 +50,10 @@ export const BankHolidaySchema = z.object({
   checked_on: iso, provisional: z.boolean(), source_url: z.string().optional(),
   holidays: z.array(z.object({ date: iso, name: z.string(), name_hi: z.string().nullable().optional(), type: z.string(), states: z.array(z.string()), source_url: z.string().optional() }).passthrough()),
 }).passthrough();
+export const RbiStateSchema = z.object({
+  checked_on: iso, source_url: z.string(), note: z.string().optional(),
+  states: z.record(z.string(), z.object({ office: z.string(), holidays: z.array(z.object({ date: iso, name: z.string() })) })),
+}).passthrough();
 export const MarketHolidaySchema = z.object({
   checked_on: iso, provisional: z.boolean(),
   exchanges: z.record(z.string(), z.object({ source_url: z.string().optional(), holidays: z.array(z.object({ date: iso, name: z.string(), name_hi: z.string().nullable().optional() }).passthrough()), muhurat: z.any().nullable().optional() }).passthrough()),

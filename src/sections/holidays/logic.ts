@@ -16,6 +16,8 @@ export interface Holiday {
   kind: 'national' | 'regional';
   /** ['all'] for national; state slugs when a source maps the holiday; [] = not mapped. */
   states: string[];
+  /** Unmapped regional holidays only: states that have an official per-state list, so this entry must not say "check your branch" for them. */
+  exceptStates?: string[];
 }
 
 export type Weekly = 'sunday' | 'sat2' | 'sat4';
@@ -98,8 +100,9 @@ export function appliesTo(h: Holiday, stateSlug: string | null): boolean {
   return h.states.includes(stateSlug);
 }
 
-export function isUnmappedRegional(h: Holiday): boolean {
-  return h.kind === 'regional' && h.states.length === 0;
+export function isUnmappedRegional(h: Holiday, stateSlug?: string | null): boolean {
+  if (h.kind !== 'regional' || h.states.length !== 0) return false;
+  return !(stateSlug && h.exceptStates?.includes(stateSlug));
 }
 
 /** All closures between two dates (inclusive). stateSlug null = all-India view (every listed holiday). */
@@ -107,7 +110,7 @@ export function closuresBetween(holidays: Holiday[], from: string, to: string, s
   const out: Closure[] = [];
   const byDate = new Map<string, Holiday[]>();
   for (const h of holidays) {
-    if (!appliesTo(h, stateSlug) && !(stateSlug !== null && isUnmappedRegional(h))) continue;
+    if (!appliesTo(h, stateSlug) && !(stateSlug !== null && isUnmappedRegional(h, stateSlug))) continue;
     byDate.set(h.date, [...(byDate.get(h.date) ?? []), h]);
   }
   for (let day = from; day <= to; day = addDays(day, 1)) {
@@ -118,7 +121,8 @@ export function closuresBetween(holidays: Holiday[], from: string, to: string, s
     else if (wk) out.push({ date: day, weekday: weekdayOf(day), kind: 'weekly', weekly: wk, name: WEEKLY_LABEL[wk].en, name_hi: WEEKLY_LABEL[wk].hi });
     for (const h of hs) {
       if (h.kind !== 'regional') continue;
-      out.push({ date: day, weekday: weekdayOf(day), kind: 'regional', name: h.name, name_hi: h.name_hi ?? h.name, unmapped: isUnmappedRegional(h) });
+      if (nat && stateSlug !== null && h.states.includes(stateSlug)) continue; // the state list repeats a national holiday
+      out.push({ date: day, weekday: weekdayOf(day), kind: 'regional', name: h.name, name_hi: h.name_hi ?? h.name, unmapped: isUnmappedRegional(h, stateSlug) });
     }
   }
   return out;
@@ -147,7 +151,7 @@ export function statusOn(holidays: Holiday[], date: string, stateSlug: string | 
   const reg = hs.filter((h) => h.kind === 'regional');
   const mine = reg.find((h) => stateSlug !== null && h.states.includes(stateSlug));
   if (mine) return { code: 'closed-state', date, name: mine.name, name_hi: mine.name_hi ?? mine.name };
-  const unmapped = reg.find((h) => isUnmappedRegional(h));
+  const unmapped = reg.find((h) => isUnmappedRegional(h, stateSlug));
   if (unmapped && stateSlug !== null) return { code: 'check-branch', date, name: unmapped.name, name_hi: unmapped.name_hi ?? unmapped.name };
   return { code: 'open', date, name: null, name_hi: null };
 }
@@ -156,7 +160,7 @@ export function statusOn(holidays: Holiday[], date: string, stateSlug: string | 
 export function nextHoliday(holidays: Holiday[], from: string, stateSlug: string | null): Holiday | null {
   const cands = holidays
     .filter((h) => h.date > from && inCoverage(h.date))
-    .filter((h) => h.kind === 'national' || stateSlug === null || h.states.includes(stateSlug) || isUnmappedRegional(h))
+    .filter((h) => h.kind === 'national' || stateSlug === null || h.states.includes(stateSlug) || isUnmappedRegional(h, stateSlug))
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   return cands[0] ?? null;
 }

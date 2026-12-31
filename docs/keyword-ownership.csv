@@ -1533,6 +1533,30 @@ query,normalised,lang,owner_url,kind
 "november 2027 bank holiday list","2027 bank holiday list november",en,/bank-holidays/november/,secondary
 "bank holidays december 2027","2027 bank december holiday",en,/bank-holidays/december/,primary
 "december 2027 bank holiday list","2027 bank december holiday list",en,/bank-holidays/december/,secondary
+"bank holidays 2027 andhra pradesh","2027 andhra bank holiday pradesh",en,/bank-holidays/andhra-pradesh/,primary
+"is bank open today in andhra pradesh","andhra bank open pradesh",en,/bank-holidays/andhra-pradesh/,secondary
+"andhra pradesh bank holiday list 2027","2027 andhra bank holiday list pradesh",en,/bank-holidays/andhra-pradesh/,secondary
+"bank holidays 2027 bihar","2027 bank bihar holiday",en,/bank-holidays/bihar/,primary
+"is bank open today in bihar","bank bihar open",en,/bank-holidays/bihar/,secondary
+"bihar bank holiday list 2027","2027 bank bihar holiday list",en,/bank-holidays/bihar/,secondary
+"bank holidays 2027 gujarat","2027 bank gujarat holiday",en,/bank-holidays/gujarat/,primary
+"is bank open today in gujarat","bank gujarat open",en,/bank-holidays/gujarat/,secondary
+"gujarat bank holiday list 2027","2027 bank gujarat holiday list",en,/bank-holidays/gujarat/,secondary
+"bank holidays 2027 himachal pradesh","2027 bank himachal holiday pradesh",en,/bank-holidays/himachal-pradesh/,primary
+"is bank open today in himachal pradesh","bank himachal open pradesh",en,/bank-holidays/himachal-pradesh/,secondary
+"himachal pradesh bank holiday list 2027","2027 bank himachal holiday list pradesh",en,/bank-holidays/himachal-pradesh/,secondary
+"bank holidays 2027 madhya pradesh","2027 bank holiday madhya pradesh",en,/bank-holidays/madhya-pradesh/,primary
+"is bank open today in madhya pradesh","bank madhya open pradesh",en,/bank-holidays/madhya-pradesh/,secondary
+"madhya pradesh bank holiday list 2027","2027 bank holiday list madhya pradesh",en,/bank-holidays/madhya-pradesh/,secondary
+"bank holidays 2027 rajasthan","2027 bank holiday rajasthan",en,/bank-holidays/rajasthan/,primary
+"is bank open today in rajasthan","bank open rajasthan",en,/bank-holidays/rajasthan/,secondary
+"rajasthan bank holiday list 2027","2027 bank holiday list rajasthan",en,/bank-holidays/rajasthan/,secondary
+"bank holidays 2027 uttar pradesh","2027 bank holiday pradesh uttar",en,/bank-holidays/uttar-pradesh/,primary
+"is bank open today in uttar pradesh","bank open pradesh uttar",en,/bank-holidays/uttar-pradesh/,secondary
+"uttar pradesh bank holiday list 2027","2027 bank holiday list pradesh uttar",en,/bank-holidays/uttar-pradesh/,secondary
+"bank holidays 2027 delhi","2027 bank delhi holiday",en,/bank-holidays/delhi/,primary
+"is bank open today in delhi","bank delhi open",en,/bank-holidays/delhi/,secondary
+"delhi bank holiday list 2027","2027 bank delhi holiday list",en,/bank-holidays/delhi/,secondary
 "is bank open today","bank open",en,/is-bank-open-today/,primary
 "bank closed today","bank closed",en,/is-bank-open-today/,secondary
 "is bank closed today","bank closed",en,/is-bank-open-today/,secondary
@@ -1567,6 +1591,14 @@ query,normalised,lang,owner_url,kind
 "अक्टूबर 2027 बैंक छुट्टियां","2027 bank holiday अक्टूबर",hi,/hi/bank-holidays/october/,primary
 "नवंबर 2027 बैंक छुट्टियां","2027 bank holiday नवंबर",hi,/hi/bank-holidays/november/,primary
 "दिसंबर 2027 बैंक छुट्टियां","2027 bank holiday दिसंबर",hi,/hi/bank-holidays/december/,primary
+"आंध्र प्रदेश बैंक छुट्टियां 2027","2027 bank holiday आंध्र प्रदेश",hi,/hi/bank-holidays/andhra-pradesh/,primary
+"बिहार बैंक छुट्टियां 2027","2027 bank holiday बिहार",hi,/hi/bank-holidays/bihar/,primary
+"गुजरात बैंक छुट्टियां 2027","2027 bank holiday गुजरात",hi,/hi/bank-holidays/gujarat/,primary
+"हिमाचल प्रदेश बैंक छुट्टियां 2027","2027 bank holiday प्रदेश हिमाचल",hi,/hi/bank-holidays/himachal-pradesh/,primary
+"मध्य प्रदेश बैंक छुट्टियां 2027","2027 bank holiday प्रदेश मध्य",hi,/hi/bank-holidays/madhya-pradesh/,primary
+"राजस्थान बैंक छुट्टियां 2027","2027 bank holiday राजस्थान",hi,/hi/bank-holidays/rajasthan/,primary
+"उत्तर प्रदेश बैंक छुट्टियां 2027","2027 bank holiday उत्तर प्रदेश",hi,/hi/bank-holidays/uttar-pradesh/,primary
+"दिल्ली बैंक छुट्टियां 2027","2027 bank holiday दिल्ली",hi,/hi/bank-holidays/delhi/,primary
 "आज बैंक खुला है या नहीं","bank खुला नहीं या",hi,/hi/is-bank-open-today/,primary
 "आज बैंक बंद है","bank बंद",hi,/hi/is-bank-open-today/,secondary
 "बैंक खुला है","bank खुला",hi,/hi/is-bank-open-today/,secondary

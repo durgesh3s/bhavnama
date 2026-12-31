@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { weeklyKind, saturdayRank, statusOn, nextHoliday, longWeekends, closuresBetween, workingDays, countWeekly, weekdayOf, addDays, daysBetween, type Holiday } from '../../src/sections/holidays/logic';
-import { bankData } from '../../src/sections/holidays/data';
+import { bankData, rbiStates } from '../../src/sections/holidays/data';
 
 const H: Holiday[] = [
   { date: '2027-01-26', name: 'Republic Day', name_hi: 'गणतंत्र दिवस', kind: 'national', states: ['all'] },
@@ -92,8 +92,18 @@ describe('sourced data', () => {
     expect(b.holidays.some((h) => h.date === '2026-12-25' && h.kind === 'national')).toBe(true);
     expect(b.provisional).toBe(true);
   });
-  it('no regional entry is mapped to a state without a source note', () => {
+  it('a regional entry is mapped to a state only when the official RBI file lists that state', () => {
     const b = bankData();
-    expect(b.holidays.filter((h) => h.kind === 'regional' && h.states.length > 0).length).toBe(0);
+    const official = new Set(rbiStates().map((r) => r.slug));
+    const mapped = b.holidays.filter((h) => h.kind === 'regional' && h.states.length > 0);
+    expect(mapped.length).toBeGreaterThan(0);
+    expect(mapped.every((h) => h.states.length === 1 && official.has(h.states[0]))).toBe(true);
+  });
+  it('states with an official list never say "check your branch", other states still do', () => {
+    const b = bankData();
+    const date = '2027-03-10'; // Eid: unmapped in the generic list, official for UP
+    const up = statusOn(b.holidays, date, 'uttar-pradesh');
+    expect(up.code).toBe('closed-state');
+    expect(statusOn(b.holidays, date, 'kerala').code).toBe('check-branch');
   });
 });

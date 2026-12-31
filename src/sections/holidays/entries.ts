@@ -1,7 +1,7 @@
 import type { PageEntry, SectionModule, Lang } from '../../seo/types';
 import { lp } from '../../lib/i18n';
 import { fmtDate, addDays, MONTHS_EN, MONTHS_HI } from '../../lib/format';
-import { allStates, stateInfo, holidaysCheckedOn } from './data';
+import { allStates, stateInfo, holidaysCheckedOn, rbiStates } from './data';
 import { model, todayStatus, statusWord, MONTH_SLUGS } from './model';
 
 /**
@@ -9,7 +9,9 @@ import { model, todayStatus, statusWord, MONTH_SLUGS } from './model';
  * (see data/manual/bank-holidays-2027.json source_notes). Until it does, the pages differ only by name and capital, so they stay
  * noindex and out of the sitemap. Set to true once per-state data exists. Do not invent state differences.
  */
-export const STATE_PAGES_INDEXABLE = false;
+export const STATE_PAGES_INDEXABLE = false; // default for states without an official list
+/** States with an official RBI regional-office list (data/manual/rbi-state-2027.json) are indexable: their content is real and different. */
+const OFFICIAL = () => new Set(rbiStates().map((r) => r.slug));
 
 /** Holidays section entries: hub, 12 month pages, 36 state pages, today, market, calculator (each in en and hi). */
 export function getEntries(): PageEntry[] {
@@ -62,6 +64,7 @@ export function getEntries(): PageEntry[] {
       const st = todayStatus(s.slug);
       const word = statusWord(st, lang);
       const name = hi ? info.name_hi : info.name;
+      const official = OFFICIAL().has(s.slug);
       out.push({
         url: lp(lang, `/bank-holidays/${s.slug}/`), lang, type: 'holidays-state', section: 'holidays', group: 'holidays-state',
         primary: hi ? `${info.name_hi} बैंक छुट्टियां 2027` : `bank holidays 2027 ${info.name.toLowerCase()}`,
@@ -70,8 +73,10 @@ export function getEntries(): PageEntry[] {
         alternate: alt(`/bank-holidays/${s.slug}/`),
         title: hi ? `${info.name_hi} बैंक छुट्टियां 2027${info.name_hi.length > 30 ? '' : ': सूची और आज का हाल'}` : `Bank Holidays 2027 ${info.name}${info.name.length > 30 ? '' : ': List, Open Today?'}`,
         h1: hi ? `${info.name_hi} बैंक छुट्टियां 2027` : `Bank holidays 2027 ${info.name}`,
-        description: hi ? `${info.name_hi} में आज बैंक: ${word}। 2027 की पूरी सूची, लंबे सप्ताहांत और कैलेंडर फ़ाइल।` : `Bank holidays 2027 in ${info.name}. Today: ${word}. Full year list, long weekends and an ICS calendar file.`,
-        indexable: STATE_PAGES_INDEXABLE, lastmod, sitemap: 'holidays', crumbs: [home(lang), hubCrumb(lang), { name, url: lp(lang, `/bank-holidays/${s.slug}/`) }],
+        description: official
+          ? (hi ? `${info.name_hi} में आज बैंक: ${word}। RBI की आधिकारिक सूची से 2027 की बैंक छुट्टियां, अगली छुट्टी और कैलेंडर फ़ाइल।` : `${info.name}: banks today ${word.toLowerCase()}. 2027 bank holidays from the official RBI list, the next holiday and an ICS calendar file.`)
+          : (hi ? `${info.name_hi} में आज बैंक: ${word}। 2027 की पूरी सूची, लंबे सप्ताहांत और कैलेंडर फ़ाइल।` : `Bank holidays 2027 in ${info.name}. Today: ${word}. Full year list, long weekends and an ICS calendar file.`),
+        indexable: official || STATE_PAGES_INDEXABLE, lastmod, sitemap: 'holidays', crumbs: [home(lang), hubCrumb(lang), { name, url: lp(lang, `/bank-holidays/${s.slug}/`) }],
         props: { stateSlug: s.slug },
       });
     }

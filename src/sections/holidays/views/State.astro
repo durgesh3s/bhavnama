@@ -11,7 +11,8 @@ import TodayBox from '../components/TodayBox.astro';
 import MonthTabs from '../components/MonthTabs.astro';
 import HolidayTable from '../components/HolidayTable.astro';
 import { model, l, yearClosures, restOf2026, MONTH_SLUGS } from '../model';
-import { stateProse, stateFaqs } from '../prose';
+import { stateProse, stateFaqs, hasOfficialList, officialStateProse, officialStateFaqs } from '../prose';
+import { rbiMeta } from '../data';
 import { allStates, stateInfo } from '../data';
 import { lp } from '../../../lib/i18n';
 import { absUrl } from '../../../config';
@@ -30,8 +31,10 @@ const months = MONTH_SLUGS.map((ms, i) => ({
   rows: all.filter((c) => c.date.slice(5, 7) === String(i + 1).padStart(2, '0')),
 }));
 const name = lang === 'hi' ? s.name_hi : s.name;
-const paras = stateProse(s, lang);
-const faqs = stateFaqs(s, lang);
+const official = hasOfficialList(slug);
+const paras = official ? officialStateProse(s, lang) : stateProse(s, lang);
+const faqs = official ? officialStateFaqs(s, lang) : stateFaqs(s, lang);
+const meta = rbiMeta();
 const idx = allStates().findIndex((x) => x.slug === slug);
 const neighbours = allStates().filter((_, i) => i !== idx && Math.abs(i - idx) <= 3).slice(0, 6);
 const ics = `/ics/bank-holidays-${slug}.ics`;
@@ -43,7 +46,7 @@ const dec = restOf2026(slug);
     <h1>{entry.h1}</h1>
     <p class="lede">{l(lang, `Bank holidays for ${s.name} in 2027, with today's status, the full year list and a calendar file.`, `${s.name_hi} के बैंकों की 2027 छुट्टियां, आज की स्थिति, पूरे साल की सूची और कैलेंडर फ़ाइल।`)}</p>
   </div>
-  {m.provisional && <ProvisionalBanner lang={lang} />}
+  {m.provisional && !official && <ProvisionalBanner lang={lang} />}
   <TodayBox lang={lang} stateSlug={slug} stateName={name} />
   <ClientData lang={lang} />
   <script>import '../client.ts';</script>
@@ -73,5 +76,5 @@ const dec = restOf2026(slug);
   ]} />
   <ShareBar text={entry.h1} url={absUrl(entry.url)} lang={lang} />
   <AdSlot slot={3} />
-  <SourceNote lang={lang} updated={`${m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix, 2027 lists', 'RBI होलिडे मैट्रिक्स, 2027 सूची')} sourceHref={m.bank_source} anchor="holidays" />
+  <SourceNote lang={lang} updated={`${official ? meta.checked_on : m.checked_on}T09:15:00+05:30`} source={l(lang, 'RBI holiday matrix, 2027 lists', 'RBI होलिडे मैट्रिक्स, 2027 सूची')} sourceHref={m.bank_source} anchor="holidays" />
 </Base>
