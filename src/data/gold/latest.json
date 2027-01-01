@@ -1,6 +1,6 @@
 {
- "updated_at": "2027-01-01T11:45:26.418+00:00",
- "date": "2027-01-01",
+ "updated_at": "2027-01-01T18:54:28.460+00:00",
+ "date": "2027-01-02",
  "source": "gold-api.com (spot) and Frankfurter / ECB (USDINR)",
  "xau_usd": 3577.629883,
  "xag_usd": 42.261501,
@@ -13,8 +13,8 @@
  "gold24_per_g": 12371.86,
  "silver_per_g": 146.15,
  "previous": {
-  "date": "2026-12-31",
-  "gold24_per_g": 12385.22,
-  "silver_per_g": 147.63
+  "date": "2027-01-01",
+  "gold24_per_g": 12371.86,
+  "silver_per_g": 146.15
  }
 }
